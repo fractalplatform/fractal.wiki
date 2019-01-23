@@ -34,7 +34,6 @@
   - [p2p_removePeer](#p2p_removePeer)
   - [p2p_addTrustedPeer](#p2p_addTrustedPeer)
   - [p2p_removeTrustedPeer](#p2p_removeTrustedPeer)
-  - [debug_traceBlockByNumber](#debug_traceBlockByNumber)
 ***
 
 #### account_accountIsExist
