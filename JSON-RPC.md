@@ -34,6 +34,15 @@
   - [p2p_removePeer](#p2p_removePeer)
   - [p2p_addTrustedPeer](#p2p_addTrustedPeer)
   - [p2p_removeTrustedPeer](#p2p_removeTrustedPeer)
+  - [txpool_setGasPrice](#txpool_setGasPrice)
+  - [txpool_status](#txpool_status)
+  - [txpool_content](#txpool_content)
+  - [keystore_newAccount](#keystore_newAccount)
+  - [keystore_listAccount](#keystore_listAccount)
+  - [keystore_update](#keystore_update)
+  - [keystore_delete](#keystore_delete)
+  - [keystore_exportRawKey](#keystore_exportRawKey)
+  - [keystore_importRawKey](#keystore_importRawKey)
 ***
 
 #### account_accountIsExist
@@ -336,7 +345,6 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 		"logsBloom": "0x0......0",
 		"miner": "ftsystemio",
 		"mixHash": "0x4dd7358f5c38cf3f88fff2806347d1f1bf06f4fb7886fc017848797d1ec752d8",
-		"nonce": "0x761a409ba276a5b7",
 		"number": 29,
 		"parentHash": "0xde283ba05f581237d303e253bac982e6e9a799f607d2027ed9bf8396aa2107df",
 		"receiptsRoot": "0x8505338e394c4e84247daea29174d24d8f2c1ac75b8d5ab6d4088aaf96d10af2",
@@ -360,7 +368,7 @@ Function:get information of the block by its height
 2. Boolean - true when returned the entire block information,otherwise only hash of the transactions will be returned
 
 >params: [
-   '0xe67'，
+   10，
    true
 ]
 
@@ -372,7 +380,7 @@ Example:
 // Request
 
 ```
-curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"ft_getBlockByNumber","params":["0x1b4", true],"id":1}' http://localhost:8545
+curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"ft_getBlockByNumber","params":[10, true],"id":1}' http://localhost:8545
 ```
 
 // Result
@@ -463,19 +471,20 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 	"jsonrpc": "2.0",
 	"id": 1,
 	"result": {
-		"blockHash": "0x99a7eeda1b44e716344a2f7fb57193443cfb8553956b2cb98343510a11785893",
-		"blockNumber": "0x1d",
-		"txHash": "0x70833157d68177fbd8aede0099a56f9888420852d1449d101d5db8be05fdfece",
-		"transactionIndex": "0x0",
-		"postState": "0xab18ad4ed22344a4cd66f234d4ffc3400a6c085d2435b29e1e3256ee4b50824e",
+		"blockHash": "0xe6a73eea5f21f0c045b3de6f21c728492c91e7f7634d079bd59e324b9964c06c",
+		"blockNumber": 16,
+		"txHash": "0xcf2ebeccce958496c39b59adf106a7568143f41f72c845dd258c8719d3c15abd",
+		"transactionIndex": 0,
+		"postState": "0xda5b23e14f3d637b3c92762241d3f48d61a404764c897d6a598d261a11ac5c70",
 		"actionResults": [{
-			"actionType": "0x6",
-			"status": "0x1",
-			"index": "0x0",
-			"gasUsed": "0x5be0"
+			"actionType": 11,
+			"status": 1,
+			"index": 0,
+			"gasUsed": 21000,
+			"error": ""
 		}],
-		"cumulativeGasUsed": "0x5be0",
-		"totalGasUsed": "0x0",
+		"cumulativeGasUsed": 21000,
+		"totalGasUsed": 21000,
 		"logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
 		"logs": []
 	}
@@ -1197,13 +1206,13 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 
 ***
 
-#### txpool_inspect
-Function: inspect the status of txpool
+#### txpool_content
+Function: query the content of txpool
 
 Argments: None
 
 Response:
-detailed status of queue and pending
+detailed content of queue and pending
 
 Example:
 
@@ -1222,6 +1231,204 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 	"result": {
 		"pending": {},
 		"queued": {}
+	}
+}
+```
+
+***
+
+#### keystore_newAccount
+Function: create new account
+
+Argments:
+1. passphrase - passphrase for the account
+>params: ["123456"]
+
+Response:
+Object - object represents new account
+
+Example:
+
+// Request
+
+```
+curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"keystore_newAccount","params":["123456"],"id":1}' http://localhost:8545
+```
+
+// Result
+
+```
+{
+	"jsonrpc": "2.0",
+	"id": 1,
+	"result": {
+		"address": "0xc2451256f28d0ecf527db1cae00ea0fc4a634f45",
+		"path": "/ft_ledger/keystore/UTC--2019-01-24T08-55-23.906261000Z--c2451256f28d0ecf527db1cae00ea0fc4a634f45",
+		"privateKey": "0x2d50df41aa1193ac13e9e3aa2fa354505b89761a27392464ad5df91efa1d8d0a",
+		"publicKey": "0x04ef05365fa4819f47d4d2e6b212fa670cd4c5153ad526c10bfd91cfcfdfec5615b9c77b5c975074141916a679ea742626896e56a41e918771b796fed0bad375e4"
+	}
+}
+```
+
+***
+
+#### keystore_listAccount
+Function: list accounts managed by this node
+
+Argments: None
+
+Response:
+list of accounts
+
+Example:
+
+// Request
+
+```
+curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"keystore_listAccount","params":[],"id":1}' http://localhost:8545
+```
+
+// Result
+
+```
+{
+	"jsonrpc": "2.0",
+	"id": 1,
+	"result": [{
+		"address": "0xc2451256f28d0ecf527db1cae00ea0fc4a634f45",
+		"path": "/ft_ledger/keystore/UTC--2019-01-24T08-55-23.906261000Z--c2451256f28d0ecf527db1cae00ea0fc4a634f45"
+	}, {
+		"address": "0x0b98aa38c57cd88ce77c7a5b5b3b18b3b9064271",
+		"path": "/ft_ledger/keystore/UTC--2019-01-25T07-59-39.848955000Z--0b98aa38c57cd88ce77c7a5b5b3b18b3b9064271"
+	}]
+}
+
+```
+
+***
+#### keystore_update
+Function: modify the passphrase of an account
+
+Argments:
+1. addr - address of the account
+2. passphrase - old passphrase
+3. newPassphrase - new passphrase
+>params: ["0xc2451256f28d0ecf527db1cae00ea0fc4a634f45","123456","abcdef"]
+
+
+Response:
+null
+
+Example:
+
+// Request
+
+```
+curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"keystore_update","params":["0xc2451256f28d0ecf527db1cae00ea0fc4a634f45","123456","abcdef"],"id":1}' http://localhost:8545
+```
+
+// Result
+
+```
+{
+	"jsonrpc": "2.0",
+	"id": 1,
+	"result": null
+}
+```
+
+***
+
+#### keystore_delete
+Function: delete an account
+
+Argments:
+1. addr - address of the account
+2. passphrase - passphrase for the account
+>params: ["0xc2451256f28d0ecf527db1cae00ea0fc4a634f45","123456"]
+
+Response:
+null
+
+Example:
+
+// Request
+
+```
+curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"keystore_delete","params":["0xc2451256f28d0ecf527db1cae00ea0fc4a634f45","123456"],"id":1}' http://localhost:8545
+```
+
+// Result
+
+```
+{
+	"jsonrpc": "2.0",
+	"id": 1,
+	"result": null
+}
+```
+
+***
+
+#### keystore_exportRawKey
+Function: export private key of an account
+
+Argments:
+1. addr - address of the account
+2. passphrase - passphrase for the account
+>params: ["0xc2451256f28d0ecf527db1cae00ea0fc4a634f45","123456"]
+
+Response:
+a string represents the private key
+
+Example:
+
+// Request
+
+```
+curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"keystore_exportRawKey","params":["0xc2451256f28d0ecf527db1cae00ea0fc4a634f45","123456"],"id":1}' http://localhost:8545
+```
+
+// Result
+
+```
+{
+	"jsonrpc": "2.0",
+	"id": 1,
+	"result": "0x580b61f6ead9d518f0bd02afd53219ca23aaa0a9891f70ae74cf31e1185734dc"
+}
+```
+
+***
+
+#### keystore_importRawKey
+Function: import a private key and use it to create an account
+
+Argments:
+1. privkey - a string represents the private key
+2. passphrase - passphrase for the account
+>params: ["580b61f6ead9d518f0bd02afd53219ca23aaa0a9891f70ae74cf31e1185734da","123456"]
+
+Response:
+the address and path of the account
+
+Example:
+
+// Request
+
+```
+curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"keystore_importRawKey","params":["580b61f6ead9d518f0bd02afd53219ca23aaa0a9891f70ae74cf31e1185734da","123456"],"id":1}' http://localhost:8545
+```
+
+// Result
+
+```
+{
+	"jsonrpc": "2.0",
+	"id": 1,
+	"result": {
+		"address": "0x64877483652ca764a79df7c1834c8c01e96d772b",
+		"path": "/ft_ledger/keystore/UTC--2019-01-25T08-58-51.779218000Z--64877483652ca764a79df7c1834c8c01e96d772b"
 	}
 }
 ```
