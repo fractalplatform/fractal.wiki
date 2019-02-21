@@ -1,5 +1,4 @@
 # RPC interface
-
 - **RPC HTTP endpoint**: http://localhost:8545
 - **RPC interface list**：
   - [account_accountIsExist](#account_accountIsExist)
@@ -9,6 +8,9 @@
   - [account_getAssetInfoByName](#account_getAssetInfoByName)
   - [account_getAssetInfoByID](#account_getAssetInfoByID)
   - [account_getAccountBalanceByID](#account_getAccountBalanceByID)
+  - [account_getAccountBalanceByTime](#account_getAccountBalanceByTime)
+  - [account_getSnapshotLast](#account_getSnapshotLast)
+  - [account_getSnapshotTime](#account_getSnapshotTime)
   - [ft_sendRawTransaction](#ft_sendrawtransaction)
   - [ft_getBlockByHash](#ft_getblockbyhash)
   - [ft_getBlockByNumber](#ft_getblockbynumber)
@@ -271,6 +273,105 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 	"id": 1,  
 	"result": 200000010000  
 }
+```
+
+***
+
+#### account_getAccountBalanceByTime
+Function: get account balance by accountName and snapshot time
+
+Argments:
+1. accountName - Name of the account
+2. assetID - id of the asset
+3. time - snapshot time
+>params: [
+   'ftsystemio',
+   1,
+   1546054908000000000
+]
+
+Response:
+QUANTITY - current balance(unit:wei).
+
+Example:
+
+// Request
+
+```
+curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"account_getAccountBalanceByTime","params":["ftsystemio", 1, 1546054908000000000],"id":1}' http://localhost:8545
+```
+
+// Result
+
+```
+{  
+	"jsonrpc": "2.0",  
+	"id": 1,  
+	"result": 200000010000  
+}
+```
+
+***
+
+#### account_getSnapshotLast
+Function: get the latest snapshot time
+
+Argments: None
+
+Response:
+data - latest snapshot time
+
+Example:
+
+// Request
+
+```
+curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"account_getSnapshotLast","params":[],"id":1}' http://localhost:8545
+```
+
+// Result
+
+```
+{  
+  "id":1,  
+  "jsonrpc": "2.0",  
+  "result": 1546054908000000000
+}  
+```
+
+***
+
+#### account_getSnapshotTime
+Function: get adjacent snapshot time
+
+Argments:
+1. m - 1: preview time 2: next time
+2. time - snapshot time
+
+>params: [
+   1，
+   1546054910000000000
+]
+
+Response:
+data - snapshot time
+
+Example:
+
+// Request
+
+```
+curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"account_getSnapshotTime","params":[1,1546054910000000000],"id":1}' http://localhost:8545
+```
+
+// Result
+
+```
+{  
+  "id":1,  
+  "jsonrpc": "2.0",  
+  "result": 1546054908000000000
+}  
 ```
 
 ***
