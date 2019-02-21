@@ -27,7 +27,7 @@ View the GOPATH
 
 `$ go env | grep GOPATH`
 
-: GOPATH="/Users/apple/go"
+GOPATH="/Users/apple/go"
 
 Enter GOPATH
 
