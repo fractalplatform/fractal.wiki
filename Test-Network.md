@@ -21,8 +21,21 @@ Currently supports the following operating systems:
 * Ubuntu 18.04
 * MacOS Darwin 10.12 and higher
 
-
 #### Building the source
+
+View the GOPATH
+
+`$ go env | grep GOPATH`
+`GOPATH="/Users/apple/go"`
+
+Enter GOPATH
+`$ cd /Users/apple/go`
+
+Create the project directory
+`$ mkdir -p src/github.com/fractalplatform`
+
+Enter the project directory
+`$ cd src/github.com/fractalplatform`
 
 To download all of the code in `go path` :
 
