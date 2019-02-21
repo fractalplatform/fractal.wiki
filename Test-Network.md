@@ -29,7 +29,7 @@ View the GOPATH
 
 GOPATH="/Users/apple/go"
 
-Enter GOPATH
+Enter the GOPATH
 
 `$ cd /Users/apple/go`
 
