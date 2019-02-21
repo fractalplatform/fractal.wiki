@@ -23,18 +23,17 @@ Currently supports the following operating systems:
 
 #### Building the source
 
-View the GOPATH
-
-`$ go env | grep GOPATH`
+View the GOPATH :
+`$ go env | grep GOPATH` :
 `GOPATH="/Users/apple/go"`
 
-Enter GOPATH
+Enter GOPATH :
 `$ cd /Users/apple/go`
 
-Create the project directory
+Create the project directory :
 `$ mkdir -p src/github.com/fractalplatform`
 
-Enter the project directory
+Enter the project directory :
 `$ cd src/github.com/fractalplatform`
 
 To download all of the code in `go path` :
