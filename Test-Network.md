@@ -26,6 +26,7 @@ Currently supports the following operating systems:
 View the GOPATH
 
 `$ go env | grep GOPATH`
+
 : GOPATH="/Users/apple/go"
 
 Enter GOPATH
