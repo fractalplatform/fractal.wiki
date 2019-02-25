@@ -1016,11 +1016,11 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 ***
 
 #### miner_setCoinbase
-Function: set coinbase account
+Function: set coinbase account  
 
 Argments:
-1. name - coinbase address
-2. privkey - a string represents the private key
+1. name - the name of the account  
+2. privkey - a string represents the private key  
 >params: ["miner_account","0x580b61f6ead9d518f0bd02afd53219ca23aaa0a9891f70ae74cf31e1185734dc"]
 
 
