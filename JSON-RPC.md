@@ -1016,11 +1016,12 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 ***
 
 #### miner_setCoinbase
-Function: set coinbase address
+Function: set coinbase account
 
 Argments:
-1. coinbase - coinbase address
->params: ["0x970e8128ab834e8eac17ab8e3812f010678cf791"]
+1. name - coinbase address
+2. privkey - a string represents the private key
+>params: ["miner_account","0x580b61f6ead9d518f0bd02afd53219ca23aaa0a9891f70ae74cf31e1185734dc"]
 
 
 Response:
@@ -1031,7 +1032,7 @@ Example:
 // Request
 
 ```
-curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"miner_setCoinbase","params":["0x970e8128ab834e8eac17ab8e3812f010678cf791"],"id":1}' http://localhost:8545
+curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"miner_setCoinbase","params":["miner_account","0x580b61f6ead9d518f0bd02afd53219ca23aaa0a9891f70ae74cf31e1185734dc"],"id":1}' http://localhost:8545
 ```
 
 // Result
