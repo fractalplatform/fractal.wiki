@@ -1021,7 +1021,7 @@ Function: set coinbase account
 Argments:
 1. name - the name of the account  
 2. privkey - a string represents the private key  
->params: ["miner_account","0x580b61f6ead9d518f0bd02afd53219ca23aaa0a9891f70ae74cf31e1185734dc"]
+>params: ["miner_account","580b61f6ead9d518f0bd02afd53219ca23aaa0a9891f70ae74cf31e1185734dc"]
 
 
 Response:
