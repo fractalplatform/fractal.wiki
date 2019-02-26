@@ -1032,7 +1032,7 @@ Example:
 // Request
 
 ```
-curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"miner_setCoinbase","params":["miner_account","0x580b61f6ead9d518f0bd02afd53219ca23aaa0a9891f70ae74cf31e1185734dc"],"id":1}' http://localhost:8545
+curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"miner_setCoinbase","params":["miner_account","580b61f6ead9d518f0bd02afd53219ca23aaa0a9891f70ae74cf31e1185734dc"],"id":1}' http://localhost:8545
 ```
 
 // Result
