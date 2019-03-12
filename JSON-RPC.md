@@ -393,7 +393,7 @@ Example:
 // Request
 
 ```
-curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"eth_sendRawTransaction","params":[{see above}],"id":1}' http://localhost:8545
+curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"ft_sendRawTransaction","params":[{see above}],"id":1}' http://localhost:8545
 ```
 
 // Result
