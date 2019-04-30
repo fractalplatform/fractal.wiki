@@ -29,3 +29,5 @@
 [Command Line Options](https://github.com/fractalplatform/fractal/wiki/Command-Line-Options)
 
 [JSON-RPC server](https://github.com/fractalplatform/fractal/wiki/JSON-RPC)
+
+[交易payload构造](https://github.com/fractalplatform/fractal/wiki/%E4%BA%A4%E6%98%93payload%E6%9E%84%E9%80%A0)
