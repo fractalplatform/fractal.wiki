@@ -31,9 +31,8 @@
 payload：
 ```
 type AccountAction struct {
- AccountName common.Name   `json:"accountName,omitempty"`  //必填项 a-z0-9.  8-16位/二级名称8位
+ AccountName common.Name   `json:"accountName,omitempty"`  //必填项 账户名首字符为字母开头a-z0-9.  8-16位/二级名称8位
  Founder     common.Name   `json:"founder,omitempty"` //可填空 填空默认为账号本身
- ChargeRatio uint64        `json:"chargeRatio,omitempty"` //此处无效字段 
  PublicKey   common.PubKey `json:"publicKey,omitempty"` //账号公钥 填空为废账号
 }
 ```
@@ -48,6 +47,7 @@ AType:    actionType,  //必填项 CreateAccount 256
   GasLimit: gasLimit,  //必填项 
   Amount:   new(big.Int), //转账时>0 不转账=0
   Payload:  payload,  //必填项
+  Remark:   remark,   // 备注信息
 ```
 
 功能：  
@@ -72,6 +72,7 @@ AType:    actionType, //必填项 UpdateAccount 257
   GasLimit: gasLimit, //必填项
   Amount:   new(big.Int), //必填项 0
   Payload:  payload,
+  Remark:   remark,   // 备注信息
 ```
 
 功能：  
@@ -100,6 +101,7 @@ AType:    actionType, //必填项 UpdateAccountAuthor 259
   GasLimit: gasLimit, //必填项
   Amount:   new(big.Int), //必填项 0
   Payload:  payload,
+  Remark:   remark,   // 备注信息
 ```
 
 
@@ -129,10 +131,11 @@ AType:    actionType, // 必填项 IssueAsset 513
   Nonce:    nonce, //必填项
   AssetID:  assetID, //必填项 有效资产ID
   From:     from, //必填项
-  To:       to, //必填项，必为系统账号fractal.account
+  To:       to, //必填项，必为系统账号fractal.asset
   GasLimit: gasLimit, //必填项
   Amount:   new(big.Int), //必填项 0
   Payload:  payload,
+  Remark:   remark,   // 备注信息
 ```
 
 功能：  
@@ -152,10 +155,11 @@ AType:    actionType, //必填项 IncreaseAsset 512
   Nonce:    nonce, //必填项
   AssetID:  assetID, //必填项 有效资产ID
   From:     from, //必填项 资产owner
-  To:       to, //必填项，必为系统账号fractal.account
+  To:       to, //必填项，必为系统账号fractal.asset
   GasLimit: gasLimit, //必填项
   Amount:   new(big.Int), //必填项 0
   Payload:  payload,
+  Remark:   remark,   // 备注信息
 ```
 
 功能：  
@@ -182,10 +186,11 @@ AType:    actionType，//必填项 SetAssetOwner 515
     Nonce:    nonce, //必填项
   AssetID:  assetID, //必填项 有效资产ID
   From:     from, //必填项 资产owner
-  To:       to, //必填项，必为系统账号fractal.account
+  To:       to, //必填项，必为系统账号fractal.asset
   GasLimit: gasLimit, //必填项
   Amount:   new(big.Int), //必填项 0
   Payload:  payload,
+  Remark:   remark,   // 备注信息
 ```
 
 功能：  
@@ -212,10 +217,11 @@ AType:    actionType,//必填项 UpdateAsset 516
   Nonce:    nonce, //必填项
   AssetID:  assetID, //必填项 有效资产ID
   From:     from, //必填项 资产owner
-  To:       to, //必填项，必为系统账号fractal.account
+  To:       to, //必填项，必为系统账号fractal.asset
   GasLimit: gasLimit, //必填项
   Amount:   new(big.Int), //必填项 0
   Payload:  payload,
+  Remark:   remark,   // 备注信息
 ```
 
 功能：  
@@ -231,10 +237,11 @@ AType:    actionType,//必填项 DestroyAsset 514
   Nonce:    nonce,//必填项
   AssetID:  assetID, //必填项 销毁资产ID
   From:     from, //销毁资产账号
-  To:       to,//必填项，必为系统账号fractal.account
+  To:       to,//必填项，必为系统账号fractal.asset
   GasLimit: gasLimit, //必填项
   Amount:   new(big.Int),//必填项 销毁资产数量
   Payload:  payload,
+  Remark:   remark,   // 备注信息
 ```
 
 
@@ -257,6 +264,7 @@ AType:    actionType, //必填项 Transfer 517
   GasLimit: gasLimit,//必填项
   Amount:   new(big.Int), //转账金额
   Payload:  payload,
+  Remark:   remark,   // 备注信息
 ```
 
 
@@ -282,6 +290,7 @@ AType:    actionType, //必填项 RegCadidate 768
   GasLimit: gasLimit, //必填项
   Amount:   new(big.Int), //必填项 不能为0
   Payload:  payload,
+  Remark:   remark,   // 备注信息
 ```
 
 功能：  
@@ -304,6 +313,7 @@ AType:    actionType, //必填项 UpdateCadidate 769
   GasLimit: gasLimit, //必填项
   Amount:   new(big.Int), //必填项 0
   Payload:  payload,
+  Remark:   remark,   // 备注信息
 ```
 
 功能：  
@@ -323,6 +333,7 @@ AType:    actionType, //必填项 UnregCadidate 770
   GasLimit: gasLimit, //必填项
   Amount:   new(big.Int), //必填项 0
   Payload:  payload,
+  Remark:   remark,   // 备注信息
 ```
 
 功能：  
@@ -345,6 +356,7 @@ AType:    actionType, //必填项 VoteCadidate 772
   GasLimit: gasLimit, //必填项
   Amount:   new(big.Int), //必填项 0
   Payload:  payload,
+  Remark:   remark,   // 备注信息
 ```
 
 功能：  
@@ -366,6 +378,7 @@ AType:    actionType, //必填项 ChangeCadidate 773
   GasLimit: gasLimit, //必填项
   Amount:   new(big.Int), //必填项 0
   Payload:  payload,
+  Remark:   remark,   // 备注信息
 ```
 
 功能：  
@@ -387,6 +400,7 @@ AType:    actionType, //必填项 RemoveVoter 771
   GasLimit: gasLimit, //必填项
   Amount:   new(big.Int), //必填项 0
   Payload:  payload,
+  Remark:   remark,   // 备注信息
 ```
 
 功能：  
@@ -406,6 +420,7 @@ AType:    actionType, //必填项 UnvoteCadidate 774
   GasLimit: gasLimit, //必填项
   Amount:   new(big.Int), //必填项 0
   Payload:  payload,
+  Remark:   remark,   // 备注信息
 ```
 
 功能：  
@@ -427,6 +442,7 @@ AType:    actionType,//必填项 KickedCadidate 1024
   GasLimit: gasLimit, //必填项
   Amount:   new(big.Int), //必填项 0
   Payload:  payload,
+  Remark:   remark,   // 备注信息
 ```
 
 功能：  
@@ -446,6 +462,7 @@ AType:    actionType, //必填项 ExitTakeOver 1025
   GasLimit: gasLimit, //必填项
   Amount:   new(big.Int), //必填项 0
   Payload:  payload,
+  Remark:   remark,   // 备注信息
 ```
 
 
@@ -468,6 +485,7 @@ AType:    actionType,//必填项 CreateContract 1
   GasLimit: gasLimit, //必填项
   Amount:   new(big.Int), //转账数量
   Payload:  payload,
+  Remark:   remark,   // 备注信息
 ```
 
 功能：  
@@ -487,5 +505,6 @@ AType:    actionType, //必填项 CallContract 0
   GasLimit: gasLimit, //必填项
   Amount:   new(big.Int),//转账数量
   Payload:  payload,
+  Remark:   remark,   // 备注信息
 ```
 
