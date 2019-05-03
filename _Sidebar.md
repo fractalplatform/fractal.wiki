@@ -28,6 +28,10 @@
 
 [Command Line Options](https://github.com/fractalplatform/fractal/wiki/Command-Line-Options)
 
-[JSON-RPC server](https://github.com/fractalplatform/fractal/wiki/JSON-RPC)
+[JSON-RPC](https://github.com/fractalplatform/fractal/wiki/JSON-RPC)
 
 [交易payload构造](https://github.com/fractalplatform/fractal/wiki/%E4%BA%A4%E6%98%93payload%E6%9E%84%E9%80%A0)
+
+[gas-消耗值](https://github.com/fractalplatform/fractal/wiki/gas-%E6%B6%88%E8%80%97%E5%80%BC)
+
+[fractal共识介绍](https://github.com/fractalplatform/fractal/wiki/fractal%E5%85%B1%E8%AF%86%E4%BB%8B%E7%BB%8D)

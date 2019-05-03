@@ -35,11 +35,10 @@ To build the full suite of utilities:
 
 `make all`
 
-the `ft` and `fkey` in `./build/bin`
+the `ft` and `ftfinder` in `./build/bin`
 
 #### Start node
 
 On current project directory
 
 `./build/bin/ft --genesis=./build/testnet.json`
-
