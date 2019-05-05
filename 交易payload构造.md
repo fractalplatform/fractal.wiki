@@ -14,10 +14,8 @@
 - [注册候选者](#注册候选者)  
 - [更新候选者](#更新候选者)  
 - [注销候选者](#注销候选者)  
+- [候选者取回抵押金](#候选者取回抵押金)  
 - [投票](#投票)  
-- [投票者更改投票](#投票者更改投票)  
-- [候选者取消投票](#候选者取消投票)  
-- [投票者取消投票](#投票者取消投票)  
 - [将候选者加入黑名单](#将候选者加入黑名单)  
 - [退出系统接管](#退出系统接管)  
 - **合约**： 
@@ -31,9 +29,10 @@
 payload：
 ```
 type AccountAction struct {
- AccountName common.Name   `json:"accountName,omitempty"`  //必填项 账户名首字符为字母开头a-z0-9.  8-16位/二级名称8位
+ AccountName common.Name   `json:"accountName,omitempty"`  //必填项 账户名首字符为字母开头a-z0-9.  7-16位
  Founder     common.Name   `json:"founder,omitempty"` //可填空 填空默认为账号本身
  PublicKey   common.PubKey `json:"publicKey,omitempty"` //账号公钥 填空为废账号
+ Detail      string        `json:"detail,omitempty"`  //资产描述字段 限长 255
 }
 ```
 
@@ -57,8 +56,8 @@ payload：
 type AccountAction struct {
  AccountName common.Name   `json:"accountName,omitempty"` //无效字段 可为空
  Founder     common.Name   `json:"founder,omitempty"` //必填项 可为空 为空默认为账号本身
- ChargeRatio uint64        `json:"chargeRatio,omitempty"` //暂无实际意义
  PublicKey   common.PubKey `json:"publicKey,omitempty"` //此处无效字段
+ Detail      string        `json:"detail,omitempty"`  //此字段无法更新
 }
 ```
 
@@ -122,6 +121,8 @@ type AssetObject struct {
  Owner      common.Name `json:"owner,omitempty"` //必填项 不可为空 有效账号
  AddIssue   *big.Int    `json:"addIssue"`  //此处无效字段
  UpperLimit *big.Int    `json:"upperLimit"` //必填项  0为不设上限
+ Contract   common.Name `json:"contract"` //为空表示非协议资产。非空为协议资产账户
+ Detail     string      `json:"detail"`   //资产描述字段 限长 255
 }
 ```
 
@@ -177,6 +178,8 @@ type AssetObject struct {
  Owner      common.Name `json:"owner,omitempty"`//必填项 有效账号 不可为空
  AddIssue   *big.Int    `json:"addIssue"` //此处无效字段
  UpperLimit *big.Int    `json:"upperLimit"` //此处无效字段
+ Contract   common.Name `json:"contract"` //此处无效字段
+ Detail     string      `json:"detail"`   //此处无效字段
 }
 ```
 
@@ -208,6 +211,8 @@ type AssetObject struct {
  Owner      common.Name `json:"owner,omitempty"`//必填项 有效账号 不可为空
  AddIssue   *big.Int    `json:"addIssue"` //此处无效字段
  UpperLimit *big.Int    `json:"upperLimit"` //此处无效字段
+ Contract   common.Name `json:"contract"` //为空表示非协议资产。非空为协议资产账户
+ Detail     string      `json:"detail"`   //此处无效字段
 }
 ```
 
@@ -276,7 +281,6 @@ payload：
 ```
 RegisterCadidate{
   Url:   url,  //必填项 可为空
-  Stake: state, //必填项 候选者抵押数量
  }
 ```
 
@@ -288,7 +292,7 @@ AType:    actionType, //必填项 RegCadidate 768
   From:     from, //必填项 注册候选者
   To:       to, //必填项 fractal.dpos
   GasLimit: gasLimit, //必填项
-  Amount:   new(big.Int), //必填项 不能为0
+  Amount:   new(big.Int), //必填项 候选者抵押数量
   Payload:  payload,
   Remark:   remark,   // 备注信息
 ```
@@ -299,7 +303,6 @@ payload：
 ```
 UpdateCadidate{
   Url:   url,  //必填项 可为空
-  Stake: state, //必填项 候选者抵押数量
  }
 ```
 
@@ -311,7 +314,7 @@ AType:    actionType, //必填项 UpdateCadidate 769
   From:     from, //必填项 注册候选者
   To:       to, //必填项 fractal.dpos
   GasLimit: gasLimit, //必填项
-  Amount:   new(big.Int), //必填项 0
+  Amount:   new(big.Int), //必填项 候选者抵押数量
   Payload:  payload,
   Remark:   remark,   // 备注信息
 ```
@@ -337,74 +340,7 @@ AType:    actionType, //必填项 UnregCadidate 770
 ```
 
 功能：  
-#### 投票  
-payload：
-```
-VoteCadidate{
-  Cadidate: Cadidate, //必填项 有效已注册候选者
-  Stake:    state, //必填项 投票抵押量
- }
-```
-
-action：
-```
-AType:    actionType, //必填项 VoteCadidate 772
-  Nonce:    nonce, //必填项 
-  AssetID:  assetID, //必填项 有效资产ID
-  From:     from, //必填项 投票人
-  To:       to, //必填项 fractal.dpos
-  GasLimit: gasLimit, //必填项
-  Amount:   new(big.Int), //必填项 0
-  Payload:  payload,
-  Remark:   remark,   // 备注信息
-```
-
-功能：  
-#### 投票者更改投票  
-payload：
-```
-ChangeCadidate{
-  Cadidate: Cadidate, //必填项 有效已注册候选者
- }
-```
-
-action：
-```
-AType:    actionType, //必填项 ChangeCadidate 773
- Nonce:    nonce, //必填项 
-  AssetID:  assetID, //必填项 有效资产ID
-  From:     from, //必填项 投票人
-  To:       to, //必填项 fractal.dpos
-  GasLimit: gasLimit, //必填项
-  Amount:   new(big.Int), //必填项 0
-  Payload:  payload,
-  Remark:   remark,   // 备注信息
-```
-
-功能：  
-#### 候选者取消投票  
-payload：
-```
-RemoveVoter{
-  Voters: voter, //必填项 投票人列表
- }
-```
-
-action：
-```
-AType:    actionType, //必填项 RemoveVoter 771
-  Nonce:    nonce, //必填项 
-  AssetID:  assetID, //必填项 有效资产ID
-  From:     from, //必填项 注册候选者
-  To:       to, //必填项 fractal.dpos
-  GasLimit: gasLimit, //必填项
-  Amount:   new(big.Int), //必填项 0
-  Payload:  payload,
-  Remark:   remark,   // 备注信息
-```
-
-功能：  
-#### 投票者取消投票  
+#### 候选者取回抵押金  
 payload：
 ```
 nil
@@ -412,8 +348,32 @@ nil
 
 action：
 ```
-AType:    actionType, //必填项 UnvoteCadidate 774
- Nonce:    nonce, //必填项 
+AType:    actionType, //必填项 RefundCadidate 771
+  Nonce:    nonce, //必填项 
+  AssetID:  assetID, //必填项 有效资产ID
+  From:     from, //必填项 投票人
+  To:       to, //必填项 fractal.dpos
+  GasLimit: gasLimit, //必填项
+  Amount:   new(big.Int), //必填项 0
+  Payload:  payload,
+  Remark:   remark,   // 备注信息
+```
+
+
+功能：  
+#### 投票  
+payload：
+```
+VoteCadidate{
+  Cadidate: Cadidate, //必填项 有效已注册候选者
+  Stake:    state, //必填项 投票量
+ }
+```
+
+action：
+```
+AType:    actionType, //必填项 VoteCadidate 772
+  Nonce:    nonce, //必填项 
   AssetID:  assetID, //必填项 有效资产ID
   From:     from, //必填项 投票人
   To:       to, //必填项 fractal.dpos
@@ -437,7 +397,7 @@ action：
 AType:    actionType,//必填项 KickedCadidate 1024
  Nonce:    nonce, //必填项 
   AssetID:  assetID, //必填项 有效资产ID
-  From:     from, //必填项 系统账号
+  From:     from, //必填项 系统账号 fractal.admin
   To:       to, //必填项 fractal.dpos
   GasLimit: gasLimit, //必填项
   Amount:   new(big.Int), //必填项 0
@@ -457,15 +417,13 @@ action：
 AType:    actionType, //必填项 ExitTakeOver 1025
   Nonce:    nonce, //必填项 
   AssetID:  assetID, //必填项 有效资产ID
-  From:     from, //必填项 系统账号
+  From:     from, //必填项 系统账号 fractal.admin
   To:       to, //必填项 fractal.dpos
   GasLimit: gasLimit, //必填项
   Amount:   new(big.Int), //必填项 0
   Payload:  payload,
   Remark:   remark,   // 备注信息
 ```
-
-
 
 ## 模块：合约  
 功能：  
