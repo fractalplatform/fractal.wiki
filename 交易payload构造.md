@@ -1,16 +1,16 @@
-- **账号**： 
+**账号**： 
 - [创建账号](#创建账号)  
 - [更新账号](#更新账号)  
-- [更新私钥](#更新私钥)  
-- **资产**： 
+- [更新权限](#更新权限)  
+**资产**： 
 - [创建资产](#创建资产)  
 - [增发资产](#增发资产)  
 - [更改owner](#更改owner)  
 - [更新资产](#更新资产)  
 - [销毁资产](#销毁资产)  
-- **转账**： 
+**转账**： 
 - [转账](#转账)  
-- **dpos**： 
+**dpos**： 
 - [注册候选者](#注册候选者)  
 - [更新候选者](#更新候选者)  
 - [注销候选者](#注销候选者)  
@@ -18,7 +18,7 @@
 - [投票](#投票)  
 - [将候选者加入黑名单](#将候选者加入黑名单)  
 - [退出系统接管](#退出系统接管)  
-- **合约**： 
+**合约**： 
 - [部署合约](#部署合约)  
 - [合约方法调用](#合约方法调用)  
 
@@ -26,19 +26,9 @@
 ## 模块：账号  
 功能：  
 #### 创建账号  
-payload：
-```
-type AccountAction struct {
- AccountName common.Name   `json:"accountName,omitempty"`  //必填项 账户名首字符为字母开头a-z0-9.  7-16位
- Founder     common.Name   `json:"founder,omitempty"` //可填空 填空默认为账号本身
- PublicKey   common.PubKey `json:"publicKey,omitempty"` //账号公钥 填空为废账号
- Detail      string        `json:"detail,omitempty"`  //资产描述字段 限长 255
-}
-```
-
 action：
 ```
-AType:    actionType,  //必填项 CreateAccount 256 
+AType:    actionType,  //必填项 CreateAccount 0x100 
   Nonce:    nonce,  //必填项
   AssetID:  assetID, //必填项 转账资产ID
   From:     from,  //必填项
@@ -49,21 +39,21 @@ AType:    actionType,  //必填项 CreateAccount 256
   Remark:   remark,   // 备注信息
 ```
 
-功能：  
-#### 更新账号  
 payload：
 ```
-type AccountAction struct {
- AccountName common.Name   `json:"accountName,omitempty"` //无效字段 可为空
- Founder     common.Name   `json:"founder,omitempty"` //必填项 可为空 为空默认为账号本身
- PublicKey   common.PubKey `json:"publicKey,omitempty"` //此处无效字段
- Detail      string        `json:"detail,omitempty"`  //此字段无法更新
+type CreateAccountAction struct {
+ AccountName common.Name   `json:"accountName,omitempty"`  //必填项 账户名首字符为字母开头a-z0-9.  7-16位
+ Founder     common.Name   `json:"founder,omitempty"` //可填空 填空默认为账号本身  
+ PublicKey   common.PubKey `json:"publicKey,omitempty"` //账号公钥 填空为废账号  
+ Description string        `json:"description,omitempty"` //描述字段 限长 255  
 }
 ```
 
+功能：  
+#### 更新账号  
 action：
 ```
-AType:    actionType, //必填项 UpdateAccount 257
+AType:    actionType, //必填项 UpdateAccount 0x101
   Nonce:    nonce, //必填项
   AssetID:  assetID, //必填项 有效资产ID
   From:     from, //必填项 更新账号本身
@@ -74,25 +64,18 @@ AType:    actionType, //必填项 UpdateAccount 257
   Remark:   remark,   // 备注信息
 ```
 
-功能：  
-#### 更新私钥  
 payload：
 ```
-
-type AuthorAction struct {
- ActionType AuthorActionType //必填项 0添加 1更新 2删除
- Author     *common.Author //必填项
-}     
-type AccountAuthorAction struct {
- Threshold             uint64          `json:"threshold,omitempty"`
- UpdateAuthorThreshold uint64          `json:"updateAuthorThreshold,omitempty"`
- AuthorActions         []*AuthorAction `json:"authorActions,omitempty"`
+type UpdataAccountAction struct {
+ Founder     common.Name   `json:"founder,omitempty"` //必填项 可为空 为空默认为账号本身
 }
 ```
 
+功能：  
+#### 更新权限 
 action：
 ```
-AType:    actionType, //必填项 UpdateAccountAuthor 259
+AType:    actionType, //必填项 UpdateAccountAuthor 0x103
   Nonce:    nonce, //必填项
   AssetID:  assetID, //必填项 有效资产ID
   From:     from, //必填项 更新账号本身
@@ -103,32 +86,30 @@ AType:    actionType, //必填项 UpdateAccountAuthor 259
   Remark:   remark,   // 备注信息
 ```
 
+payload：
+```
+type AccountAuthorAction struct {
+ Threshold             uint64          `json:"threshold,omitempty"`
+ UpdateAuthorThreshold uint64          `json:"updateAuthorThreshold,omitempty"` 
+ AuthorActions         []*AuthorAction `json:"authorActions,omitempty"`
+}
+```
+
+data structure desc:
+```
+type AuthorAction struct {
+ ActionType AuthorActionType //必填项 0添加 1更新 2删除
+ Author     *common.Author //必填项
+}     
+```
 
 
 ## 模块：资产  
 功能：  
-#### 创建资产  
-payload：
-```
-type AssetObject struct {
- AssetId    uint64      `json:"assetId"`  //此处无效字段
- Number     uint64      `json:"Number"` //此处无效字段 创建资产所在块
- AssetName  string      `json:"assetName,omitempty"` //必填项 a-z0-9.  2-16位/二级名称8位
- Symbol     string      `json:"symbol,omitempty"`//必填项 a-z0-9  2-16位 可重复
- Amount     *big.Int    `json:"amount"` //必填项 可为0
- Decimals   uint64      `json:"decimals"` //必填项 
- Founder    common.Name `json:"founder,omitempty"` //必填项 可为空 为空默认为from
- Owner      common.Name `json:"owner,omitempty"` //必填项 不可为空 有效账号
- AddIssue   *big.Int    `json:"addIssue"`  //此处无效字段
- UpperLimit *big.Int    `json:"upperLimit"` //必填项  0为不设上限
- Contract   common.Name `json:"contract"` //为空表示非协议资产。非空为协议资产账户
- Detail     string      `json:"detail"`   //资产描述字段 限长 255
-}
-```
-
+#### 发行资产  
 action：
 ```
-AType:    actionType, // 必填项 IssueAsset 513
+AType:    actionType, // 必填项 IssueAsset 0x201
   Nonce:    nonce, //必填项
   AssetID:  assetID, //必填项 有效资产ID
   From:     from, //必填项
@@ -139,20 +120,26 @@ AType:    actionType, // 必填项 IssueAsset 513
   Remark:   remark,   // 备注信息
 ```
 
-功能：  
-#### 增发资产  
 payload：
 ```
-type IncAsset struct {
- AssetId uint64      `json:"assetId,omitempty"` //必填项 增发资产ID
- Amount  *big.Int    `json:"amount,omitempty"`  //增发数量 不可为0
- To      common.Name `json:"account,omitempty"` //增发账号
+type IssueAsset struct {
+ AssetName   string      `json:"assetName,omitempty"` //必填项 a-z0-9.  2-16位/二级名称8位
+ Symbol      string      `json:"symbol,omitempty"`//必填项 a-z0-9  2-16位 可重复
+ Amount      *big.Int    `json:"amount"` //必填项 可为0
+ Decimals    uint64      `json:"decimals"` //必填项 大于等于0 
+ Founder     common.Name `json:"founder,omitempty"` //必填项 可为空 为空默认为from
+ Owner       common.Name `json:"owner,omitempty"` //必填项 不可为空 有效账号
+ UpperLimit  *big.Int    `json:"upperLimit"` //必填项  0为不设上限
+ Contract    common.Name `json:"contract"` //为空表示非协议资产。非空为协议资产账户
+ Description string      `json:"detail"`   //资产描述字段 限长 255
 }
 ```
 
+功能：  
+#### 增发资产  
 action：
 ```
-AType:    actionType, //必填项 IncreaseAsset 512
+AType:    actionType, //必填项 IncreaseAsset 0x200
   Nonce:    nonce, //必填项
   AssetID:  assetID, //必填项 有效资产ID
   From:     from, //必填项 资产owner
@@ -163,29 +150,20 @@ AType:    actionType, //必填项 IncreaseAsset 512
   Remark:   remark,   // 备注信息
 ```
 
-功能：  
-#### 更改owner  
 payload：
 ```
-type AssetObject struct {
- AssetId    uint64      `json:"assetId"`  //必填项 更改owner资产ID
- Number     uint64      `json:"Number"`//此处无效字段
- AssetName  string      `json:"assetName,omitempty"` //此处无效字段
- Symbol     string      `json:"symbol,omitempty"`//此处无效字段
- Amount     *big.Int    `json:"amount"` //此处无效字段
- Decimals   uint64      `json:"decimals"` //此处无效字段
- Founder    common.Name `json:"founder,omitempty"` //此处无效字段
- Owner      common.Name `json:"owner,omitempty"`//必填项 有效账号 不可为空
- AddIssue   *big.Int    `json:"addIssue"` //此处无效字段
- UpperLimit *big.Int    `json:"upperLimit"` //此处无效字段
- Contract   common.Name `json:"contract"` //此处无效字段
- Detail     string      `json:"detail"`   //此处无效字段
+type IncAsset struct {
+ AssetId  uint64      `json:"assetId,omitempty"` //必填项 增发资产ID
+ Amount   *big.Int    `json:"amount,omitempty"`  //增发数量 不可为0
+ Acceptor common.Name `json:"acceptor,omitempty"` //接收资产账号
 }
 ```
 
+功能：  
+#### 更改owner  
 action：
 ```
-AType:    actionType，//必填项 SetAssetOwner 515
+AType:    actionType，//必填项 SetAssetOwner 0x203
     Nonce:    nonce, //必填项
   AssetID:  assetID, //必填项 有效资产ID
   From:     from, //必填项 资产owner
@@ -196,29 +174,19 @@ AType:    actionType，//必填项 SetAssetOwner 515
   Remark:   remark,   // 备注信息
 ```
 
-功能：  
-#### 更新资产  
 payload：
 ```
-type AssetObject struct {
+type UpdateAssetOwner struct {
  AssetId    uint64      `json:"assetId"`  //必填项 更改owner资产ID
- Number     uint64      `json:"Number"`//此处无效字段
- AssetName  string      `json:"assetName,omitempty"` //此处无效字段
- Symbol     string      `json:"symbol,omitempty"`//此处无效字段
- Amount     *big.Int    `json:"amount"` //此处无效字段
- Decimals   uint64      `json:"decimals"` //此处无效字段
- Founder    common.Name `json:"founder,omitempty"` //必填项 有效账号 
  Owner      common.Name `json:"owner,omitempty"`//必填项 有效账号 不可为空
- AddIssue   *big.Int    `json:"addIssue"` //此处无效字段
- UpperLimit *big.Int    `json:"upperLimit"` //此处无效字段
- Contract   common.Name `json:"contract"` //为空表示非协议资产。非空为协议资产账户
- Detail     string      `json:"detail"`   //此处无效字段
 }
 ```
 
+功能：  
+#### 更新资产  
 action：
 ```
-AType:    actionType,//必填项 UpdateAsset 516
+AType:    actionType,//必填项 UpdateAsset 0x204
   Nonce:    nonce, //必填项
   AssetID:  assetID, //必填项 有效资产ID
   From:     from, //必填项 资产owner
@@ -229,16 +197,19 @@ AType:    actionType,//必填项 UpdateAsset 516
   Remark:   remark,   // 备注信息
 ```
 
-功能：  
-#### 销毁资产  
 payload：
 ```
-   nil
+type UpdateAsset struct {
+ AssetId    uint64      `json:"assetId"`  //必填项 更改owner资产ID
+ Founder    common.Name `json:"founder,omitempty"` //必填项 有效账号 
+}
 ```
 
+功能：  
+#### 销毁资产  
 action：
 ```
-AType:    actionType,//必填项 DestroyAsset 514
+AType:    actionType,//必填项 DestroyAsset 0x202
   Nonce:    nonce,//必填项
   AssetID:  assetID, //必填项 销毁资产ID
   From:     from, //销毁资产账号
@@ -249,19 +220,19 @@ AType:    actionType,//必填项 DestroyAsset 514
   Remark:   remark,   // 备注信息
 ```
 
+payload：
+```
+nil //填充此字段不影响交易结果
+```
+
 
 
 ## 模块：转账  
 功能：  
 #### 转账  
-payload：
-```
-nil
-```
-
 action：
 ```
-AType:    actionType, //必填项 Transfer 517
+AType:    actionType, //必填项 Transfer 0x205
   Nonce:    nonce, //必填项
   AssetID:  assetID, //必填项 转账资产ID
   From:     from, //必填项
@@ -272,11 +243,32 @@ AType:    actionType, //必填项 Transfer 517
   Remark:   remark,   // 备注信息
 ```
 
+payload：
+```
+nil //填充此字段不影响交易结果
+```
+
 
 
 ## 模块：dpos  
+
+[fractal共识介绍](#https://github.com/fractalplatform/fractal/wiki/fractal%E5%85%B1%E8%AF%86%E4%BB%8B%E7%BB%8D)
+
 功能：  
 #### 注册候选者  
+action：
+```
+AType:    actionType, //必填项 RegCadidate 0x300
+  Nonce:    nonce, //必填项 
+  AssetID:  assetID, //必填项 有效资产ID
+  From:     from, //必填项 注册候选者
+  To:       to, //必填项 fractal.dpos
+  GasLimit: gasLimit, //必填项
+  Amount:   new(big.Int), //必填项 候选者抵押数量
+  Payload:  payload,
+  Remark:   remark,   // 备注信息
+```
+
 payload：
 ```
 RegisterCadidate{
@@ -284,21 +276,21 @@ RegisterCadidate{
  }
 ```
 
+功能：  
+#### 更新候选者  
 action：
 ```
-AType:    actionType, //必填项 RegCadidate 768
+AType:    actionType, //必填项 UpdateCadidate 0x301
   Nonce:    nonce, //必填项 
   AssetID:  assetID, //必填项 有效资产ID
   From:     from, //必填项 注册候选者
   To:       to, //必填项 fractal.dpos
   GasLimit: gasLimit, //必填项
-  Amount:   new(big.Int), //必填项 候选者抵押数量
+  Amount:   new(big.Int), //必填项 大于等于0 候选者追加抵押数量
   Payload:  payload,
   Remark:   remark,   // 备注信息
 ```
 
-功能：  
-#### 更新候选者  
 payload：
 ```
 UpdateCadidate{
@@ -306,29 +298,11 @@ UpdateCadidate{
  }
 ```
 
-action：
-```
-AType:    actionType, //必填项 UpdateCadidate 769
-  Nonce:    nonce, //必填项 
-  AssetID:  assetID, //必填项 有效资产ID
-  From:     from, //必填项 注册候选者
-  To:       to, //必填项 fractal.dpos
-  GasLimit: gasLimit, //必填项
-  Amount:   new(big.Int), //必填项 候选者抵押数量
-  Payload:  payload,
-  Remark:   remark,   // 备注信息
-```
-
 功能：  
 #### 注销候选者  
-payload：
-```
-nil
-```
-
 action：
 ```
-AType:    actionType, //必填项 UnregCadidate 770
+AType:    actionType, //必填项 UnregCadidate 0x302
   Nonce:    nonce, //必填项 
   AssetID:  assetID, //必填项 有效资产ID
   From:     from, //必填项 注册候选者
@@ -337,18 +311,38 @@ AType:    actionType, //必填项 UnregCadidate 770
   Amount:   new(big.Int), //必填项 0
   Payload:  payload,
   Remark:   remark,   // 备注信息
+```
+
+payload：
+```
+nil
 ```
 
 功能：  
 #### 候选者取回抵押金  
+action：
+```
+AType:    actionType, //必填项 RefundCadidate 0x303
+  Nonce:    nonce, //必填项 
+  AssetID:  assetID, //必填项 有效资产ID
+  From:     from, //必填项 投票人
+  To:       to, //必填项 fractal.dpos
+  GasLimit: gasLimit, //必填项
+  Amount:   new(big.Int), //必填项 0
+  Payload:  payload,
+  Remark:   remark,   // 备注信息
+```
+
 payload：
 ```
 nil
 ```
 
+功能：  
+#### 投票  
 action：
 ```
-AType:    actionType, //必填项 RefundCadidate 771
+AType:    actionType, //必填项 VoteCadidate 0x304
   Nonce:    nonce, //必填项 
   AssetID:  assetID, //必填项 有效资产ID
   From:     from, //必填项 投票人
@@ -359,62 +353,19 @@ AType:    actionType, //必填项 RefundCadidate 771
   Remark:   remark,   // 备注信息
 ```
 
-
-功能：  
-#### 投票  
 payload：
 ```
 VoteCadidate{
-  Cadidate: Cadidate, //必填项 有效已注册候选者
-  Stake:    state, //必填项 投票量
+  Cadidate: common.Name, //必填项 有效已注册候选者
+  Stake:    big.Int, //必填项 投票量
  }
-```
-
-action：
-```
-AType:    actionType, //必填项 VoteCadidate 772
-  Nonce:    nonce, //必填项 
-  AssetID:  assetID, //必填项 有效资产ID
-  From:     from, //必填项 投票人
-  To:       to, //必填项 fractal.dpos
-  GasLimit: gasLimit, //必填项
-  Amount:   new(big.Int), //必填项 0
-  Payload:  payload,
-  Remark:   remark,   // 备注信息
 ```
 
 功能：  
 #### 将候选者加入黑名单  
-payload：
-```
-KickedCadidate{
-  Cadidates: cadidate, //必填项 已注册候选人列表
- }
-```
-
 action：
 ```
-AType:    actionType,//必填项 KickedCadidate 1024
- Nonce:    nonce, //必填项 
-  AssetID:  assetID, //必填项 有效资产ID
-  From:     from, //必填项 系统账号 fractal.admin
-  To:       to, //必填项 fractal.dpos
-  GasLimit: gasLimit, //必填项
-  Amount:   new(big.Int), //必填项 0
-  Payload:  payload,
-  Remark:   remark,   // 备注信息
-```
-
-功能：  
-#### 退出系统接管  
-payload：
-```
-nil
-```
-
-action：
-```
-AType:    actionType, //必填项 ExitTakeOver 1025
+AType:    actionType,//必填项 KickedCadidate 0x400
   Nonce:    nonce, //必填项 
   AssetID:  assetID, //必填项 有效资产ID
   From:     from, //必填项 系统账号 fractal.admin
@@ -423,19 +374,41 @@ AType:    actionType, //必填项 ExitTakeOver 1025
   Amount:   new(big.Int), //必填项 0
   Payload:  payload,
   Remark:   remark,   // 备注信息
+```
+
+payload：
+```
+KickedCadidate{
+  Cadidates: []common.Name, //必填项 已注册候选人列表
+ }
+```
+
+功能：  
+#### 退出系统接管  
+action：
+```
+AType:    actionType, //必填项 ExitTakeOver 0x401
+  Nonce:    nonce, //必填项 
+  AssetID:  assetID, //必填项 有效资产ID
+  From:     from, //必填项 系统账号 fractal.admin
+  To:       to, //必填项 fractal.dpos
+  GasLimit: gasLimit, //必填项
+  Amount:   new(big.Int), //必填项 0
+  Payload:  payload,
+  Remark:   remark,   // 备注信息
+```
+
+payload：
+```
+nil
 ```
 
 ## 模块：合约  
 功能：  
 #### 部署合约  
-payload：
-```
-abifile, binfile
-```
-
 action：
 ```
-AType:    actionType,//必填项 CreateContract 1
+AType:    actionType,//必填项 CreateContract 0x1
   Nonce:    nonce, //必填项
   AssetID:  assetID, //必填项 转账资产ID
   From:     from, //必填项
@@ -446,16 +419,16 @@ AType:    actionType,//必填项 CreateContract 1
   Remark:   remark,   // 备注信息
 ```
 
-功能：  
-#### 合约方法调用  
 payload：
 ```
-abifile, 合约方法名，方法参数
+合约 bytes code
 ```
 
+功能：  
+#### 合约方法调用  
 action：
 ```
-AType:    actionType, //必填项 CallContract 0
+AType:    actionType, //必填项 CallContract 0x0
   Nonce:    nonce, //必填项
   AssetID:  assetID, //转账资产ID
   From:     from, //必填项
@@ -466,3 +439,9 @@ AType:    actionType, //必填项 CallContract 0
   Remark:   remark,   // 备注信息
 ```
 
+payload：
+```
+bytes 合约方法名，方法参数
+```
+
+[solidity修改项](#https://github.com/fractalplatform/solidity/wiki/solidity%E4%BF%AE%E6%94%B9%E9%A1%B9)
