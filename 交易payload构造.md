@@ -101,6 +101,15 @@ type AuthorAction struct {
  ActionType AuthorActionType //必填项 0添加 1更新 2删除
  Author     *common.Author //必填项
 }     
+
+type Author struct {
+ Owner  `json:"owner"`         //用户名，地址或公钥
+ Weight uint64 `json:"weight"` //必填项 权重
+}
+
+Owner interface {
+ String() string
+}
 ```
 
 
