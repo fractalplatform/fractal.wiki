@@ -12,82 +12,84 @@ Usage:
   ft [command]
 
 Available Commands:
-  export      Export blockchain to file
-  help        Help about any command
-  import      Import a blockchain file
-  init        Bootstrap and initialize a new genesis block
-  version     Show current version
+  chain       区块链导入导出区块数据以及区块state裁剪使能或禁用 
+  debug       pprof 调试
+  help        显示帮助
+  init        初始化创世块
+  miner       控制挖矿命令
+  p2p         P2P 网络设置和查询
+  txpool      查询txpool状态和设置txpool最小gas价格
+  version     显示版本信息
 
 Flags:
-  -c, --config string                       TOML/YAML configuration file
-      --contractlog                         flag for db to store contrat internal transaction log.
-      --database_cache int                  Megabytes of memory allocated to internal database caching (default 768)
-  -d, --datadir string                      Data directory for the databases  (default "/Users/apple/Library/ft_ledger")
-      --debug_blockprofilerate int          Turn on block profiling with the given rate
-      --debug_cpuprofile string             Write CPU profile to the given file
-      --debug_memprofilerate int            Turn on memory profiling with the given rate (default 524288)
-      --debug_pprof                         Enable the pprof HTTP server
-      --debug_pprof_addr string             Pprof HTTP server listening interface (default "localhost")
-      --debug_pprof_port int                Pprof HTTP server listening port (default 6060)
-      --debug_trace string                  Write execution trace to the given file
-  -g, --genesis string                      Genesis json file
-      --gpo_blocks int                      Number of recent blocks to check for gas prices (default 20)
-      --gpo_percentile int                  Suggested gas price is the given percentile of a set of recent transaction gas prices (default 60)
-  -h, --help                                help for ft
-      --http_cors strings                   RPC:Which to accept cross origin (default [*])
-      --http_host string                    RPC:http host address (default "localhost")
-      --http_modules strings                RPC:http api's offered over the HTTP-RPC interface (default [ft,miner,dpos,account,txpool,fee,debug])
-      --http_port int                       RPC:http host port (default 8545)
-      --http_vhosts strings                 RPC:http virtual hostnames from which to accept requests (default [localhost])
-      --ipcpath string                      RPC:ipc file name (default "ft.ipc")
+  -c, --config string                       TOML/YAML 配置文件
+      --contractlog                         存储内部交易日志开关 (default false)
+      --database_cache int                  数据库内存缓存分配(单位: MB) (default 768)
+  -d, --datadir string                      数据存储目录 (default "$HOME/.ft_ledger")
+      --debug_blockprofilerate int          按指定频率打开block profiling
+      --debug_cpuprofile string             将CPU profile写入指定文件
+      --debug_memprofilerate int            按指定频率打开memory profiling (default 524288)
+      --debug_pprof                         启用pprof HTTP服务器
+      --debug_pprof_addr string             pprof HTTP服务器监听地址 (default "localhost")
+      --debug_pprof_port int                pprof HTTP服务器监听端口 (default 6060)
+      --debug_trace string                  将execution trace写入指定文件  
+  -g, --genesis string                      创世块json文件
+      --gpo_blocks int                      用于检查gas价格的最近块的个数 (default 20)
+      --gpo_percentile int                  建议gas价参考最近交易的gas价的百分位数 (default 60)    
+  -h, --help                                显示帮助
+      --http_cors strings                   允许跨域请求的域名列表 (default [*])
+      --http_host string                    HTTP RPC服务器地址 (default "localhost")
+      --http_modules strings                基于HTTP RPC接口提供的API (default [ft,dpos,fee,account])
+      --http_port int                       HTTP RPC服务器端口 (default 8545)
+      --http_vhosts strings                 HTTP RPC虚拟地址 (default [localhost])
+      --ipcpath string                      在datadir里的 IPC 文件名 (default "ft.ipc")
       --lightkdf                            Reduce key-derivation RAM & CPU usage at some expense of KDF strength
-      --log_backtrace string                Request a stack trace at a specific logging statement (e.g. "block.go:271")
-      --log_debug                           Prepends log messages with call-site location (file and line number)
-      --log_dir string                      Writes log records to file chunks at the given path
-      --log_level int                       Logging verbosity: 0=silent, 1=error, 2=warn, 3=info, 4=debug, 5=detail (default 3)
-      --log_module string                   Per-module verbosity: comma-separated list of <pattern>=<level> (e.g. ft/*=5,p2p=4)
-      --metrics_influxdb                    flag that open influxdb thad store statistical metrics
-      --metrics_influxdb_URL string         URL that connect influxdb (default "http://localhost:8086")
-      --metrics_influxdb_name string        Influxdb database name (default "metrics")
-      --metrics_influxdb_namespace string   Influxdb namespace (default "fractal/")
-      --metrics_influxdb_passwd string      Influxdb user passwd
-      --metrics_influxdb_user string        Indluxdb user name
-      --metrics_start                       flag that open statistical metrics
-      --miner_extra string                  Block extra data set by the miner (default "system")
-      --miner_name string                   Name for block mining rewards (default "fractal.admin")
-      --miner_private strings               Hex of private key for block mining rewards (default [289c2857d4598e37fb9647507e47a309d6133539bf21a8b9cb6df88fd5232032])
-      --miner_start                         Start miner generate block and process transaction
-      --p2p_bootnodes string                Node list file. BootstrapNodes are used to establish connectivity with the rest of the network
-      --p2p_dialratio int                   DialRatio controls the ratio of inbound to dialed connections
-      --p2p_id uint                         The ID of the p2p network. Nodes have different ID cannot communicate, even if they have same chainID and block data.
-      --p2p_listenaddr string               Network listening address (default ":2018")
-      --p2p_maxpeers int                    Maximum number of network peers  (default 10)
-      --p2p_maxpendpeers int                Maximum number of pending connection attempts
-      --p2p_name string                     The name sets the p2p node name of this server (default "Fractal-P2P")
-      --p2p_nodedb string                   The path to the database containing the previously seen live nodes in the network
-      --p2p_nodial                          The server will not dial any peers.
-      --p2p_nodiscovery                     Disables the peer discovery mechanism (manual peer addition)
-      --p2p_staticnodes string              Node list file. Static nodes are used as pre-configured connections which are always maintained and re-connected on disconnects
-      --p2p_trustnodes string               Node list file. Trusted nodes are usesd as pre-configured connections which are always allowed to connect, even above the peer limit
-      --statepruning_enable                 flag for enable/disable state pruning. (default true)
-      --txpool_accountqueue uint            Maximum number of non-executable transaction slots permitted per account (default 1280)
-      --txpool_accountslots uint            Number of executable transaction slots guaranteed per account (default 128)
-      --txpool_globalqueue uint             Minimum number of non-executable transaction slots for all accounts (default 4096)
-      --txpool_globalslots uint             Maximum number of executable transaction slots for all accounts (default 4096)
-      --txpool_journal string               Disk journal for local transaction to survive node restarts (default "transactions.rlp")
-      --txpool_lifetime duration            Maximum amount of time non-executable transaction are queued (default 3h0m0s)
-      --txpool_nolocals                     Disables price exemptions for locally submitted transactions
-      --txpool_pricebump uint               Price bump percentage to replace an already existing transaction (default 10)
-      --txpool_pricelimit uint              Minimum gas price limit to enforce for acceptance into the pool (default 1)
-      --txpool_rejournal duration           Time interval to regenerate the local transaction journal (default 1h0m0s)
-      --ws_exposeall                        RPC:ws exposes all API modules via the WebSocket RPC interface rather than just the public ones.
-      --ws_host string                      RPC:websocket host address (default "localhost")
-      --ws_modules strings                  RPC:ws api's offered over the WS-RPC interface (default [ft])
-      --ws_origins strings                  RPC:ws origins from which to accept websockets requests
-      --ws_port int                         RPC:websocket host port (default 8546)
+      --log_backtrace string                请求特定日志记录堆栈跟踪 (e.g. "block.go:271")
+      --log_debug                           突出显示调用位置日志 (文件名和行号)
+      --log_dir string                      将日志记录写入指定文件
+      --log_level int                       日志显示等级设置: 0=silent, 1=error, 2=warn, 3=info, 4=debug, 5=detail (default 3)
+      --log_module string                   每个模块的日志显示等级设置: comma-separated list of <pattern>=<level> (e.g. ft/*=5,p2p=4)
+      --metrics_influxdb                    启动数据库存储统计指标
+      --metrics_influxdb_URL string         metrics数据库 URL (default "http://localhost:8086")
+      --metrics_influxdb_name string        metrics数据库名 (default "metrics")
+      --metrics_influxdb_namespace string   metrics命名空间 (default "fractal/")
+      --metrics_influxdb_passwd string      metrics数据库密码
+      --metrics_influxdb_user string        metrics数据库用户名
+      --metrics_start                       启用metrics收集和报告 flag that open statistical metrics
+      --miner_extra string                  区块扩展信息 (default "system")
+      --miner_name string                   挖矿奖励账户 (default "fractal.admin")
+      --miner_private strings               挖矿奖励私钥 (default [289c2857d4598e37fb9647507e47a309d6133539bf21a8b9cb6df88fd5232032])
+      --miner_start                         开启挖矿
+      --p2p_bootnodes string                节点列表路径，用于与其他节点建立连接
+      --p2p_dialratio int                   P2P 主动连接和被动连接的连接比率
+      --p2p_id uint                         P2P 网络ID，节点的ID不同就不能互相通信
+      --p2p_listenaddr string               P2P 监听端口 (default ":2018")
+      --p2p_maxpeers int                    P2P 最大连接数量 (default 10)
+      --p2p_maxpendpeers int                P2P 最大连接握手数量 
+      --p2p_name string                     P2P 节点名称 (default "Fractal-P2P")
+      --p2p_nodedb string                   配置数据库路径，在网络中发现的节点写入数据库，默认保存在内存中
+      --p2p_nodial bool                     True 不主动连接任何节点 (default False)
+      --p2p_nodiscovery                     禁用节点发现机制 (手动添加节点)
+      --p2p_staticnodes string              静态节点列表路径，节点在断开时自动重新连接
+      --p2p_trustnodes string               信任节点列表路径  在达到节点最大连接数时允许节点连接
+      --statepruning_enable                 使能或禁止使用裁剪state (default true)
+      --txpool_accountqueue uint            每个账户允许不可执行最大交易槽数量 (default 1280)
+      --txpool_accountslots uint            每个账户保证可执行交易槽数量 (default 128)
+      --txpool_globalqueue uint             所有账户不可执行最大交易槽数量 (default 4096)
+      --txpool_globalslots uint             所有账户可执行最大交易槽数量 (default 4096)
+      --txpool_journal string               存储本地交易日志，用于节点重启 (default "transactions.rlp")
+      --txpool_lifetime duration            不可执行交易在队列中的最大生命周期 (default 3h0m0s)
+      --txpool_nolocals                     禁用对本地交易价格豁免
+      --txpool_pricebump uint               价格上涨百分比，取代已有交易 (default 10)
+      --txpool_pricelimit uint              加入交易池的最小gas价格限制 (default 1)
+      --txpool_rejournal duration           重新生成本地交易日志的时间间隔 (default 1h0m0s)
+      --ws_exposeall                        基于websocket RPC 接口公开所有API模块，不仅仅是公共模块
+      --ws_host string                      基于websocket RPC 服务器监听地址 (default "localhost")
+      --ws_modules strings                  基于websocket RPC 接口提供的API (default [ft])
+      --ws_origins strings                  基于websocket RPC 请求允许的源
+      --ws_port int                         基于websocket RPC 服务器监听端口 (default 8546)
 
 Use "ft [command] --help" for more information about a command.
-
 
 ```
 
@@ -107,13 +109,601 @@ Available Commands:
   version     Show current version
 
 Flags:
-  -d, --datadir string          Data directory for the databases
-  -h, --help                    help for ftfinder
-      --p2p_bootnodes string    Node list file. BootstrapNodes are used to establish connectivity with the rest of the network
-      --p2p_id uint             The ID of the p2p network. Nodes have different ID cannot communicate, even if they have same chainID and block data.
-      --p2p_listenaddr string   Network listening address
-      --p2p_nodedb string       The path to the database containing the previously seen live nodes in the network
+  -d, --datadir string          数据存储目录 (default "$HOME/.ft_ledger")
+  -h, --help                    显示帮助
+      --p2p_bootnodes string    节点列表路径，用于与其他节点建立连接
+      --p2p_id uint             P2P 网络ID，节点的ID不同就不能互相通信
+      --p2p_listenaddr string   P2P 监听端口 (default ":2018")
+      --p2p_nodedb string       配置数据库路径，在网络中发现的节点写入数据库，默认保存在内存中
 
 Use "ftfinder [command] --help" for more information about a command.
 
 ```
+
+### 命令行访问节点
+- [**chain**](#chain)：
+  - [export](#export)
+  - [import](#import)
+  - [startpure](#startpure)
+- [**debug**](#debug)
+  - [blockprofile](#blockprofile)
+  - [cpuprofile](#cpuprofile)
+  - [freeosmemory](#freeosmemory)
+  - [gcstats](#gcstats)
+  - [gotrace](#gotrace)
+  - [memstats](#memstats)
+  - [mutexprofile](#mutexprofile)
+  - [stacks](#stacks)
+  - [writememprofile](#writememprofile)
+- [**miner**](#miner)
+  - [force](#force)
+  - [mining](#mining)
+  - [setcoinbase](#setcoinbase)
+  - [setextra](#setextra)
+  - [start](#start)
+  - [stop](#stop)
+- [**p2p**](#p2p)
+  - [add](#add)
+  - [addbad](#addbad)
+  - [addtrusted](#addtrusted)
+  - [badcount](#badcount)
+  - [badlist](#badlist)
+  - [count](#count)
+  - [list](#list)
+  - [remove](#remove)
+  - [removebad](#removebad)
+  - [removetrusted](#removetrusted)
+  - [selfnode](#selfnode)
+- [**txpool**](#txpool)
+  - [content](#content)
+  - [setgasprice](#setgasprice)
+  - [status](#status)
+---
+
+#### chain
+```
+区块链导入导出区块数据以及区块state裁剪使能或禁用
+
+Usage:
+  ft chain [command]
+
+Available Commands:
+  export      导出区块数据到文件
+  import      从文件导入区块数据
+  startpure   使能或禁用裁剪state
+
+Flags:
+  -h, --help   显示chain帮助
+
+Use "ft chain [command] --help" for more information about a command.
+```
+
+#### export
+```
+导出区块数据到文件
+
+Usage:
+  ft chain export -d <datadir> <导出文件路径> [开始区块高度] [结束区块高度]
+  
+Flags:
+  -d, --datadir string   数据存储目录  (default "$HOME/.ft_ledger")
+  -h, --help             显示帮助
+```
+
+#### import
+```
+导入区块数据
+
+Usage:
+  ft chain import -d <datadir> -g <genesis.json> <导入文件路径>
+
+Flags:
+  -d, --datadir string   数据存储目录  (default "$HOME/.ft_ledger")
+  -g, --genesis string   创世块配置文件
+  -h, --help             显示帮助
+```
+
+#### startpure
+```
+使能或禁用裁剪 state
+
+Usage:
+  ft chain startpure -i <ipc path> <enable/disable>
+
+Flags:
+  -h, --help             显示帮助
+  -i, --ipcpath string   IPC 路径 (default "$HOME/.ft_ledger/ft.ipc")
+```
+
+#### debug
+```
+Offers and API for debug pprof
+
+Usage:
+  ft debug [command]
+
+Available Commands:
+  blockprofile    按指定频率打开block profiling，并将数据写入文件
+  cpuprofile      按指定频率打开CPU profile，并将数据写入文件
+  freeosmemory    将未使用的内存返回给操作系统
+  gcstats         获取垃圾回收统计信息
+  gotrace         按指定频率打开tracing，并将数据写入文件
+  memstats        获取内存状态信息
+  mutexprofile    按指定频率打开mutex profiling，并将数据写入文件
+  stacks          获取所有goroutines堆栈信息
+  writememprofile 将内存分配信息写入指定文件.
+
+Flags:
+  -h, --help             显示帮助
+  -i, --ipcpath string   IPC 路径 (default "$HOME/.ft_ledger/ft.ipc")
+
+Use "ft debug [command] --help" for more information about a command.
+```
+
+#### blockprofile
+```
+按指定频率打开block profiling，并将数据写入文件
+
+Usage:
+  ft debug blockprofile <file> <nsec>  [flags]
+
+Flags:
+  -h, --help   显示帮助
+
+Global Flags:
+  -i, --ipcpath string   IPC 路径 (default "$HOME/.ft_ledger/ft.ipc")
+```
+
+#### cpuprofile
+```
+按指定频率打开CPU profile，并将数据写入文件
+
+Usage:
+  ft debug cpuprofile <file> <nsec>  [flags]
+
+Flags:
+  -h, --help   显示帮助
+
+Global Flags:
+  -i, --ipcpath string   IPC 路径 (default "$HOME/.ft_ledger/ft.ipc")
+```
+
+#### freeosmemory
+```
+将未使用的内存返回给操作系统
+
+Usage:
+  ft debug freeosmemory  [flags]
+
+Flags:
+  -h, --help   显示帮助
+
+Global Flags:
+  -i, --ipcpath string   IPC 路径 (default "$HOME/.ft_ledger/ft.ipc")
+```
+
+#### gcstats
+```
+获取垃圾回收统计信息
+
+Usage:
+  ft debug gcstats  [flags]
+
+Flags:
+  -h, --help   显示帮助
+
+Global Flags:
+  -i, --ipcpath string   IPC 路径 (default "$HOME/.ft_ledger/ft.ipc")
+```
+
+#### gotrace
+```
+按指定频率打开tracing，并将数据写入文件
+
+Usage:
+  ft debug gotrace <file> <nsec>  [flags]
+
+Flags:
+  -h, --help   显示帮助
+
+Global Flags:
+  -i, --ipcpath string   IPC 路径 (default "$HOME/.ft_ledger/ft.ipc")
+```
+
+#### memstats
+```
+获取内存状态信息
+
+Usage:
+  ft debug memstats  [flags]
+
+Flags:
+  -h, --help   显示帮助
+
+Global Flags:
+  -i, --ipcpath string   IPC 路径 (default "$HOME/.ft_ledger/ft.ipc")
+```
+
+#### mutexprofile
+```
+按指定频率打开mutex profiling，并将数据写入文件
+
+Usage:
+  ft debug mutexprofile <file> <nsec>  [flags]
+
+Flags:
+  -h, --help   显示帮助
+
+Global Flags:
+  -i, --ipcpath string   IPC 路径 (default "$HOME/.ft_ledger/ft.ipc")
+```
+
+#### stacks
+```
+获取所有goroutines堆栈信息
+
+Usage:
+  ft debug stacks [flags]
+
+Flags:
+  -h, --help   显示帮助
+
+Global Flags:
+  -i, --ipcpath string   IPC 路径 (default "$HOME/.ft_ledger/ft.ipc")
+```
+#### writememprofile
+```
+将内存分配信息写入指定文件
+
+Usage:
+  ft debug writememprofile <file> [flags]
+
+Flags:
+  -h, --help   显示帮助
+
+Global Flags:
+  -i, --ipcpath string   IPC 路径 (default "$HOME/.ft_ledger/ft.ipc")
+```
+
+#### miner
+```
+挖矿命令
+
+Usage:
+  ft miner [command]
+
+Available Commands:
+  force       启动挖矿
+  mining      获取挖矿状态
+  setcoinbase 设置挖矿账户
+  setextra    设置由该节点打包的区块的额外数据
+  start       启动挖矿
+  stop        停止挖矿
+
+Flags:
+  -h, --help             显示帮助
+  -i, --ipcpath string   IPC 路径 (default "/home/ubuntu/.ft_ledger/ft.ipc")
+
+Use "ft miner [command] --help" for more information about a command.
+```
+#### force
+```
+启动挖矿
+
+Usage:
+  ft miner force  [flags]
+
+Flags:
+  -h, --help   help for force
+
+Global Flags:
+  -i, --ipcpath string   IPC 路径 (default "$HOME/.ft_ledger/ft.ipc")
+```
+#### mining
+```
+获取挖矿状态
+
+Usage:
+  ft miner mining [flags]
+
+Flags:
+  -h, --help   help for mining
+
+Global Flags:
+  -i, --ipcpath string   IPC 路径 (default "$HOME/.ft_ledger/ft.ipc")
+```
+#### setcoinbase
+```
+设置挖矿账户
+
+Usage:
+  ft miner setcoinbase <name> <privKeys file> [flags]
+
+Flags:
+  -h, --help   help for setcoinbase
+
+Global Flags:
+  -i, --ipcpath string   IPC 路径 (default "$HOME/.ft_ledger/ft.ipc")
+```
+#### setextra
+```
+设置由该节点打包的区块的额外数据
+
+Usage:
+  ft miner setextra <extra> [flags]
+
+Flags:
+  -h, --help   help for setextra
+
+Global Flags:
+  -i, --ipcpath string   IPC 路径 (default "$HOME/.ft_ledger/ft.ipc")
+```
+#### start
+```
+启动挖矿
+
+Usage:
+  ft miner start [flags]
+
+Flags:
+  -h, --help   help for start
+
+Global Flags:
+  -i, --ipcpath string   IPC 路径 (default "$HOME/.ft_ledger/ft.ipc")
+```
+#### stop
+```
+停止挖矿
+
+Usage:
+  ft miner stop [flags]
+
+Flags:
+  -h, --help   help for stop
+
+Global Flags:
+  -i, --ipcpath string   IPC 路径 (default "$HOME/.ft_ledger/ft.ipc")
+```
+
+#### p2p
+```
+Offers and API for p2p networking
+
+Usage:
+  ft p2p [command]
+
+Available Commands:
+  add           连接节点
+  addbad        把节点添加到黑名单中
+  addtrusted    把节点添加到信任节点集
+  badcount      获取黑名单节点数量
+  badlist       获取黑名单节点列表
+  count         获取连接的节点数量
+  list          获取连接的节点列表
+  remove        断开节点
+  removebad     把节点从黑名单中移出
+  removetrusted 把节点从信任节点集中移出，但不自动断开连接
+  selfnode      获取节点地址
+
+Flags:
+  -h, --help             显示帮助
+  -i, --ipcpath string   IPC 路径 (default "$HOME/.ft_ledger/ft.ipc")
+
+Use "ft p2p [command] --help" for more information about a command.
+```
+
+#### add
+```
+连接节点
+
+Usage:
+  ft p2p add <url> [flags]
+
+Flags:
+  -h, --help   显示帮助
+
+Global Flags:
+  -i, --ipcpath string   IPC 路径 (default "$HOME/.ft_ledger/ft.ipc")
+```
+
+#### addbad
+```
+把节点添加到黑名单中
+
+Usage:
+  ft p2p addbad <url> [flags]
+
+Flags:
+  -h, --help   显示帮助
+
+Global Flags:
+  -i, --ipcpath string   IPC 路径 (default "$HOME/.ft_ledger/ft.ipc")
+```
+
+#### addtrusted
+```
+把节点添加到信任节点集
+
+Usage:
+  ft p2p addtrusted <url> [flags]
+
+Flags:
+  -h, --help   显示帮助
+
+Global Flags:
+  -i, --ipcpath string   IPC 路径 (default "$HOME/.ft_ledger/ft.ipc")
+```
+
+#### badcount
+```
+获取黑名单节点数量
+
+Usage:
+  ft p2p badcount [flags]
+
+Flags:
+  -h, --help   显示帮助
+
+Global Flags:
+  -i, --ipcpath string   IPC 路径 (default "$HOME/.ft_ledger/ft.ipc")
+```
+
+#### badlist
+```
+获取黑名单节点列表
+
+Usage:
+  ft p2p badlist [flags]
+
+Flags:
+  -h, --help   显示帮助
+
+Global Flags:
+  -i, --ipcpath string   IPC 路径 (default "$HOME/.ft_ledger/ft.ipc")
+```
+
+#### count 
+```
+获取连接的节点数量
+
+Usage:
+  ft p2p count [flags]
+
+Flags:
+  -h, --help   显示帮助
+
+Global Flags:
+  -i, --ipcpath string   IPC 路径 (default "$HOME/.ft_ledger/ft.ipc")
+```
+
+#### list
+```
+获取连接的节点列表
+
+Usage:
+  ft p2p list [flags]
+
+Flags:
+  -h, --help   显示帮助
+
+Global Flags:
+  -i, --ipcpath string   IPC 路径 (default "$HOME/.ft_ledger/ft.ipc")
+```
+
+#### remove
+```
+断开节点
+
+Usage:
+  ft p2p remove <url> [flags]
+
+Flags:
+  -h, --help   显示帮助
+
+Global Flags:
+  -i, --ipcpath string   IPC 路径 (default "$HOME/.ft_ledger/ft.ipc")
+```
+
+#### removebad
+```
+把节点从黑名单中移出
+
+Usage:
+  ft p2p removebad <url> [flags]
+
+Flags:
+  -h, --help   显示帮助
+
+Global Flags:
+  -i, --ipcpath string   IPC 路径 (default "$HOME/.ft_ledger/ft.ipc")
+```
+
+#### removetrusted
+```
+把节点从信任节点集中移出，但不自动断开连接
+
+Usage:
+  ft p2p removetrusted <url> [flags]
+
+Flags:
+  -h, --help   显示帮助
+
+Global Flags:
+  -i, --ipcpath string   IPC 路径 (default "$HOME/.ft_ledger/ft.ipc")
+```
+
+#### selfnode
+```
+获取节点地址
+
+Usage:
+  ft p2p selfnode [flags]
+
+Flags:
+  -h, --help   显示帮助
+
+Global Flags:
+  -i, --ipcpath string   IPC 路径 (default "$HOME/.ft_ledger/ft.ipc")
+```
+
+#### txpool
+```
+Query txpool state and change txpool the Minimum gas price
+
+Usage:
+  ft txpool [command]
+
+Available Commands:
+  content     查询txpool的详细信息.
+  setgasprice 设置gas价格 
+  status      查询txpool状态
+
+Flags:
+  -h, --help             显示帮助
+  -i, --ipcpath string   IPC 路径 (default "$HOME/.ft_ledger/ft.ipc")
+
+Use "ft txpool [command] --help" for more information about a command.
+```
+
+#### content
+```
+查询txpool的详细信息
+
+Usage:
+  ft txpool content  [flags]
+
+Flags:
+  -h, --help   显示帮助
+
+Global Flags:
+  -i, --ipcpath string   IPC 路径 (default "$HOME/.ft_ledger/ft.ipc")
+```
+
+#### setgasprice
+```
+设置gas价格
+
+Usage:
+  ft txpool setgasprice <gasprice uint64>  [flags]
+
+Flags:
+  -h, --help   显示帮助
+
+Global Flags:
+  -i, --ipcpath string   IPC 路径 (default "$HOME/.ft_ledger/ft.ipc")
+```
+
+#### status
+```
+查询txpool状态
+
+Usage:
+  ft txpool status  [flags]
+
+Flags:
+  -h, --help   显示帮助
+
+Global Flags:
+  -i, --ipcpath string   IPC 路径 (default "$HOME/.ft_ledger/ft.ipc")
+```
+
