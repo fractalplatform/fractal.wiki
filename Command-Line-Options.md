@@ -12,9 +12,11 @@ Usage:
   ft [command]
 
 Available Commands:
-  chain       区块链导入导出区块数据以及区块state裁剪使能或禁用 
+  chain       state裁剪使能或禁用 
   debug       pprof 调试
+  export      导出区块数据到文件
   help        显示帮助
+  import      导入区块数据
   init        初始化创世块
   miner       控制挖矿命令
   p2p         P2P 网络设置和查询
