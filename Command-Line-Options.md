@@ -180,7 +180,7 @@ Example:
   "currentNumber": 111140
 }
 ```
-
+---
 #### blockprofile
 ```
 按指定频率打开block profiling，并将数据写入文件
@@ -194,7 +194,7 @@ Flags:
 Global Flags:
   -i, --ipcpath string   IPC 路径 (default "$HOME/.ft_ledger/ft.ipc")
 ```
-
+---
 #### cpuprofile
 ```
 按指定频率打开CPU profile，并将数据写入文件
@@ -208,7 +208,7 @@ Flags:
 Global Flags:
   -i, --ipcpath string   IPC 路径 (default "$HOME/.ft_ledger/ft.ipc")
 ```
-
+---
 #### freeosmemory
 ```
 将未使用的内存返回给操作系统
@@ -222,7 +222,7 @@ Flags:
 Global Flags:
   -i, --ipcpath string   IPC 路径 (default "$HOME/.ft_ledger/ft.ipc")
 ```
-
+---
 #### gcstats
 ```
 获取垃圾回收统计信息
@@ -236,7 +236,7 @@ Flags:
 Global Flags:
   -i, --ipcpath string   IPC 路径 (default "$HOME/.ft_ledger/ft.ipc")
 ```
-
+---
 #### gotrace
 ```
 按指定频率打开tracing，并将数据写入文件
@@ -250,7 +250,7 @@ Flags:
 Global Flags:
   -i, --ipcpath string   IPC 路径 (default "$HOME/.ft_ledger/ft.ipc")
 ```
-
+---
 #### memstats
 ```
 获取内存状态信息
@@ -264,7 +264,7 @@ Flags:
 Global Flags:
   -i, --ipcpath string   IPC 路径 (default "$HOME/.ft_ledger/ft.ipc")
 ```
-
+---
 #### mutexprofile
 ```
 按指定频率打开mutex profiling，并将数据写入文件
@@ -278,7 +278,7 @@ Flags:
 Global Flags:
   -i, --ipcpath string   IPC 路径 (default "$HOME/.ft_ledger/ft.ipc")
 ```
-
+---
 #### stacks
 ```
 获取所有goroutines堆栈信息
@@ -292,6 +292,7 @@ Flags:
 Global Flags:
   -i, --ipcpath string   IPC 路径 (default "$HOME/.ft_ledger/ft.ipc")
 ```
+---
 #### writememprofile
 ```
 将内存分配信息写入指定文件
@@ -305,7 +306,7 @@ Flags:
 Global Flags:
   -i, --ipcpath string   IPC 路径 (default "$HOME/.ft_ledger/ft.ipc")
 ```
-
+---
 #### force
 ```
 启动挖矿
@@ -328,7 +329,7 @@ Example:
 # Result
 true
 ```
-
+------
 #### mining
 ```
 获取挖矿状态
@@ -350,7 +351,7 @@ Example:
 # Result
 true
 ```
-
+---
 #### setcoinbase
 ```
 设置挖矿账户
@@ -376,7 +377,7 @@ Example:
 	"result": true  
 }
 ```
-
+---
 #### setextra
 ```
 设置由该节点打包的区块的额外数据
@@ -402,7 +403,7 @@ Example:
 	"result": null  
 }
 ```
-
+---
 #### start
 ```
 启动挖矿
@@ -424,7 +425,7 @@ Example:
 # Result
 true
 ```
-
+---
 #### stop
 ```
 停止挖矿
@@ -446,7 +447,7 @@ Example:
 # Result
 true
 ```
-
+---
 #### add
 ```
 连接节点
@@ -468,7 +469,7 @@ Example:
 # Result
 true
 ```
-
+---
 #### addbad
 ```
 把节点添加到黑名单中
@@ -490,7 +491,7 @@ Example:
 # Result
 true
 ```
-
+---
 #### addtrusted
 ```
 把节点添加到信任节点集
@@ -512,7 +513,7 @@ Example:
 # Result
 true
 ```
-
+---
 #### badcount
 ```
 获取黑名单节点数量
@@ -534,7 +535,7 @@ Example:
 # Result
 2
 ```
-
+---
 #### badlist
 ```
 获取黑名单节点列表
@@ -557,7 +558,7 @@ Example:
 "fnode://4cc261784f24f1f12b7b5251f2626c4e0749676f18ef03080d3fbdc71644bfa04b9868583f44c1c1a495afa211f4c37329a78c4ce6f04ec19ed5a3ff4a52820d@127.0.0.1:2015"   
 "fnode://4cc261784f24f1f12b7b5251f2626c4e0749676f18ef03080d3fbdc71644bfa04b9868583f44c1c1a495afa211f4c37329a78c4ce6f04ec19ed5a3ff4a52820d@127.0.0.1:2015"
 ```
-
+---
 #### count 
 ```
 获取连接的节点数量
@@ -579,7 +580,7 @@ Example:
 # Result
 3
 ```
-
+---
 #### list
 ```
 获取连接的节点列表
@@ -602,7 +603,7 @@ Example:
 "fnode://4cc261784f24f1f12b7b5251f2626c4e0749676f18ef03080d3fbdc71644bfa04b9868583f44c1c1a495afa211f4c37329a78c4ce6f04ec19ed5a3ff4a52820d@127.0.0.1:2015"   
 "fnode://4cc261784f24f1f12b7b5251f2626c4e0749676f18ef03080d3fbdc71644bfa04b9868583f44c1c1a495afa211f4c37329a78c4ce6f04ec19ed5a3ff4a52820d@127.0.0.1:2015"
 ```
-
+---
 #### remove
 ```
 断开节点
@@ -624,7 +625,7 @@ Example:
 # Result
 true
 ```
-
+---
 #### removebad
 ```
 把节点从黑名单中移出
@@ -646,7 +647,7 @@ Example:
 # Result
 true
 ```
-
+---
 #### removetrusted
 ```
 把节点从信任节点集中移出，但不自动断开连接
@@ -668,7 +669,7 @@ Example:
 # Result
 true
 ```
-
+---
 #### selfnode
 ```
 获取节点地址
@@ -690,7 +691,7 @@ Example:
 # Result
 "fnode://4cc261784f24f1f12b7b5251f2626c4e0749676f18ef03080d3fbdc71644bfa04b9868583f44c1c1a495afa211f4c37329a78c4ce6f04ec19ed5a3ff4a52820d@127.0.0.1:2015"
 ```
-
+---
 #### content
 ```
 查询txpool的详细信息
@@ -719,7 +720,7 @@ Example:
 	}
 }
 ```
-
+---
 #### setgasprice
 ```
 设置gas价格
@@ -741,7 +742,7 @@ Example:
 # Result
 true
 ```
-
+---
 #### status
 ```
 查询txpool状态
