@@ -13,7 +13,6 @@
   - [account_getAssetAmountByTime](#account_getAssetAmountByTime)
   - [account_getSnapshotTime](#account_getSnapshotTime)
   - [ft_sendRawTransaction](#ft_sendrawtransaction)
-  - [ft_sendTransaction](#ft_sendTransaction)
   - [ft_getBlockByHash](#ft_getblockbyhash)
   - [ft_getBlockByNumber](#ft_getblockbynumber)
   - [ft_getCurrentBlock](#ft_getCurrentBlock)
@@ -88,7 +87,7 @@ Function:get information of the account by name
 
 Argments:
 1. accountName - Name of the account
->params: ['ftsystemio']
+>params: ['fractal.admin']
 
 Response:
 Object - object represents account,null if not found
@@ -98,31 +97,45 @@ Example:
 // Request
 
 ```
-curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"account_getAccountByName","params":["ftsystemio"],"id":1}' http://localhost:8545
+curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"account_getAccountByName","params":["fractal.admin"],"id":1}' http://localhost:8545
 
 ```
 
 // Result
 
 ```
-{  
-	"jsonrpc": "2.0",  
-	"id": 1,  
-	"result": {  
-		"AcctName": "ftsystemio",  
-		"Nonce": 0,  
-		"PublicKey": "0x047db227d7094ce215c3a0f57e1bcc732551fe351f94249471934567e0f5dc1bf795962b8cccb87a2eb56b29fbe37d614e2f4c3c45b789ae4f1f51f4cb21972ffd",  
-		"Code": "",  
-		"CodeHash": "0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470",  
-		"CodeSize": 0,  
-		"Balances": [{  
-			"AssetID": 1,  
-			"Balance": 200000000000100000000  
-		}],  
-		"Suicide": false,  
-		"Destroy": false  
-	}  
-}  
+{
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": {
+        "accountName": "fractal.admin",
+        "founder": "fractal.admin",
+        "accountID": 4098,
+        "number": 0,
+        "nonce": 0,
+        "code": "",
+        "codeHash": "0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470",
+        "codeSize": 0,
+        "threshold": 1,
+        "updateAuthorThreshold": 1,
+        "authorVersion": "0xcef3cd8eb9a2c3253a5a21abd3991f19b9deb8eda8ac38ed0951a74d5318c652",
+        "balances": [
+            {
+                "assetID": 0,
+                "balance": 1e+29
+            }
+        ],
+        "authors": [
+            {
+                "owner": "0x047db227d7094ce215c3a0f57e1bcc732551fe351f94249471934567e0f5dc1bf795962b8cccb87a2eb56b29fbe37d614e2f4c3c45b789ae4f1f51f4cb21972ffd",
+                "weight": 1
+            }
+        ],
+        "suicide": false,
+        "destroy": false,
+        "description": ""
+    }
+}
 ```
 
 ***
@@ -215,7 +228,6 @@ Function: get information of the asset by its name
 
 Argments:
 1. assetName - Name of the asset
->params: ['ftper foundation']
 
 Response:
 Object - object represents asset,null if not found
@@ -225,23 +237,27 @@ Example:
 // Request
 
 ```
-curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"account_getAssetInfoByName","params":["ftper foundation"],"id":1}' http://localhost:8545
+curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"account_getAssetInfoByName","params":["ftoken"],"id":1}' http://localhost:8545
 ```
 
 // Result
 
 ```
 {
-	"jsonrpc": "2.0",
-	"id": 1,
-	"result": {
-		"assetid": 1,
-		"assetname": "ftper foundation",
-		"symbol": "ft",
-		"amount": 100000000,
-		"decimals": 18,
-		"owner": "ftsystemio"
-	}
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": {
+        "assetName": "ftoken",
+        "symbol": "ft",
+        "amount": 1e+29,
+        "decimals": 18,
+        "founder": "fractal.admin",
+        "owner": "fractal.admin",
+        "addIssue": 1e+29,
+        "upperLimit": 1e+29,
+        "contract": "",
+        "description": ""
+    }
 }
 ```
 
@@ -423,35 +439,6 @@ Example:
 
 ```
 curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"ft_sendRawTransaction","params":["0xd46e8dd67c5d32be8d46e8dd67c5d32be8058bb8eb970870f072445675058bb8eb970870f072445675"],"id":1}' http://localhost:8545
-```
-
-// Result
-
-```
-{  
-  "id":1,  
-  "jsonrpc": "2.0",  
-  "result": "0xe670ec64341771606e55d6b4ca35a1a6b75ee3d5145a99d05921026d1527331"  
-}  
-```
-
-***
-
-#### ft_sendTransaction
-Function:send transaction to node
-
-Argments:
-Object - the object represents a transaction
-
-Response:
-data - hash value of the transaction, 0 if the transaction is invalid
-
-Example:
-
-// Request
-
-```
-curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"ft_sendTransaction","params":[{"chainID":1,"actionType":256,"gasAssetId":1,"from":"ftsystemio","to":"ftsystemio","nonce":3659,"assetId":1,"gas":200000,"gasPrice":1,"value":0,"data":"0xf8508a746573747465737431318050b841047db227d7094ce215c3a0f57e1bcc732551fe351f94249471934567e0f5dc1bf795962b8cccb87a2eb56b29fbe37d614e2f4c3c45b789ae4f1f51f4cb21972ffd","password":"ftsystem"}],"id":1}' http://localhost:8545
 ```
 
 // Result
