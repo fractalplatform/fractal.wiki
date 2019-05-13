@@ -164,7 +164,7 @@ Use "ftfinder [command] --help" for more information about a command.
 使能或禁用裁剪 state
 
 Usage:
-  ft chain startpure -i <ipc path> <enable/disable>
+  ft chain startpure <enable/disable> [flags]
 
 Flags:
   -h, --help             显示帮助
@@ -804,3 +804,4 @@ Example:
     "queued": 0
 }
 ```
+
