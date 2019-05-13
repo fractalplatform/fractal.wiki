@@ -25,7 +25,7 @@ Available Commands:
 
 Flags:
   -c, --config string                       TOML/YAML 配置文件
-      --contractlog                         存储内部交易日志开关 (default false)
+      --contractlog bool                    存储内部交易日志开关 (default false)
       --database_cache int                  数据库内存缓存分配(单位: MB) (default 768)
   -d, --datadir string                      数据存储目录 (default "$HOME/.ft_ledger")
       --debug_blockprofilerate int          按指定频率打开block profiling
@@ -73,7 +73,7 @@ Flags:
       --p2p_nodiscovery                     禁用节点发现机制 (手动添加节点)
       --p2p_staticnodes string              静态节点列表路径，节点在断开时自动重新连接
       --p2p_trustnodes string               信任节点列表路径  在达到节点最大连接数时允许节点连接
-      --statepruning_enable                 使能或禁止使用裁剪state (default true)
+      --statepruning_enable bool            使能或禁止使用裁剪state (default true)
       --txpool_accountqueue uint            每个账户允许不可执行最大交易槽数量 (default 1280)
       --txpool_accountslots uint            每个账户保证可执行交易槽数量 (default 128)
       --txpool_globalqueue uint             所有账户不可执行最大交易槽数量 (default 4096)
@@ -173,7 +173,7 @@ Flags:
 Example:
 ```
 # Request
-./build/bin/ft chain startpure enable -i $HOME/.ft_ledger/ft.ipc 
+./build/bin/ft chain startpure enable
 
 # Result
 {
@@ -325,7 +325,7 @@ Global Flags:
 Example:
 ```
 # Request
-./build/bin/ft miner force -i $HOME/.ft_ledger/ft.ipc 
+./build/bin/ft miner force
 
 # Result
 true
@@ -339,7 +339,7 @@ Usage:
   ft miner mining [flags]
 
 Flags:
-  -h, --help   help for mining
+  -h, --help   显示帮助
 
 Global Flags:
   -i, --ipcpath string   IPC 路径 (default "$HOME/.ft_ledger/ft.ipc")
@@ -361,7 +361,7 @@ Usage:
   ft miner setcoinbase <name> <privKeys file> [flags]
 
 Flags:
-  -h, --help   help for setcoinbase
+  -h, --help   显示帮助
 
 Global Flags:
   -i, --ipcpath string   IPC 路径 (default "$HOME/.ft_ledger/ft.ipc")
@@ -369,14 +369,10 @@ Global Flags:
 Example:
 ```
 # Request
-./build/bin/ft miner setcoinbase "miner_account","580b61f6ead9d518f0bd02afd53219ca23aaa0a9891f70ae74cf31e1185734dc"  -i $HOME/.ft_ledger/ft.ipc 
+./build/bin/ft miner setcoinbase "miner_account","580b61f6ead9d518f0bd02afd53219ca23aaa0a9891f70ae74cf31e1185734dc"
 
 # Result
-{  
-	"jsonrpc": "2.0",  
-	"id": 1,  
-	"result": true  
-}
+true  
 ```
 ---
 #### setextra
@@ -387,7 +383,7 @@ Usage:
   ft miner setextra <extra> [flags]
 
 Flags:
-  -h, --help   help for setextra
+  -h, --help   显示帮助
 
 Global Flags:
   -i, --ipcpath string   IPC 路径 (default "$HOME/.ft_ledger/ft.ipc")
@@ -395,14 +391,10 @@ Global Flags:
 Example:
 ```
 # Request
-./build/bin/ft miner setextra "hello world"  -i $HOME/.ft_ledger/ft.ipc 
+./build/bin/ft miner setextra "hello world"
 
 # Result
-{  
-	"jsonrpc": "2.0",  
-	"id": 1,  
-	"result": null  
-}
+true
 ```
 ---
 #### start
@@ -413,7 +405,7 @@ Usage:
   ft miner start [flags]
 
 Flags:
-  -h, --help   help for start
+  -h, --help   显示帮助
 
 Global Flags:
   -i, --ipcpath string   IPC 路径 (default "$HOME/.ft_ledger/ft.ipc")
@@ -421,7 +413,7 @@ Global Flags:
 Example:
 ```
 # Request
-./build/bin/ft miner start -i $HOME/.ft_ledger/ft.ipc 
+./build/bin/ft miner start
 
 # Result
 true
@@ -435,7 +427,7 @@ Usage:
   ft miner stop [flags]
 
 Flags:
-  -h, --help   help for stop
+  -h, --help   显示帮助
 
 Global Flags:
   -i, --ipcpath string   IPC 路径 (default "$HOME/.ft_ledger/ft.ipc")
@@ -443,7 +435,7 @@ Global Flags:
 Example:
 ```
 # Request
-./build/bin/ft miner stop -i $HOME/.ft_ledger/ft.ipc 
+./build/bin/ft miner stop
 
 # Result
 true
@@ -465,7 +457,7 @@ Global Flags:
 Example:
 ```
 # Request
-./build/bin/ft p2p add "fnode://4cc261784f24f1f12b7b5251f2626c4e0749676f18ef03080d3fbdc71644bfa04b9868583f44c1c1a495afa211f4c37329a78c4ce6f04ec19ed5a3ff4a52820d@127.0.0.1:2015" -i $HOME/.ft_ledger/ft.ipc 
+./build/bin/ft p2p add "fnode://4cc261784f24f1f12b7b5251f2626c4e0749676f18ef03080d3fbdc71644bfa04b9868583f44c1c1a495afa211f4c37329a78c4ce6f04ec19ed5a3ff4a52820d@127.0.0.1:2015"
 
 # Result
 true
@@ -487,7 +479,7 @@ Global Flags:
 Example:
 ```
 # Request
-./build/bin/ft p2p addbad "fnode://4cc261784f24f1f12b7b5251f2626c4e0749676f18ef03080d3fbdc71644bfa04b9868583f44c1c1a495afa211f4c37329a78c4ce6f04ec19ed5a3ff4a52820d@127.0.0.1:2015" -i $HOME/.ft_ledger/ft.ipc 
+./build/bin/ft p2p addbad "fnode://4cc261784f24f1f12b7b5251f2626c4e0749676f18ef03080d3fbdc71644bfa04b9868583f44c1c1a495afa211f4c37329a78c4ce6f04ec19ed5a3ff4a52820d@127.0.0.1:2015"
 
 # Result
 true
@@ -509,7 +501,7 @@ Global Flags:
 Example:
 ```
 # Request
-./build/bin/ft p2p addtrusted "fnode://4cc261784f24f1f12b7b5251f2626c4e0749676f18ef03080d3fbdc71644bfa04b9868583f44c1c1a495afa211f4c37329a78c4ce6f04ec19ed5a3ff4a52820d@127.0.0.1:2015" -i $HOME/.ft_ledger/ft.ipc 
+./build/bin/ft p2p addtrusted "fnode://4cc261784f24f1f12b7b5251f2626c4e0749676f18ef03080d3fbdc71644bfa04b9868583f44c1c1a495afa211f4c37329a78c4ce6f04ec19ed5a3ff4a52820d@127.0.0.1:2015"
 
 # Result
 true
@@ -531,7 +523,7 @@ Global Flags:
 Example:
 ```
 # Request
-./build/bin/ft p2p badcount -i $HOME/.ft_ledger/ft.ipc 
+./build/bin/ft p2p badcount
 
 # Result
 2
@@ -553,7 +545,7 @@ Global Flags:
 Example:
 ```
 # Request
-./build/bin/ft p2p badlist -i $HOME/.ft_ledger/ft.ipc 
+./build/bin/ft p2p badlist
 
 # Result
 "fnode://4cc261784f24f1f12b7b5251f2626c4e0749676f18ef03080d3fbdc71644bfa04b9868583f44c1c1a495afa211f4c37329a78c4ce6f04ec19ed5a3ff4a52820d@127.0.0.1:2015"   
@@ -576,7 +568,7 @@ Global Flags:
 Example:
 ```
 # Request
-./build/bin/ft p2p count -i $HOME/.ft_ledger/ft.ipc 
+./build/bin/ft p2p count
 
 # Result
 3
@@ -598,7 +590,7 @@ Global Flags:
 Example:
 ```
 # Request
-./build/bin/ft p2p list -i $HOME/.ft_ledger/ft.ipc 
+./build/bin/ft p2p list 
 
 # Result
 "fnode://4cc261784f24f1f12b7b5251f2626c4e0749676f18ef03080d3fbdc71644bfa04b9868583f44c1c1a495afa211f4c37329a78c4ce6f04ec19ed5a3ff4a52820d@127.0.0.1:2015"   
@@ -621,7 +613,7 @@ Global Flags:
 Example:
 ```
 # Request
-./build/bin/ft p2p remove "fnode://4cc261784f24f1f12b7b5251f2626c4e0749676f18ef03080d3fbdc71644bfa04b9868583f44c1c1a495afa211f4c37329a78c4ce6f04ec19ed5a3ff4a52820d@127.0.0.1:2015" -i $HOME/.ft_ledger/ft.ipc 
+./build/bin/ft p2p remove "fnode://4cc261784f24f1f12b7b5251f2626c4e0749676f18ef03080d3fbdc71644bfa04b9868583f44c1c1a495afa211f4c37329a78c4ce6f04ec19ed5a3ff4a52820d@127.0.0.1:2015" 
 
 # Result
 true
@@ -643,7 +635,7 @@ Global Flags:
 Example:
 ```
 # Request
-./build/bin/ft p2p removebad "fnode://4cc261784f24f1f12b7b5251f2626c4e0749676f18ef03080d3fbdc71644bfa04b9868583f44c1c1a495afa211f4c37329a78c4ce6f04ec19ed5a3ff4a52820d@127.0.0.1:2015" -i $HOME/.ft_ledger/ft.ipc 
+./build/bin/ft p2p removebad "fnode://4cc261784f24f1f12b7b5251f2626c4e0749676f18ef03080d3fbdc71644bfa04b9868583f44c1c1a495afa211f4c37329a78c4ce6f04ec19ed5a3ff4a52820d@127.0.0.1:2015"
 
 # Result
 true
@@ -665,7 +657,7 @@ Global Flags:
 Example:
 ```
 # Request
-./build/bin/ft p2p removetrusted "fnode://4cc261784f24f1f12b7b5251f2626c4e0749676f18ef03080d3fbdc71644bfa04b9868583f44c1c1a495afa211f4c37329a78c4ce6f04ec19ed5a3ff4a52820d@127.0.0.1:2015" -i $HOME/.ft_ledger/ft.ipc 
+./build/bin/ft p2p removetrusted "fnode://4cc261784f24f1f12b7b5251f2626c4e0749676f18ef03080d3fbdc71644bfa04b9868583f44c1c1a495afa211f4c37329a78c4ce6f04ec19ed5a3ff4a52820d@127.0.0.1:2015"
 
 # Result
 true
@@ -687,7 +679,7 @@ Global Flags:
 Example:
 ```
 # Request
-./build/bin/ft p2p selfnode -i $HOME/.ft_ledger/ft.ipc 
+./build/bin/ft p2p selfnode
 
 # Result
 "fnode://4cc261784f24f1f12b7b5251f2626c4e0749676f18ef03080d3fbdc71644bfa04b9868583f44c1c1a495afa211f4c37329a78c4ce6f04ec19ed5a3ff4a52820d@127.0.0.1:2015"
@@ -709,16 +701,61 @@ Global Flags:
 Example:
 ```
 # Request
-./build/bin/ft txpool content -i $HOME/.ft_ledger/ft.ipc 
+./build/bin/ft txpool content 
 
 # Result
 {
-	"jsonrpc": "2.0",
-	"id": 1,
-	"result": {
-		"pending": {},
-		"queued": {}
-	}
+    "pending": {
+        "0": {
+            "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+            "blockNumber": 0,
+            "txHash": "0x2e57d7358b41f862f3694bdb6a15b9cd09a6ea63ac620c9587b245419ccc1308",
+            "transactionIndex": 0,
+            "actions": [
+                {
+                    "type": 0,
+                    "nonce": 97,
+                    "from": "normalaccta59",
+                    "to": "contracta59",
+                    "assetID": 0,
+                    "gas": 2000000,
+                    "value": 0,
+                    "remark": "0x",
+                    "payload": "0x05f030e700000000000000000000000000000000000000000000000000000000000010030000000000000000000000000000000000000000000000000000000000000001",
+                    "actionHash": "0x261bd3adce4be61e7d61f48cd200acc6ef53cd9e22d3923eb2f7c27d1807ff49",
+                    "actionIndex": 0
+                }
+            ],
+            "gasAssetID": 0,
+            "gasPrice": 1,
+            "gasCost": 2000000
+        },
+    "queued": {
+        "0": {
+            "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+            "blockNumber": 0,
+            "txHash": "0xb8ea35d8d2e6a342849f3ce74235a71fc0d8628f412c596a45e111ae67b560ec",
+            "transactionIndex": 0,
+            "actions": [
+                {
+                    "type": 0,
+                    "nonce": 99,
+                    "from": "normalaccta59",
+                    "to": "contracta59",
+                    "assetID": 0,
+                    "gas": 2000000,
+                    "value": 0,
+                    "remark": "0x",
+                    "payload": "0x05f030e700000000000000000000000000000000000000000000000000000000000010030000000000000000000000000000000000000000000000000000000000000001",
+                    "actionHash": "0x58da7f9b770e2f5a02b376ad5b8f5d5382fbef6697ca83a763442111f5c30aca",
+                    "actionIndex": 0
+                }
+            ],
+            "gasAssetID": 0,
+            "gasPrice": 1,
+            "gasCost": 2000000
+        }
+    }
 }
 ```
 ---
@@ -738,7 +775,7 @@ Global Flags:
 Example:
 ```
 # Request
-./build/bin/ft txpool setgasprice 1000000000 -i $HOME/.ft_ledger/ft.ipc 
+./build/bin/ft txpool setgasprice 1000000000
 
 # Result
 true
@@ -760,15 +797,10 @@ Global Flags:
 Example:
 ```
 # Request
-./build/bin/ft txpool status -i $HOME/.ft_ledger/ft.ipc 
-
+./build/bin/ft txpool status
 # Result
 {
-	"jsonrpc": "2.0",
-	"id": 1,
-	"result": {
-		"pending": 0,
-		"queued": 0
-	}
+    "pending": 0
+    "queued": 0
 }
 ```
