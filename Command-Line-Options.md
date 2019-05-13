@@ -45,7 +45,6 @@ Flags:
       --http_port int                       HTTP RPC服务器端口 (default 8545)
       --http_vhosts strings                 HTTP RPC虚拟地址 (default [localhost])
       --ipcpath string                      在datadir里的 IPC 文件名 (default "ft.ipc")
-      --lightkdf                            Reduce key-derivation RAM & CPU usage at some expense of KDF strength
       --log_backtrace string                请求特定日志记录堆栈跟踪 (e.g. "block.go:271")
       --log_debug                           突出显示调用位置日志 (文件名和行号)
       --log_dir string                      将日志记录写入指定文件
