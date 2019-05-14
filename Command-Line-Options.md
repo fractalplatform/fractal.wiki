@@ -44,7 +44,7 @@ Flags:
       --http_modules strings                基于HTTP RPC接口提供的API (default [ft,dpos,fee,account])
       --http_port int                       HTTP RPC服务器端口 (default 8545)
       --http_vhosts strings                 HTTP RPC虚拟地址 (default [localhost])
-      --ipcpath string                      在datadir里的 IPC 文件名 (default "ft.ipc")
+      --ipcpath string                      ipc 文件存储路径 (default "ft.ipc")
       --log_backtrace string                请求特定日志记录堆栈跟踪 (e.g. "block.go:271")
       --log_debug                           突出显示调用位置日志 (文件名和行号)
       --log_dir string                      将日志记录写入指定文件
@@ -369,7 +369,7 @@ Global Flags:
 Example:
 ```
 # Request
-./build/bin/ft miner setcoinbase "miner_account","580b61f6ead9d518f0bd02afd53219ca23aaa0a9891f70ae74cf31e1185734dc"
+./build/bin/ft miner setcoinbase "miner_account", ~/privKeyFilePath.txt
 
 # Result
 true  
