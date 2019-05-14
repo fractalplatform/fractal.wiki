@@ -369,7 +369,7 @@ Global Flags:
 Example:
 ```
 # Request
-./build/bin/ft miner setcoinbase "miner_account", ~/privKeyFilePath.txt
+./build/bin/ft miner setcoinbase "miner_account", ~/privKeyFilePath
 
 # Result
 true  
