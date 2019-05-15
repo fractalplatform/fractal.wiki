@@ -173,9 +173,7 @@ frame-size = length of (msg-id || snappyCompress(msg-data)) encoded as a 24bit b
 
 
 #### Hello(0x00)
-```text
-[protocolVersion: P, clientId: B, capabilities, listenPort: P, nodeKey: B_64, ...]
-```
+`[protocolVersion: P, clientId: B, capabilities, listenPort: P, nodeKey: B_64, ...]`
 
 握手完成后，双方发送的第一包数据。在收到`Hello`消息前，不可以发送任何其他的消息(`Disconnect`除外)。
 - `Hello`消息中多余的字段会被忽略（用于协议升级）
@@ -186,15 +184,13 @@ frame-size = length of (msg-id || snappyCompress(msg-data)) encoded as a 24bit b
 - `nodeId`: secp256k1的公钥，对应节点身份的私钥.
 
 #### Disconnect(0x01)
-```text
-[reason: P]
-```
+`[reason: P]`
+
 通知节点断开连接。收到该消息后，节点会立刻断开连接。如果是发送，正常的主机会在发送后断开连接。
 - `reason`: 一个可选的整数，表示连接断开的原因:
   * `0x00` Disconnect requested;
   * `0x01` TCP sub-system error;
-  * `0x02` Breach of protocol, e.g. a malformed message, bad RLP, incorrect magic number
-    &c.;
+  * `0x02` Breach of protocol, e.g. a malformed message, bad RLP, incorrect magic number;
   * `0x03` Useless peer;
   * `0x04` Too many peers;
   * `0x05` Already connected;
@@ -209,12 +205,10 @@ frame-size = length of (msg-id || snappyCompress(msg-data)) encoded as a 24bit b
   * `0x10` Some other reason specific to a subprotocol. 
  
 #### Ping(0x02)
-```text
-[]
-```
-心跳，请求恢复`Pong`包
+`[]`
+
+心跳，请求回复`Pong`包
 #### Pong(0x03)
-```text
-[]
-```
+`[]`
+
 回复`Ping`包
