@@ -18,7 +18,7 @@
 	
 	另一方面，如果不希望持币被抵押，也可以通过投票给候选人的方式，分得一些投票的奖励。投票人所能投的票的总  
 	数，是通过每周期快照计算出来的。我们以每周日的0点为周期的开始，一直到下一个周的周日0点。在周日0点时，  
-	系统会生成快照，记录每个账户中的非抵押的持币数量。记录的持币数量除以没票所需的单位数量，得到的整数就  
+	系统会生成快照，记录每个账户中的非抵押的持币数量。记录的持币数量除以每票所需的单位数量，得到的整数就  
 	是在当前周期内，持币人可以投出票的总数。  
 
 	持币人可以任意分配票数，投给多个候选人。但每个周期内投出去的票不可撤销，只能等到下个周期再重新分配投票。  
@@ -74,55 +74,70 @@ dpos正式启动前，是否限制资产、合约交易
 
 ```
 {
-    // chain相关配置
 	"config": {
-		"chainId": 1, //防重放攻击
-		"bootnodes": [], //种子节点
-		"sysName": "ftsystemio", //系统账户
-		"sysToken": "ftoken", //系统资产
-		"assetChargeRatio": 80, //资产佣金百分比
-		"contractChargeRatio": 80 //合约佣金百分比
+		"bootnodes": [],
+		"chainId": 1,
+		"chainName": "fractal",
+		"chainUrl": "https://fractalproject.com",
+		"accountParams": {
+			"level": 1,
+			"length": 16,
+			"subLength": 8
+		},
+		"assetParams": {
+			"level": 1,
+			"length": 16,
+			"subLength": 8
+		},
+		"chargeParams": {
+			"assetRatio": 80,
+			"contractRatio": 80
+		},
+		"upgradeParams": {
+			"blockCnt": 10000,
+			"upgradeRatio": 80
+		},
+		"dposParams": {
+			"maxURLLen": 512,
+			"unitStake": 1000,
+			"cadidateMinQuantity": 10,
+			"voterMinQuantity": 1,
+			"activatedMinQuantity": 100,
+			"blockInterval": 3000,
+			"blockFrequency": 6,
+			"cadidateScheduleSize": 3,
+			"delayEcho": 2,
+			"extraBlockReward": 1,
+			"blockReward": 5
+		},
+		"systemName": "fractal.admin",
+		"accountName": "fractal.account",
+		"dposName": "fractal.dpos",
+		"systemToken": "ftoken"
 	},
-	// dpos相关配置
-	"dpos": {
-		"maxURLLen": 512, //限制url长度
-		"unitStake": 1000, //一票代表权益数
-		"cadidateMinQuantity": 10,//候选人自投票最低票数
-		"voterMinQuantity": 1,//权益人投票最低票数
-		"activatedMinQuantity": 1000,//dpos激活最低票数
-		"blockInterval": 3000,//出块间隔
-		"blockFrequency": 6, //出块个数
-		"cadidateScheduleSize": 3, //出块人列表/有效候选人列表
-		"backupScheduleSize": 0, //候补出块人个数
-		"delayEcho": 2,
-		"accountName": "ftsystemdpos", //dpos账户名
-		"extraBlockReward": 1, //区块额外奖励
-		"blockReward": 5, //区块奖励
-	},
-	//genesis相关配置
-	"timestamp": "0x0", //时间戳
-	"gasLimit": "0x5f5e100", //限制区块大小
-	"difficulty": "0x20000", //难度
-	"coinbase": "ftsystemio", //出块人 
-	// 初始账户列表
-	"allocAccounts": [
-		{
-			"name": "ftsystemio",
-			"pubKey": "0x047db227d7094ce215c3a0f57e1bcc732551fe351f94249471934567e0f5dc1bf795962b8cccb87a2eb56b29fbe37d614e2f4c3c45b789ae4f1f51f4cb21972ffd"
-		}
-	],
-	// 初始资产列表
-	"allocAssets": [
-		{
-			"assetname": "ftoken",
-			"symbol": "ft",
-			"amount": 10000000000000000000000000000,
-			"decimals": 18,
-			"owner": "ftsystemio",
-			"founder": "ftsystemio",
-			"UpperLimit":10000000000000000000000000000
-		}
-	]
+	"timestamp": 1547596800000000000,
+	"gasLimit": 100000000,
+	"difficulty": 131072,
+	"allocAccounts": [{
+		"name": "fractal.admin",
+		"pubKey": "0x047db227d7094ce215c3a0f57e1bcc732551fe351f94249471934567e0f5dc1bf795962b8cccb87a2eb56b29fbe37d614e2f4c3c45b789ae4f1f51f4cb21972ffd"
+	}, {
+		"name": "fractal.account",
+		"pubKey": "0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+	}, {
+		"name": "fractal.dpos",
+		"pubKey": "0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+	}],
+	"allocCadidates": [],
+	"allocAssets": [{
+		"name": "ftoken",
+		"symbol": "ft",
+		"amount": 100000000000000000000000000000,
+		"decimals": 18,
+		"founder": "fractal.admin",
+		"owner": "fractal.admin",
+		"upperLimit": 100000000000000000000000000000
+	}]
 }
 ```
 
