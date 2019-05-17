@@ -1,4 +1,5 @@
 # RPC interface
+- **Valid on dev branch of this repo**
 - **RPC HTTP endpoint**: http://localhost:8545
 - **RPC interface list**：
   - [account_accountIsExist](#account_accountIsExist)
@@ -27,7 +28,6 @@
   - [ft_gasPrice](#ft_gasprice)
   - [ft_call](#ft_call)
   - [ft_estimateGas](#ft_estimateGas)
-  - [ft_getGenesis](#ft_getGenesis)
   - [ft_getChainConfig](#ft_getChainConfig)
   - [dpos_info](#dpos_info)
   - [dpos_irreversible](#dpos_irreversible)
@@ -614,26 +614,29 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 
 ```
 {
-	"jsonrpc": "2.0",
-	"id": 1,
-	"result": {
-		"blockHash": "0xe6a73eea5f21f0c045b3de6f21c728492c91e7f7634d079bd59e324b9964c06c",
-		"blockNumber": 16,
-		"txHash": "0xcf2ebeccce958496c39b59adf106a7568143f41f72c845dd258c8719d3c15abd",
-		"transactionIndex": 0,
-		"postState": "0xda5b23e14f3d637b3c92762241d3f48d61a404764c897d6a598d261a11ac5c70",
-		"actionResults": [{
-			"actionType": 11,
-			"status": 1,
-			"index": 0,
-			"gasUsed": 21000,
-			"error": ""
-		}],
-		"cumulativeGasUsed": 21000,
-		"totalGasUsed": 21000,
-		"logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
-		"logs": []
-	}
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": {
+        "blockHash": "0xa3d4a8de8c7853c9a57864fd78e5fc5810260f7c2b1b54a2602d2d035ad0d81b",
+        "blockNumber": 0,
+        "txHash": "0xf49403f52de2cda92de2705b5c2ba35e3a6f67953f2d5783c27dcee7919dc871",
+        "transactionIndex": 0,
+        "postState": "0x729a1756ca932b82ce9a8301c1331cfb416f4bb2300598df91dfce73d894f77f",
+        "actionResults": [
+            {
+                "actionType": 256,
+                "status": 1,
+                "index": 0,
+                "gasUsed": 0,
+                "gasAllot": [],
+                "error": ""
+            }, ...
+        ],
+        "cumulativeGasUsed": 0,
+        "totalGasUsed": 0,
+        "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "logs": null
+    }
 }
 ```
 
@@ -943,117 +946,6 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 
 ***
 
-#### ft_getGenesis
-Function: get genesis settings
-
-Argments: None
-
-Response:
-Object - the object represents all genesis settings
-
-Example:
-
-// Request
-
-```
-curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"ft_getGenesis","params":[],"id":1}' http://localhost:8545
-```
-
-// Result
-
-```
-{
-    "jsonrpc": "2.0",
-    "id": 1,
-    "result": {
-        "allocAccounts": [
-            {
-                "name": "fractal.admin",
-                "pubKey": "0x047db227d7094ce215c3a0f57e1bcc732551fe351f94249471934567e0f5dc1bf795962b8cccb87a2eb56b29fbe37d614e2f4c3c45b789ae4f1f51f4cb21972ffd"
-            },
-            {
-                "name": "fractal.account",
-                "pubKey": "0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
-            },
-            {
-                "name": "fractal.asset",
-                "pubKey": "0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
-            },
-            {
-                "name": "fractal.dpos",
-                "pubKey": "0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
-            },
-            {
-                "name": "fractal.fee",
-                "pubKey": "0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
-            }
-        ],
-        "allocAssets": [
-            {
-                "amount": 1e+29,
-                "decimals": 18,
-                "founder": "fractal.admin",
-                "name": "ftoken",
-                "owner": "fractal.admin",
-                "symbol": "ft",
-                "upperLimit": 1e+29
-            }
-        ],
-        "config": {
-            "accountName": "fractal.account",
-            "accountParams": {
-                "length": 16,
-                "level": 1,
-                "subLength": 8
-            },
-            "assetName": "fractal.asset",
-            "assetParams": {
-                "length": 16,
-                "level": 1,
-                "subLength": 8
-            },
-            "chainId": 1,
-            "chainName": "fractal",
-            "chainUrl": "https://fractalproject.com",
-            "chargeParams": {
-                "assetRatio": 80,
-                "contractRatio": 80
-            },
-            "dposName": "fractal.dpos",
-            "dposParams": {
-                "activatedMinQuantity": 100,
-                "blockFrequency": 6,
-                "blockInterval": 3000,
-                "blockReward": 5,
-                "candidateMinQuantity": 10,
-                "candidateScheduleSize": 3,
-                "epchoInterval": 10800000,
-                "extraBlockReward": 1,
-                "freezeEpchoSize": 3,
-                "maxURLLen": 512,
-                "unitStake": 1000,
-                "voterMinQuantity": 1
-            },
-            "feeName": "fractal.fee",
-            "referenceTime": 1555776000000000000,
-            "snapshotInterval": 3600000,
-            "sysTokenDecimal": 18,
-            "systemName": "fractal.admin",
-            "systemToken": "ftoken",
-            "upgradeParams": {
-                "blockCnt": 10000,
-                "upgradeRatio": 80
-            }
-        },
-        "difficulty": 131072,
-        "gasLimit": 100000000,
-        "timestamp": 1555776000000
-    }
-}
-```
-
-***
-
 #### ft_getChainConfig
 Function: get the chain configs
 
@@ -1077,50 +969,54 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
     "jsonrpc": "2.0",
     "id": 1,
     "result": {
-        "accountName": "fractal.account",
-        "accountParams": {
-            "length": 16,
-            "level": 1,
-            "subLength": 8
-        },
-        "assetName": "fractal.asset",
-        "assetParams": {
-            "length": 16,
-            "level": 1,
-            "subLength": 8
-        },
-        "chainId": 1,
+        "bootnodes": [
+            "fnode://938597139178830dac79a3c1bcc7be70d41a79a1a1f479cde73862a3d2b808e83f60c6b7d9bd4ff999403828d2b4b5a27ff7323b3467ba3f45db6150db943c32@120.131.7.228:2018",
+            "fnode://e30016f87e9f32895039c5b4fbbb40fbbf04fc2ef93299124a115df8344d81fff070591b2e455f043d2ccc9ffab3b881ce89c426ae111a5400034bb0fe64e1fa@120.131.7.101:2018"
+        ],
+        "chainId": 45,
         "chainName": "fractal",
         "chainUrl": "https://fractalproject.com",
+        "accountParams": {
+            "level": 1,
+            "length": 16,
+            "subLength": 8
+        },
+        "assetParams": {
+            "level": 1,
+            "length": 16,
+            "subLength": 8
+        },
         "chargeParams": {
             "assetRatio": 80,
             "contractRatio": 80
         },
-        "dposName": "fractal.dpos",
-        "dposParams": {
-            "activatedMinQuantity": 100,
-            "blockFrequency": 6,
-            "blockInterval": 3000,
-            "blockReward": 5,
-            "candidateMinQuantity": 10,
-            "candidateScheduleSize": 3,
-            "epchoInterval": 10800000,
-            "extraBlockReward": 1,
-            "freezeEpchoSize": 3,
-            "maxURLLen": 512,
-            "unitStake": 1000,
-            "voterMinQuantity": 1
-        },
-        "feeName": "fractal.fee",
-        "referenceTime": 1555776000000000000,
-        "snapshotInterval": 3600000,
-        "sysTokenDecimal": 18,
-        "systemName": "fractal.admin",
-        "systemToken": "ftoken",
         "upgradeParams": {
             "blockCnt": 10000,
             "upgradeRatio": 80
-        }
+        },
+        "dposParams": {
+            "maxURLLen": 512,
+            "unitStake": 1000,
+            "candidateMinQuantity": 10,
+            "voterMinQuantity": 1,
+            "activatedMinQuantity": 100,
+            "blockInterval": 3000,
+            "blockFrequency": 6,
+            "candidateScheduleSize": 15,
+            "epchoInterval": 21600000,
+            "freezeEpchoSize": 3,
+            "extraBlockReward": 1,
+            "blockReward": 5
+        },
+        "systemName": "fractal.admin",
+        "accountName": "fractal.account",
+        "assetName": "fractal.asset",
+        "dposName": "fractal.dpos",
+        "snapshotInterval": 3600000,
+        "feeName": "fractal.fee",
+        "systemToken": "ftoken",
+        "sysTokenDecimal": 18,
+        "referenceTime": 1555776000000000000
     }
 }
 ```
@@ -1673,7 +1569,7 @@ Example:
 // Request
 
 ```
-curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"dpos_producers","params":[],"id":1}' http://localhost:8545
+curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"fee_getObjectFeeResult","params":[],"id":1}' http://localhost:8545
 ```
 
 // Result
