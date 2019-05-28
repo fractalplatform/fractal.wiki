@@ -47,7 +47,6 @@
   - [dpos_snapShotTimeByNumber](#dpos_snapShotTimeByNumber)
   - [fee_getObjectFeeByName](#fee_getObjectFeeByName)
   - [fee_getObjectFeeResult](#fee_getObjectFeeResult)
-  - [fee_getObjectFeeResultByTime](#fee_getObjectFeeResultByTime)
 
 ***
 
