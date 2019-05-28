@@ -9,7 +9,7 @@
   - [account_getNonce](#account_getNonce)
   - [account_getAssetInfoByName](#account_getAssetInfoByName)
   - [account_getAssetInfoByID](#account_getAssetInfoByID)
-  - [account_getAccountBalanceByAssetID](#account_getAccountBalanceByAssetID)
+  - [account_getAccountBalanceByID](#account_getAccountBalanceByID)
   - [account_getAccountBalanceByTime](#account_getAccountBalanceByTime)
   - [account_getAssetAmountByTime](#account_getAssetAmountByTime)
   - [account_getSnapshotTime](#account_getSnapshotTime)
@@ -40,7 +40,7 @@
   - [dpos_availableStake](#dpos_availableStake)
   - [dpos_availableStakeByNumber](#dpos_availableStakeByNumber)
   - [dpos_validCandidates](#dpos_validCandidates)
-  - [dpos_validCandidatesByHeight](#dpos_validCandidatesByHeight)
+  - [dpos_validCandidatesByNumber](#dpos_validCandidatesByNumber)
   - [dpos_nextValidCandidates](#dpos_nextValidCandidates)
   - [dpos_nextValidCandidatesByNumber](#dpos_nextValidCandidatesByNumber)
   - [dpos_snapShotTime](#dpos_snapShotTime)
@@ -56,8 +56,6 @@ Function:whether an account is exist
 
 Argments:
 1. accountName - Name of the account
->params: ['ftsystemio']
-
 
 Response:
 true/false
@@ -67,7 +65,7 @@ Example:
 // Request
 
 ```
-curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"account_accountIsExist","params":["ftsystemio"],"id":1}' http://localhost:8545
+curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"account_accountIsExist","params":["fractal.admin"],"id":1}' http://localhost:8545
 ```
 
 // Result
@@ -87,7 +85,6 @@ Function:get information of the account by name
 
 Argments:
 1. accountName - Name of the account
->params: ['fractal.admin']
 
 Response:
 Object - object represents account,null if not found
@@ -145,7 +142,6 @@ Function:get information of the account by ID
 
 Argments:
 1. accountID - ID of the account
->params: [45000]
 
 Response:
 Object - object represents account,null if not found
@@ -168,7 +164,6 @@ Function:get contract code by account name
 
 Argments:
 1. accountName - Name of the account
->params: ['ftsystemio']
 
 Response:
 Contract code
@@ -178,7 +173,7 @@ Example:
 // Request
 
 ```
-curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"account_getCode","params":["ftsystemio"],"id":1}' http://localhost:8545
+curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"account_getCode","params":["fractal.admin"],"id":1}' http://localhost:8545
 ```
 
 // Result
@@ -198,7 +193,6 @@ Function:get nonce of the account
 
 Argments:
 1. accountName - Name of the account
->params: ['ftsystemio']
 
 Response:
 the value of nonce
@@ -208,7 +202,7 @@ Example:
 // Request
 
 ```
-curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"account_getNonce","params":["ftsystemio"],"id":1}' http://localhost:8545
+curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"account_getNonce","params":["fractal.admin"],"id":1}' http://localhost:8545
 ```
 
 // Result
@@ -268,7 +262,6 @@ Function: get information of the asset by its id
 
 Argments:
 1. assetID - id of the asset
->params: [1]
 
 Response:
 Object - object represents asset,null if not found
@@ -286,26 +279,23 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 
 ***
 
-#### account_getAccountBalanceByAssetID
+#### account_getAccountBalanceByID
 Function: get account balance by accountName and assetID
 
 Argments:
 1. accountName - Name of the account
 2. assetID - id of the asset
->params: [
-   'ftsystemio',
-   1,
-]
+3. typeID - 0:only count main asset; 1: subasset included
 
 Response:
-QUANTITY - current balance(unit:wei).
+QUANTITY - current balance(unit:gaft).
 
 Example:
 
 // Request
 
 ```
-curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"account_getAccountBalanceByAssetID","params":["ftsystemio", 1],"id":1}' http://localhost:8545
+curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"account_getAccountBalanceByID","params":["fractal.admin", 0, 0],"id":1}' http://localhost:8545
 ```
 
 // Result
@@ -326,12 +316,8 @@ Function: get account balance by accountName and snapshot time
 Argments:
 1. accountName - Name of the account
 2. assetID - id of the asset
-3. time - snapshot time
->params: [
-   'ftsystemio',
-   1,
-   1546054908000000000
-]
+3. typeID - 0:only count main asset; 1: subasset included
+4. time - snapshot time
 
 Response:
 QUANTITY - current balance(unit:wei).
@@ -341,7 +327,7 @@ Example:
 // Request
 
 ```
-curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"account_getAccountBalanceByTime","params":["ftsystemio", 1, 1546054908000000000],"id":1}' http://localhost:8545
+curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"account_getAccountBalanceByTime","params":["ftsystemio", 0, 0, 1546054908000000000],"id":1}' http://localhost:8545
 ```
 
 // Result
@@ -475,27 +461,31 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 
 ```
 {
-	"jsonrpc": "2.0",
-	"id": 1,
-	"result": {
-		"difficulty": 132864,
-		"extraData": "0x302e312e302d756e737461626c65",
-		"gasLimit": 100000000,
-		"gasUsed": 23520,
-		"hash": "0x99a7eeda1b44e716344a2f7fb57193443cfb8553956b2cb98343510a11785893",
-		"logsBloom": "0x0......0",
-		"miner": "ftsystemio",
-		"mixHash": "0x4dd7358f5c38cf3f88fff2806347d1f1bf06f4fb7886fc017848797d1ec752d8",
-		"number": 29,
-		"parentHash": "0xde283ba05f581237d303e253bac982e6e9a799f607d2027ed9bf8396aa2107df",
-		"receiptsRoot": "0x8505338e394c4e84247daea29174d24d8f2c1ac75b8d5ab6d4088aaf96d10af2",
-		"size": 618,
-		"stateRoot": "0x9aa45c02e2631efc768811d103c2cc41aa3b5e6d300b888cdf6c3aae35315486",
-		"timestamp": 1545796886,
-		"totalDifficulty": 3958144,
-		"transactions": [{...}],
-		"transactionsRoot": "0xb0488864ff51869dc65c8e4adfd28db290c3bce15c0fa717ec834e963792e635"
-	}
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": {
+        "difficulty": 1059999,
+        "extraData": "0x73797374656d2ccf0144c13b919f33ace5085e4369a434126d210c223c8c8ec129c3bf56f39e10d9d94237a2420b97bb6dba571a747833df83008ffba779b715b94554aa961200",
+        "forkID": {
+            "cur": 0,
+            "next": 0
+        },
+        "gasLimit": 30000000,
+        "gasUsed": 0,
+        "hash": "0x2f5d0a3e930a9843870fd6a3e0ad88d9f0604c171ef223234dea036a5c1b0ce8",
+        "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "miner": "candidate5",
+        "number": 104625,
+        "parentHash": "0xd8bafb27b5947870049e7f079206e7774d51c2d2faa9417c3a22a2aaf09670d9",
+        "proposedIrreversible": 104544,
+        "receiptsRoot": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "size": 512,
+        "stateRoot": "0xa1ed169aeb561d89536dd6919fb16ecf776d0a52cd01407345afab77e33547da",
+        "timestamp": 1558955994000000000,
+        "totalDifficulty": 104864178994,
+        "transactions": [{...}],
+        "transactionsRoot": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    }
 }
 ```
 
@@ -617,23 +607,29 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
     "jsonrpc": "2.0",
     "id": 1,
     "result": {
-        "blockHash": "0xa3d4a8de8c7853c9a57864fd78e5fc5810260f7c2b1b54a2602d2d035ad0d81b",
-        "blockNumber": 0,
-        "txHash": "0xf49403f52de2cda92de2705b5c2ba35e3a6f67953f2d5783c27dcee7919dc871",
+        "blockHash": "0x3b627e25a55603253a8d81b34af98fb0c89d64d70ba4d2018c7a2e2767065322",
+        "blockNumber": 122756,
+        "txHash": "0x016fda697e94608da014887b8e383168e561bd72815473204aaba0adc828aab0",
         "transactionIndex": 0,
-        "postState": "0x729a1756ca932b82ce9a8301c1331cfb416f4bb2300598df91dfce73d894f77f",
+        "postState": "0xd90b315f457e734aeb02c66052bf96d51add34b52396dae79c9b299bc500aa66",
         "actionResults": [
             {
-                "actionType": 256,
+                "actionType": 772,
                 "status": 1,
                 "index": 0,
-                "gasUsed": 0,
-                "gasAllot": [],
+                "gasUsed": 101368,
+                "gasAllot": [
+                    {
+                        "name": "candidate3",
+                        "gas": 101368,
+                        "typeId": 2
+                    }
+                ],
                 "error": ""
-            }, ...
+            }
         ],
-        "cumulativeGasUsed": 0,
-        "totalGasUsed": 0,
+        "cumulativeGasUsed": 101368,
+        "totalGasUsed": 101368,
         "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
         "logs": null
     }
