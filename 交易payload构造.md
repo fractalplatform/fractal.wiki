@@ -3,7 +3,7 @@
 - [更新账号](#更新账号)  
 - [更新权限](#更新权限)  
 **资产**： 
-- [创建资产](#创建资产)  
+- [发行资产](#发行资产)  
 - [增发资产](#增发资产)  
 - [更改owner](#更改owner)  
 - [更新资产](#更新资产)  
@@ -164,7 +164,7 @@ payload：
 type IncAsset struct {
  AssetId  uint64      `json:"assetId,omitempty"` //必填项 增发资产ID
  Amount   *big.Int    `json:"amount,omitempty"`  //增发数量 不可为0
- Acceptor common.Name `json:"acceptor,omitempty"` //接收资产账号
+ To common.Name `json:"acceptor,omitempty"` //接收资产账号
 }
 ```
 
@@ -209,7 +209,7 @@ AType:    actionType,//必填项 UpdateAsset 0x204
 payload：
 ```
 type UpdateAsset struct {
- AssetId    uint64      `json:"assetId"`  //必填项 更改owner资产ID
+ AssetID    uint64      `json:"assetId"`  //必填项 更改owner资产ID
  Founder    common.Name `json:"founder,omitempty"` //必填项 有效账号 
 }
 ```
@@ -267,7 +267,7 @@ nil //填充此字段不影响交易结果
 #### 注册候选者  
 action：
 ```
-AType:    actionType, //必填项 RegCadidate 0x300
+AType:    actionType, //必填项 RegCandidate 0x300
   Nonce:    nonce, //必填项 
   AssetID:  assetID, //必填项 有效资产ID
   From:     from, //必填项 注册候选者
@@ -289,7 +289,7 @@ RegisterCadidate{
 #### 更新候选者  
 action：
 ```
-AType:    actionType, //必填项 UpdateCadidate 0x301
+AType:    actionType, //必填项 UpdateCandidate 0x301
   Nonce:    nonce, //必填项 
   AssetID:  assetID, //必填项 有效资产ID
   From:     from, //必填项 注册候选者
@@ -311,7 +311,7 @@ UpdateCadidate{
 #### 注销候选者  
 action：
 ```
-AType:    actionType, //必填项 UnregCadidate 0x302
+AType:    actionType, //必填项 UnregCandidate 0x302
   Nonce:    nonce, //必填项 
   AssetID:  assetID, //必填项 有效资产ID
   From:     from, //必填项 注册候选者
@@ -331,7 +331,7 @@ nil
 #### 候选者取回抵押金  
 action：
 ```
-AType:    actionType, //必填项 RefundCadidate 0x303
+AType:    actionType, //必填项 RefundCandidate 0x303
   Nonce:    nonce, //必填项 
   AssetID:  assetID, //必填项 有效资产ID
   From:     from, //必填项 投票人
@@ -351,7 +351,7 @@ nil
 #### 投票  
 action：
 ```
-AType:    actionType, //必填项 VoteCadidate 0x304
+AType:    actionType, //必填项 VoteCandidate 0x304
   Nonce:    nonce, //必填项 
   AssetID:  assetID, //必填项 有效资产ID
   From:     from, //必填项 投票人
@@ -374,7 +374,7 @@ VoteCadidate{
 #### 将候选者加入黑名单  
 action：
 ```
-AType:    actionType,//必填项 KickedCadidate 0x400
+AType:    actionType,//必填项 KickedCandidate 0x400
   Nonce:    nonce, //必填项 
   AssetID:  assetID, //必填项 有效资产ID
   From:     from, //必填项 系统账号 fractal.admin

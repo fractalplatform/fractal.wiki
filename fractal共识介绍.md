@@ -80,12 +80,12 @@ dpos正式启动前，是否限制资产、合约交易
 		"chainName": "fractal",
 		"chainUrl": "https://fractalproject.com",
 		"accountParams": {
-			"level": 1,
+			"level": 0,
 			"length": 16,
 			"subLength": 8
 		},
 		"assetParams": {
-			"level": 1,
+			"level": 2,
 			"length": 16,
 			"subLength": 8
 		},
@@ -100,23 +100,28 @@ dpos正式启动前，是否限制资产、合约交易
 		"dposParams": {
 			"maxURLLen": 512,
 			"unitStake": 1000,
-			"cadidateMinQuantity": 10,
+			"candidateMinQuantity": 10,
 			"voterMinQuantity": 1,
 			"activatedMinQuantity": 100,
 			"blockInterval": 3000,
 			"blockFrequency": 6,
-			"cadidateScheduleSize": 3,
-			"delayEcho": 2,
+			"candidateScheduleSize": 3,
+			"backupScheduleSize": 0,
+			"epchoInterval": 10800000,
+			"freezeEpchoSize": 3,
 			"extraBlockReward": 1,
 			"blockReward": 5
 		},
+		"snapshotInterval": 3600000,
 		"systemName": "fractal.admin",
 		"accountName": "fractal.account",
+		"assetName": "fractal.asset",
 		"dposName": "fractal.dpos",
+		"feeName": "fractal.fee",
 		"systemToken": "ftoken"
 	},
-	"timestamp": 1547596800000000000,
-	"gasLimit": 100000000,
+	"timestamp": 1555776000000,
+	"gasLimit": 30000000,
 	"difficulty": 131072,
 	"allocAccounts": [{
 		"name": "fractal.admin",
@@ -125,18 +130,24 @@ dpos正式启动前，是否限制资产、合约交易
 		"name": "fractal.account",
 		"pubKey": "0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
 	}, {
+		"name": "fractal.asset",
+		"pubKey": "0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+	},{
 		"name": "fractal.dpos",
 		"pubKey": "0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+	}, {
+		"name": "fractal.fee",
+		"pubKey": "0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
 	}],
-	"allocCadidates": [],
+	"allocCandidates": [],
 	"allocAssets": [{
 		"name": "ftoken",
 		"symbol": "ft",
-		"amount": 100000000000000000000000000000,
+		"amount": 10000000000000000000000000000,
 		"decimals": 18,
 		"founder": "fractal.admin",
 		"owner": "fractal.admin",
-		"upperLimit": 100000000000000000000000000000
+		"upperLimit": 10000000000000000000000000000
 	}]
 }
 ```
