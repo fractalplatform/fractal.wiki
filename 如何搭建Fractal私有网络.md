@@ -50,5 +50,5 @@ timestamp=1558415232000000000 err="illegal candidate pubkey"
 - 答：先kill原有的私链进程，然后清空数据目录下所有数据（如清空./data目录下的所有数据），再按照“3：启动自己的私链”中描述的过程执行一遍即可。
 
 - 问题3：genesis.json文件中的各个配置项有说明吗？
-- 答：请参考文档：http://note.youdao.com/noteshare?id=362881f6d3fbd47fe0cde6b0c40c94ff
+- 答：请参考文档:https://github.com/fractalplatform/fractal/wiki/%E5%88%9B%E4%B8%96%E6%96%87%E4%BB%B6genesis.json%E8%AF%B4%E6%98%8E
 
