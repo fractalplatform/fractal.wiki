@@ -5,6 +5,7 @@
 >cd fractal
 >make all
 ```
+注意：目前请同步dev分支代码，后续更新master后再同步master
 ### 2:修改genesis.json文件中的矿工配置
 默认出块账号是fractal.admin,我们需要将其对应的公钥修改为我们自己的公钥（在这之前需要有自己的公私钥对）；
 
