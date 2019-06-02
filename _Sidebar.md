@@ -32,3 +32,11 @@
 [RLPx加密通信协议](https://github.com/fractalplatform/fractal/wiki/RLPx%E5%8A%A0%E5%AF%86%E4%BC%A0%E8%BE%93%E5%8D%8F%E8%AE%AE)
 
 [节点发现协议](https://github.com/fractalplatform/fractal/wiki/%E8%8A%82%E7%82%B9%E5%8F%91%E7%8E%B0%E5%8D%8F%E8%AE%AE)
+
+
+### Other Documents
+[如何搭建私有网络]
+(https://github.com/fractalplatform/fractal/wiki/)
+
+[创世文件配置详解]
+(https://github.com/fractalplatform/fractal/wiki/)
