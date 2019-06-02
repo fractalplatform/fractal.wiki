@@ -36,7 +36,7 @@
 
 ### Other Documents
 [如何搭建私有网络]
-(https://github.com/fractalplatform/fractal/wiki/)
+(https://github.com/fractalplatform/fractal/wiki/%E5%A6%82%E4%BD%95%E6%90%AD%E5%BB%BAFractal%E7%A7%81%E6%9C%89%E7%BD%91%E7%BB%9C)
 
 [创世文件配置详解]
 (https://github.com/fractalplatform/fractal/wiki/)
