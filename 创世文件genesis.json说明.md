@@ -27,7 +27,7 @@
 		"dposParams": {
 			"maxURLLen": 512,         // url最大长度
 			"unitStake": 1000,        // 1000指每1000ft作为一票，譬如你有10000个FT，就可以投10票
-			"candidateAvailableMinQuantity": 10, // 候选者可以被投票的最小抵押票数，低于这个数就无法被其他人投票
+			"candidateAvailableMinQuantity": 10, // 候选者可以被投票的最小快照票数，低于这个数就无法被其他人投票
 			"candidateMinQuantity": 10,   // 注册候选者所需的最小抵押票数，也就是生产者给自己的投票数
 			"voterMinQuantity": 1,        // 用户最小投票数
 			"activatedMinCandidate": 3,   // 激活dpos共识所需最少的候选者数量，只有达到这个数，dpos共识才会启动
