@@ -1041,21 +1041,27 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 	"jsonrpc": "2.0",
 	"id": 1,
 	"result": {
-		"AccountName": "ftsystemdpos",
-		"ActivatedMinQuantity": 100,
-		"BlockFrequency": 6,
-		"BlockInterval": 3000,
-		"BlockReward": 1,
-		"Decimals": 18,
-		"DelayEcho": 18,
-		"ExtraBlockReward": 5,
-		"MaxURLLen": 512,
-		"ProducerMinQuantity": 10,
-		"ProducerScheduleSize": 3,
-		"SystemName": "ftsystemio",
-		"SystemURL": "www.ftper.io",
-		"UnitStake": 1000,
-		"VoterMinQuantity": 1
+		"maxURLLen": 512,
+		"unitStake": 1,
+		"candidateMinQuantity": 500000,
+		"candidateAvailableMinQuantity": 3000000,
+		"voterMinQuantity": 1,
+		"activatedMinCandidate": 28,
+		"activatedMinQuantity": 1350000000,
+		"blockInterval": 3000,
+		"blockFrequency": 6,
+		"candidateScheduleSize": 21,
+		"backupScheduleSize": 7,
+		"epochInterval": 604800000,
+		"freezeEpochSize": 2,
+		"accountName": "fractal.dpos",
+		"systemName": "fractal.admin",
+		"systemURL": "https://fractalproject.com",
+		"extraBlockReward": 0,
+		"blockReward": 0,
+		"decimals": 18,
+		"assetID": 0,
+		"referenceTime": 1555776000000000000
 	}
 }
 ```
@@ -1085,9 +1091,9 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 	"jsonrpc": "2.0",
 	"id": 1,
 	"result": {
-		"bftIrreversible": 0,
-		"lastIrreversible": 0,
-		"proposedIrreversible": 0
+		"bftIrreversible": 21433,
+		"proposedIrreversible": 21434,
+		"reversible": 21434
 	}
 }
 ```
@@ -1264,19 +1270,20 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 // Result
 
 ```
-{  
-	"jsonrpc": "2.0",  
-	"id": 1,  
-	"result":[{
+{
+	"jsonrpc": "2.0",
+	"id": 1,
+	"result": [{
+		"epoch": 7,
         "name":"testtest1",
         "url":"www.testurl.com",
-        "quantity":100, 
-        "totalQuantity":500,
-        "number":10,
-        "counter":1,
-        "actualCounter":1,
-        "type":0
-    },...]
+		"quantity": 0,
+		"totalQuantity": 0,
+		"number": 0,
+		"shouldCounter": 214,
+		"actualCounter": 212,
+		"type": "normal"
+	},...]
 }
 ```
 
@@ -1337,15 +1344,16 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 	"jsonrpc": "2.0",  
 	"id": 1,  
 	"result":{
+		"epoch": 7,
         "name":"testtest1",
         "url":"www.testurl.com",
-        "quantity":100, 
-        "totalQuantity":500,
-        "number":10,
-        "counter":1,
-        "actualCounter":1,
-        "type":0
-    }
+		"quantity": 0,
+		"totalQuantity": 0,
+		"number": 0,
+		"shouldCounter": 24,
+		"actualCounter": 21,
+		"type": "normal"
+	}
 }
 ```
 
@@ -1449,7 +1457,7 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 
 ***
 
-#### dpos_getActivedCandidate
+#### dpos_getActivedCandidateSize
 Function: get actived candidates size
 
 Argments:
@@ -1463,7 +1471,7 @@ Example:
 // Request
 
 ```
-curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"dpos_getActivedCandidate","params":[10],"id":1}' http://localhost:8545
+curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"dpos_getActivedCandidateSize","params":[10],"id":1}' http://localhost:8545
 ```
 
 // Result
@@ -1472,7 +1480,7 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 {  
 	"jsonrpc": "2.0",  
 	"id": 1,  
-	"result": 28
+	"result": 21
 }
 ```
 
