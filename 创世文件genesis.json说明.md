@@ -50,28 +50,28 @@
 		"feeName": "fractal.fee",
 		"systemToken": "ftoken"              // 平台token名称
 	},
-	"timestamp": 1555776000000,                  // 创世块时间戳
-	"gasLimit": 30000000,                        // 创世块可消耗的最大gas数，后续块的gasLimit会受次配置影响
+	"timestamp": 1555776000000,                  // 创世块启动时间戳
+	"gasLimit": 30000000,                        // 每个区块可消耗的最大gas数
 	"difficulty": 131072,                        // 出块难度
 	"allocAccounts": [{                          // 对各个系统账户配置公钥和founder
-		"name": "fractal.admin",
-		"founder": "fractal.admin",
-		"pubKey": "0x047db227d7094ce215c3a0f57e1bcc732551fe351f94249471934567e0f5dc1bf795962b8cccb87a2eb56b29fbe37d614e2f4c3c45b789ae4f1f51f4cb21972ffd"
+		"name": "fractal.founder",               // 待创建账户名
+		"founder": "fractal.founder",            // 创建者，注：当创建者账户名跟待创建账户名不同时，创建者账号必须已经存在
+		"pubKey": "0x047db227d7094ce215c3a0f57e1bcc732551fe351f94249471934567e0f5dc1bf795962b8cccb87a2eb56b29fbe37d614e2f4c3c45b789ae4f1f51f4cb21972ffd"                  // 新建账户绑定的公钥
 	}, {
 		"name": "fractal.account",
-		"founder": "fractal.admin",
-		"pubKey": "0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+		"founder": "fractal.founder",
+		"pubKey": "0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"                  // 新建账户绑定的公钥如果为全0，表示此账户无法发送交易（因私钥不可知）
 	}, {
 		"name": "fractal.asset",
-		"founder": "fractal.admin",
+		"founder": "fractal.founder",
 		"pubKey": "0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
 	}, {
 		"name": "fractal.dpos",
-		"founder": "fractal.admin",
+		"founder": "fractal.founder",
 		"pubKey": "0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
 	}, {
 		"name": "fractal.fee",
-		"founder": "fractal.admin",
+		"founder": "fractal.founder",
 		"pubKey": "0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
 	}],
 	"allocCandidates": [],
@@ -80,8 +80,8 @@
 		"symbol": "ft",
 		"amount": 10000000000000000000000000000,
 		"decimals": 18,
-		"founder": "fractal.admin",
-		"owner": "fractal.admin",
+		"founder": "fractal.founder",
+		"owner": "fractal.founder",
 		"upperLimit": 10000000000000000000000000000
 	}]
 }
