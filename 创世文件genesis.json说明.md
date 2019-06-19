@@ -39,8 +39,8 @@
 			"backupScheduleSize": 0,      // 备份的出块节点数，当正常的出块节点由于异常问题无法出块，就由备份节点顶上
 			"epochInterval": 10800000,    // 一个出块周期的时长，单位是毫秒，这里就是三小时作为一个出块周期
 			"freezeEpochSize": 3,         // 生产者注销后，只有在经过3个周期后才能取回抵押金额
-			"extraBlockReward": 1,        // 该配置目前无效
-			"blockReward": 5              // 该配置目前无效
+			"extraBlockReward": 1,        // 区块额外增发奖励
+			"blockReward": 5              // 区块增发奖励
 		},
 		"snapshotInterval": 3600000,          // 快照周期，单位毫秒，即1小时做一次数据快照
 		"systemName": "fractal.admin",        // 以下fractal.***是各个系统账户名，在具体交易场景中会用到
@@ -51,7 +51,7 @@
 		"systemToken": "ftoken"              // 平台token名称
 	},
 	"timestamp": 1555776000000,                  // 创世块时间戳
-	"gasLimit": 30000000,                        // 每个区块可消耗的最大gas数
+	"gasLimit": 30000000,                        // 创世块可消耗的最大gas数，后续块的gasLimit会受次配置影响
 	"difficulty": 131072,                        // 出块难度
 	"allocAccounts": [{                          // 对各个系统账户配置公钥和founder
 		"name": "fractal.admin",
