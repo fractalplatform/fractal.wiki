@@ -41,10 +41,4 @@ the `ft` and `ftfinder` in `./build/bin`
 
 On current project directory
 
-`./build/bin/ft --genesis=./build/testnet.json --p2p_id=1`
-
-`./build/bin/ft p2p add "fnode://1eff962a4db4f6d15e2361eafdcbd8ae448c9d9327334f8bc0a7026f3c6d123a20c240ab19fe8ffda5c0da10ede7171eff257961a35ef6bdff0441c6b9b875f6@120.92.115.77:30000"`
-
-or
-
-`./build/bin/ft p2p add "fnode://e6fee5646cb00b6cb7f9a7741af7280a63712f8b60ad1edef5f0d3e8d9e7708869be44b8c4981d35f94c260708f992f5a58e93a8e40abdb1ec6d08f91da136fc@120.92.115.77:30001"`
+`./build/bin/ft --genesis=./build/testnet.json `

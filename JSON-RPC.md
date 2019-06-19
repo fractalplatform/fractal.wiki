@@ -31,20 +31,20 @@
   - [ft_getChainConfig](#ft_getChainConfig)
   - [dpos_info](#dpos_info)
   - [dpos_irreversible](#dpos_irreversible)
+  - [dpos_epoch](#dpos_epoch)
+  - [dpos_prevEpoch](#dpos_prevEpoch)
+  - [dpos_nextEpoch](#dpos_nextEpoch)
   - [dpos_votersByCandidate](#dpos_votersByCandidate)
-  - [dpos_votersByCandidateByNumber](#dpos_votersByCandidateByNumber)
   - [dpos_votersByVoter](#dpos_votersByVoter)
-  - [dpos_votersByVoterByNumber](#dpos_votersByVoterByNumber)
   - [dpos_candidates](#dpos_candidates)
+  - [dpos_candidatesSize](#dpos_candidatesSize)
   - [dpos_candidate](#dpos_candidate)
   - [dpos_availableStake](#dpos_availableStake)
-  - [dpos_availableStakeByNumber](#dpos_availableStakeByNumber)
   - [dpos_validCandidates](#dpos_validCandidates)
-  - [dpos_validCandidatesByNumber](#dpos_validCandidatesByNumber)
   - [dpos_nextValidCandidates](#dpos_nextValidCandidates)
-  - [dpos_nextValidCandidatesByNumber](#dpos_nextValidCandidatesByNumber)
+  - [dpos_getActivedCandidateSize](#dpos_getActivedCandidateSize)
+  - [dpos_getActivedCandidate](#dpos_getActivedCandidate)
   - [dpos_snapShotTime](#dpos_snapShotTime)
-  - [dpos_snapShotTimeByNumber](#dpos_snapShotTimeByNumber)
   - [fee_getObjectFeeByName](#fee_getObjectFeeByName)
   - [fee_getObjectFeeResult](#fee_getObjectFeeResult)
 
@@ -1041,21 +1041,27 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 	"jsonrpc": "2.0",
 	"id": 1,
 	"result": {
-		"AccountName": "ftsystemdpos",
-		"ActivatedMinQuantity": 100,
-		"BlockFrequency": 6,
-		"BlockInterval": 3000,
-		"BlockReward": 1,
-		"Decimals": 18,
-		"DelayEcho": 18,
-		"ExtraBlockReward": 5,
-		"MaxURLLen": 512,
-		"ProducerMinQuantity": 10,
-		"ProducerScheduleSize": 3,
-		"SystemName": "ftsystemio",
-		"SystemURL": "www.ftper.io",
-		"UnitStake": 1000,
-		"VoterMinQuantity": 1
+		"maxURLLen": 512,
+		"unitStake": 1,
+		"candidateMinQuantity": 500000,
+		"candidateAvailableMinQuantity": 3000000,
+		"voterMinQuantity": 1,
+		"activatedMinCandidate": 28,
+		"activatedMinQuantity": 1350000000,
+		"blockInterval": 3000,
+		"blockFrequency": 6,
+		"candidateScheduleSize": 21,
+		"backupScheduleSize": 7,
+		"epochInterval": 604800000,
+		"freezeEpochSize": 2,
+		"accountName": "fractal.dpos",
+		"systemName": "fractal.admin",
+		"systemURL": "https://fractalproject.com",
+		"extraBlockReward": 0,
+		"blockReward": 0,
+		"decimals": 18,
+		"assetID": 0,
+		"referenceTime": 1555776000000000000
 	}
 }
 ```
@@ -1085,10 +1091,97 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 	"jsonrpc": "2.0",
 	"id": 1,
 	"result": {
-		"bftIrreversible": 0,
-		"lastIrreversible": 0,
-		"proposedIrreversible": 0
+		"bftIrreversible": 21433,
+		"proposedIrreversible": 21434,
+		"reversible": 21434
 	}
+}
+```
+
+***
+
+#### dpos_epoch
+Function:query epoch number by block number
+
+Argments: 
+1. number - block number
+
+Response:
+a number represents epoch
+
+Example:
+
+// Request
+
+```
+curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"dpos_epoch","params":[19000],"id":1}' http://localhost:8545
+```
+
+// Result
+
+```
+{
+	"jsonrpc": "2.0",
+	"id": 1,
+	"result": 100
+}
+```
+
+***
+
+#### dpos_prevEpoch
+Function:query previous epoch from given epoch
+
+Argments: 
+1. epoch - epoch of the mining cycles,current data will be returned if 0 is passed
+
+Response:
+a number represents epoch
+
+Example:
+
+// Request
+
+```
+curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"dpos_prevEpoch","params":[10],"id":1}' http://localhost:8545
+```
+
+// Result
+
+```
+{
+	"jsonrpc": "2.0",
+	"id": 1,
+	"result": 9
+}
+```
+
+***
+
+#### dpos_nextEpoch
+Function:query next epoch from given epoch
+
+Argments: 
+1. epoch - epoch of the mining cycles,current data will be returned if 0 is passed
+
+Response:
+a number represents epoch
+
+Example:
+
+// Request
+
+```
+curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"dpos_nextEpoch","params":[10],"id":1}' http://localhost:8545
+```
+
+// Result
+
+```
+{
+	"jsonrpc": "2.0",
+	"id": 1,
+	"result": 11
 }
 ```
 
@@ -1098,8 +1191,9 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 Function: get voters info of candidate
 
 Argments:
-1. candidate - the name of the candidate
-2. detail - if false only the name of the voter is returned
+1. epoch - epoch of the mining cycles,current data will be returned if 0 is passed
+2. candidate - the name of the candidate
+3. detail - if false only the name of the voter is returned
 
 Response:
 list of voter info
@@ -1109,7 +1203,7 @@ Example:
 // Request
 
 ```
-curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"dpos_votersByCandidate","params":["testtest13",true],"id":1}' http://localhost:8545
+curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"dpos_votersByCandidate","params":[10,"testtest13",true],"id":1}' http://localhost:8545
 ```
 
 // Result
@@ -1130,60 +1224,12 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 
 ***
 
-#### dpos_votersByCandidateByNumber
-Function: get voters info of candidate at a specific block number
-
-Argments:
-1. number - block number
-2. candidate - the name of the candidate
-3. detail - if false only the name of the voter is returned
-
-Response:
-list of voter info
-
-Example:
-
-// Request
-
-```
-curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"dpos_votersByCandidateByNumber","params":[1000,"testtest13",true],"id":1}' http://localhost:8545
-```
-
-// Result
-> Ref [dpos_votersByCandidate](#dpos_votersByCandidate)
-
-***
-
 #### dpos_votersByVoter
 Function: get voters info of voter
 
 Argments:
-1. voter - the name of the voter 
-2. detail - if false only the name of the candidate is returned
-
-Response:
-list of vote info
-
-Example:
-
-// Request
-
-```
-curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"dpos_votersByVoter","params":["testtest2",true],"id":1}' http://localhost:8545
-```
-
-// Result
-> Ref [dpos_votersByCandidate](#dpos_votersByCandidate)
-
-
-***
-
-#### dpos_votersByVoterByNumber
-Function: get voters info of voter at a specific block number
-
-Argments:
-1. number - block number
-2. candidate - the name of the candidate
+1. epoch - epoch of the mining cycles,current data will be returned if 0 is passed
+2. voter - the name of the voter 
 3. detail - if false only the name of the candidate is returned
 
 Response:
@@ -1194,7 +1240,7 @@ Example:
 // Request
 
 ```
-curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"dpos_votersByVoterByNumber","params":[10000,"testtest2",true],"id":1}' http://localhost:8545
+curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"dpos_votersByVoter","params":[10,"testtest2",true],"id":1}' http://localhost:8545
 ```
 
 // Result
@@ -1204,10 +1250,11 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 ***
 
 #### dpos_candidates
-Function: get all candidates info
+Function: get all candidates info of a specific epoch
 
 Argments:
-1. detail - if false only the name of the candidate is returned
+1. epoch - epoch of the mining cycles,current data will be returned if 0 is passed
+2. detail - if false only the name of the candidate is returned
 
 Response:
 list of candidate info
@@ -1217,7 +1264,46 @@ Example:
 // Request
 
 ```
-curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"dpos_candidates","params":[true],"id":1}' http://localhost:8545
+curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"dpos_candidates","params":[10,true],"id":1}' http://localhost:8545
+```
+
+// Result
+
+```
+{
+	"jsonrpc": "2.0",
+	"id": 1,
+	"result": [{
+		"epoch": 7,
+        "name":"testtest1",
+        "url":"www.testurl.com",
+		"quantity": 0,
+		"totalQuantity": 0,
+		"number": 0,
+		"shouldCounter": 214,
+		"actualCounter": 212,
+		"type": "normal"
+	},...]
+}
+```
+
+***
+
+#### dpos_candidatesSize
+Function: get candidates size
+
+Argments:
+1. epoch - epoch of the mining cycles,current data will be returned if 0 is passed
+
+Response:
+a number represents size of candidates 
+
+Example:
+
+// Request
+
+```
+curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"dpos_candidatesSize","params":[10],"id":1}' http://localhost:8545
 ```
 
 // Result
@@ -1226,16 +1312,7 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 {  
 	"jsonrpc": "2.0",  
 	"id": 1,  
-	"result":[{
-        "name":"testtest1",
-        "url":"www.testurl.com",
-        "quantity":100, 
-        "totalQuantity":500,
-        "number":10,
-        "counter":1,
-        "actualCounter":1,
-        "type":0
-    },...]
+	"result": 28
 }
 ```
 
@@ -1246,7 +1323,8 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 Function: get candidate info by name
 
 Argments:
-1. name - the name of the candidate
+1. epoch - epoch of the mining cycles,current data will be returned if 0 is passed
+2. name - the name of the candidate
 
 Response:
 Object - object represent the candidate
@@ -1256,7 +1334,7 @@ Example:
 // Request
 
 ```
-curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"dpos_candidate","params":["testtest1"],"id":1}' http://localhost:8545
+curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"dpos_candidate","params":[10,"testtest1"],"id":1}' http://localhost:8545
 ```
 
 // Result
@@ -1266,15 +1344,16 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 	"jsonrpc": "2.0",  
 	"id": 1,  
 	"result":{
+		"epoch": 7,
         "name":"testtest1",
         "url":"www.testurl.com",
-        "quantity":100, 
-        "totalQuantity":500,
-        "number":10,
-        "counter":1,
-        "actualCounter":1,
-        "type":0
-    }
+		"quantity": 0,
+		"totalQuantity": 0,
+		"number": 0,
+		"shouldCounter": 24,
+		"actualCounter": 21,
+		"type": "normal"
+	}
 }
 ```
 
@@ -1284,37 +1363,7 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 Function: get current available stake of a voter
 
 Argments:
-1. voter - the name of the voter
-
-Response:
-the number of the available stake
-
-Example:
-
-// Request
-
-```
-curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"dpos_availableStake","params":["testtest1"],"id":1}' http://localhost:8545
-```
-
-// Result
-
-```
-{  
-	"jsonrpc": "2.0",  
-	"id": 1,  
-	"result": 10  
-}
-```
-
-
-***
-
-#### dpos_availableStakeByNumber
-Function: get available stake of a voter at a specific block number
-
-Argments:
-1. number - block number
+1. epoch - epoch of the mining cycles,current data will be returned if 0 is passed
 2. voter - the name of the voter
 
 Response:
@@ -1325,7 +1374,7 @@ Example:
 // Request
 
 ```
-curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"dpos_availableStakeByNumber","params":[1000,"testtest1"],"id":1}' http://localhost:8545
+curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"dpos_availableStake","params":[10,"testtest1"],"id":1}' http://localhost:8545
 ```
 
 // Result
@@ -1338,13 +1387,13 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 }
 ```
 
-
 ***
 
 #### dpos_validCandidates
-Function: current valid candidates
+Function: query valid candidates by epoch
 
-Argments: None
+Argments: 
+1. epoch - epoch of the mining cycles,current data will be returned if 0 is passed
 
 Response:
 Object - object represent the validate candidates
@@ -1354,7 +1403,7 @@ Example:
 // Request
 
 ```
-curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"dpos_validCandidates","params":[],"id":1}' http://localhost:8545
+curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"dpos_validCandidates","params":[100],"id":1}' http://localhost:8545
 ```
 
 // Result
@@ -1385,29 +1434,6 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 
 ***
 
-#### dpos_validCandidatesByNumber
-Function: current valid candidates at a specific number
-
-Argments:
-1. number - block number
-
-Response:
-Object - object represent the validate candidates
-
-Example:
-
-// Request
-
-```
-curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"dpos_validCandidatesByNumber","params":[1000],"id":1}' http://localhost:8545
-```
-
-// Result
-
-> Ref [dpos_validCandidates](#dpos_validCandidates)
-
-***
-
 #### dpos_nextValidCandidates
 Function: valid candidates of next epoch
 
@@ -1431,33 +1457,78 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 
 ***
 
-#### dpos_nextValidCandidatesByNumber
-Function: valid candidates of next epoch at a specific block number
+#### dpos_getActivedCandidateSize
+Function: get actived candidates size
 
 Argments:
-1. number - block number
+1. epoch - epoch of the mining cycles,current data will be returned if 0 is passed
 
 Response:
-Object - #td
+a number represents size of candidates 
 
 Example:
 
 // Request
 
 ```
-curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"dpos_nextValidCandidatesByNumber","params":[10000],"id":1}' http://localhost:8545
+curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"dpos_getActivedCandidateSize","params":[10],"id":1}' http://localhost:8545
 ```
 
 // Result
 
-> Ref [dpos_validCandidates](#dpos_validCandidates)
+```
+{  
+	"jsonrpc": "2.0",  
+	"id": 1,  
+	"result": 21
+}
+```
+
+***
+
+#### dpos_getActivedCandidate
+Function: get actived candidate at a specific index
+
+Argments:
+1. epoch - epoch of the mining cycles,current data will be returned if 0 is passed
+2. index - index of the actived candidate
+
+Response:
+Object - object represent actived candidate info
+
+Example:
+
+// Request
+
+```
+curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"dpos_getActivedCandidate","params":[0,0],"id":1}' http://localhost:8545
+```
+
+// Result
+
+```
+{  
+	"jsonrpc": "2.0",  
+	"id": 1,  
+    "result": {
+        "actualCount": 52,
+        "candidate": "fractal.admin",
+        "delegatedStake": 0,
+        "epoch": 358,
+        "replaceIndex": 0,
+        "shouldCount": 52,
+        "votedStake": 0
+    }
+}
+```
 
 ***
 
 #### dpos_snapShotTime
 Function: get snapshort time and timestamp
 
-Argments: None
+Argments: 
+1. epoch - epoch of the mining cycles,current data will be returned if 0 is passed
 
 Response:
 Object - object cotains time and timestamp
@@ -1467,7 +1538,7 @@ Example:
 // Request
 
 ```
-curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"dpos_snapShotTime","params":[],"id":1}' http://localhost:8545
+curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"dpos_snapShotTime","params":[100],"id":1}' http://localhost:8545
 ```
 
 // Result
@@ -1482,30 +1553,6 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
     }
 }
 ```
-
-
-***
-
-#### dpos_snapShotTimeByNumber
-Function: get snapshort time and timestamp at a specific block number
-
-Argments:
-1. number - block number
-
-Response:
-Object - object cotains time and timestamp
-
-Example:
-
-// Request
-
-```
-curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"dpos_snapShotTimeByNumber","params":[10],"id":1}' http://localhost:8545
-```
-
-// Result
-
-> Ref [dpos_snapShotTime](#dpos_snapShotTime)
 
 ***
 
