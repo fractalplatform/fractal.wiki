@@ -15,7 +15,7 @@
 | `gt.GetSnapshotTime`        | 200   | 执行`GetSnapshotTime` 所耗的`gas`                                |
 | `gt.GetAssetAmount`         | 200   | 执行`GetAssetAmount`  所耗的`gas`                                |
 | `gt.SnapBalance`            | 200   | 执行`SnapBalance` 所耗的`gas`                                    |
-| `gt.IssueAsset`             | 200   | 执行`IssueAsset` 所耗的`gas`                                     |
+| `gt.IssueAsset`             | 10000000   | 执行`IssueAsset` 所耗的`gas`                                     |
 | `gt.DestroyAsset`           | 200   | 执行`DestroyAsset` 所耗的`gas`                                   |
 | `gt.AddAsset`               | 200   | 执行`AddAsset` 所耗的`gas`                                       |
 | `gt.GetAccountID`           | 200   | 执行`GetAccountID` 所耗的`gas`                                   |
