@@ -42,7 +42,7 @@ AType:    actionType,  //必填项 CreateAccount 0x100
 payload：
 ```
 type CreateAccountAction struct {
- AccountName common.Name   `json:"accountName,omitempty"`  //必填项 账户名首字符为字母开头a-z0-9.  7-16位
+ AccountName common.Name   `json:"accountName,omitempty"`  //必填项 账户名首字符为小写字母开头，其余部分为小写字母和数字组合，主账户名长度12-16位，子账户名长度2-16位，子账户名全称为“主账户名.子账户名”
  Founder     common.Name   `json:"founder,omitempty"` //可填空 填空默认为账号本身  
  PublicKey   common.PubKey `json:"publicKey,omitempty"` //账号公钥 填空为废账号  
  Description string        `json:"description,omitempty"` //描述字段 限长 255  
@@ -132,7 +132,7 @@ AType:    actionType, // 必填项 IssueAsset 0x201
 payload：
 ```
 type IssueAsset struct {
- AssetName   string      `json:"assetName,omitempty"` //必填项 a-z0-9.  2-16位/二级名称8位
+ AssetName   string      `json:"assetName,omitempty"` //必填项 资产名由两部分组成，即“账户名:主资产名“　或　"账户名:主资产名.子资产名"。首字符必须为小写字母，其余部分为小写字母和数字组合，主资产名长度为2-16位，子资产名长度为1-8位。
  Symbol      string      `json:"symbol,omitempty"`//必填项 a-z0-9  2-16位 可重复
  Amount      *big.Int    `json:"amount"` //必填项 可为0
  Decimals    uint64      `json:"decimals"` //必填项 大于等于0 
