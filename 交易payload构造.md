@@ -1,16 +1,24 @@
-**账号**： 
+**账号**：
+
 - [创建账号](#创建账号)  
 - [更新账号](#更新账号)  
 - [更新权限](#更新权限)  
-**资产**： 
+
+**资产**：  
+
 - [发行资产](#发行资产)  
 - [增发资产](#增发资产)  
 - [更改owner](#更改owner)  
 - [更新资产](#更新资产)  
 - [销毁资产](#销毁资产)  
-**转账**： 
+- [更新资产合约](#更新资产合约)  
+
+**转账**：  
+
 - [转账](#转账)  
-**dpos**： 
+
+**dpos**：  
+
 - [注册候选者](#注册候选者)  
 - [更新候选者](#更新候选者)  
 - [注销候选者](#注销候选者)  
@@ -18,12 +26,16 @@
 - [投票](#投票)  
 - [将候选者加入黑名单](#将候选者加入黑名单)  
 - [退出系统接管](#退出系统接管)  
-**合约**： 
+- [移除黑名单](#移除黑名单)  
+
+**合约**：  
+
 - [部署合约](#部署合约)  
 - [合约方法调用](#合约方法调用)  
 
 
 ## 模块：账号  
+
 功能：  
 #### 创建账号  
 action：
@@ -114,6 +126,7 @@ Owner interface {
 
 
 ## 模块：资产  
+
 功能：  
 #### 发行资产  
 action：
@@ -234,9 +247,32 @@ payload：
 nil //填充此字段不影响交易结果
 ```
 
+功能：  
+#### 更新资产合约  
+action：
+```
+AType:    actionType,//必填项 UpdateAssetContract 0x206
+  Nonce:    nonce, //必填项
+  AssetID:  assetID, //必填项 有效资产ID
+  From:     from, //必填项 资产owner
+  To:       to, //必填项，必为系统账号fractal.asset
+  GasLimit: gasLimit, //必填项
+  Amount:   new(big.Int), //必填项 0
+  Payload:  payload,
+  Remark:   remark,   // 备注信息
+```
+
+payload：
+```
+type UpdateAssetContract struct {
+	AssetID  uint64      `json:"assetId,omitempty"` //资产ID
+	Contract common.Name `json:"contract"` //协议资产账户
+}
+```
 
 
 ## 模块：转账  
+
 功能：  
 #### 转账  
 action：
@@ -412,7 +448,30 @@ payload：
 nil
 ```
 
+功能：  
+#### 移除黑名单
+action：
+```
+AType:    actionType, //必填项 RemoveKickedCandidate 0x402
+  Nonce:    nonce, //必填项 
+  AssetID:  assetID, //必填项 有效资产ID
+  From:     from, //必填项 系统账号 fractal.admin
+  To:       to, //必填项 fractal.dpos
+  GasLimit: gasLimit, //必填项
+  Amount:   new(big.Int), //必填项 0
+  Payload:  payload,
+  Remark:   remark,   // 备注信息
+```
+
+payload：
+```
+RemoveKickedCandidate{
+  Cadidates: []common.Name, //必填项 已加入黑名单的注册候选人列表
+ }
+```
+
 ## 模块：合约  
+
 功能：  
 #### 部署合约  
 action：
