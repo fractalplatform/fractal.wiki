@@ -58,6 +58,7 @@ Flags:
       --metrics_influxdb_user string        metrics数据库用户名
       --metrics_start                       启用metrics收集和报告 flag that open statistical metrics
       --miner_extra string                  区块扩展信息 (default "system")
+      --miner_delay uint                    矿工延迟广播间隔（default 0ms）
       --miner_name string                   挖矿奖励账户 (default "fractal.admin")
       --miner_private strings               挖矿奖励私钥 (default [289c2857d4598e37fb9647507e47a309d6133539bf21a8b9cb6df88fd5232032])
       --miner_start                         开启挖矿
@@ -137,6 +138,7 @@ Use "ftfinder [command] --help" for more information about a command.
 - **miner**
   - [force](#force)
   - [mining](#mining)
+  - [setdelay](#setdelay)
   - [setcoinbase](#setcoinbase)
   - [setextra](#setextra)
   - [start](#start)
@@ -804,4 +806,3 @@ Example:
     "queued": 0
 }
 ```
-
