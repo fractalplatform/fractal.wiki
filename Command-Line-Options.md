@@ -401,7 +401,7 @@ true
 ---
 #### setdelay
 ```
-矿工延时广播间隔
+矿工延时广播间隔，单位毫秒
 
 Usage:
   ft miner setdelay <delay> [flags]
