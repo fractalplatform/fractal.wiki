@@ -399,6 +399,28 @@ Example:
 true
 ```
 ---
+#### setdelay
+```
+矿工延时广播间隔
+
+Usage:
+  ft miner setdelay <delay> [flags]
+
+Flags:
+  -h, --help   显示帮助
+
+Global Flags:
+  -i, --ipcpath string   IPC 路径 (default "$HOME/.ft_ledger/ft.ipc")
+```
+Example:
+```
+# Request
+./build/bin/ft miner setdlay 100
+
+# Result
+true  
+```
+---
 #### start
 ```
 启动挖矿
