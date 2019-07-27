@@ -45,6 +45,7 @@
   - [dpos_getActivedCandidateSize](#dpos_getActivedCandidateSize)
   - [dpos_getActivedCandidate](#dpos_getActivedCandidate)
   - [dpos_snapShotTime](#dpos_snapShotTime)
+  - [dpos_snapShotStake](#dpos_snapShotStake)
   - [fee_getObjectFeeByName](#fee_getObjectFeeByName)
   - [fee_getObjectFeeResult](#fee_getObjectFeeResult)
 
@@ -1551,6 +1552,35 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
         "time": "2019-04-21T00:00:00+08:00",
         "timestamp": 1555776000000000000
     }
+}
+```
+
+***
+
+#### dpos_snapShotStake
+Function: get snapshort stake of account name
+
+Argments: 
+1. epoch - epoch of the mining cycles,current data will be returned if 0 is passed
+
+Response:
+Object - object stake of account name
+
+Example:
+
+// Request
+
+```
+curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"dpos_snapShotStake","params":[0,"fractal.admin"],"id":1}' http://localhost:8545
+```
+
+// Result
+
+```
+{
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": 1e+28
 }
 ```
 
