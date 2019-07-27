@@ -1562,7 +1562,7 @@ Function: get snapshort stake of account name
 
 Argments: 
 1. epoch - epoch of the mining cycles,current data will be returned if 0 is passed
-
+2. name - the name of the account
 Response:
 Object - object stake of account name
 
