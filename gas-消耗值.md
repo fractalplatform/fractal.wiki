@@ -38,7 +38,16 @@
 | `gt.Calls`                | 700   | 执行`Calls` 所耗`gas`                               |
 | `gt.ExpByte`              | 50   | 执行`ExpByte` 所耗`gas`                               |
 | `gt.CallValueTransferGas` | 9000   | 执行`Calls`附带Transfer 所耗`gas`                               |
-| `gt.QuadCoeffDiv`         | 512   | 执行`QuadCoeffDiv` 所耗`gas`                               |
-| `gt.SstoreSetGas`         | 20000   | 执行`Sstore` 所耗`gas`                               |
-| `gt.LogDataGas`           | 8   | log data 每字节` 所耗`gas`                               |
+| `gt.SstoreSetGas`         | 20000   | 执行`Sstore` 第一次存储所耗`gas`                               |
+| `gt.SstoreResetGas`       | 5000   | 执行`Sstore` 重新存储所耗`gas`                               |
+| `gt.JumpdestGas`          | 1   | 执行`JumpDest`所耗`gas`                               |
+| `gt.CreateDataGas`        | 200   | create data 每字节` 所耗`gas`                               |
+| `gt.CopyGas`              | 3     | copy所耗`gas`/字                               |
+| `gt.LogGas`               | 375   | Log基础`gas`                               |
+| `gt.LogTopicGas`          | 375   | Log Topic每个所耗`gas`                               |
+| `gt.LogDataGas`           | 8     | Log data每字节所耗`gas`                               |
+| `gt.CreateGas`            | 32000   | 执行`Create` 所耗`gas`                               |
+| `gt.MemoryGas`            | 3   |  memory 所耗`gas`/字                              |
+| `gt.Sha3Gas`              | 30   | 执行`Sha3` 基础`gas`                               |
+| `gt.Sha3WordGas`          | 6    | 执行`Sha3` 所耗`gas`/字                                |
 |                           |       |                                                              |
