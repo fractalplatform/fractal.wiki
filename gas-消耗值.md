@@ -8,21 +8,33 @@
 | `ActionGasCallContract`                 | 200000 | 调用合约基础`gas` |
 | `ActionGasCreation` | 500000 | 创建账户及创建合约 交易基础`gas`                 |
 | `ActionGasIssueAsset` | 10000000 | 发行资产 交易基础`gas`                 |
+| `TxDataNonZeroGas` | 68 | 交易payload/remark 非0的每字节`gas`                 |
+| `TxDataZeroGas` | 4 | 交易payload/remark 为0的每字节`gas`                 |
 | `SignGas` | 50000 | 交易签名如果超过一个，则每多出一个签名，需花费的`gas`                 |
 |                           |       |                                                              |
+| `gt.ExtcodeSize`                | 700   | 执行`ExtCodeSize` 所耗`gas`                               |
+| `gt.ExtcodeCopy`                | 700   | 执行`ExtCodeCopy` 所耗`gas`                               |
 | `gt.Balance`                | 400   | 执行`balance`和`balanceex` 所耗`gas`                               |
+| `gt.SLoad`                | 200   | 执行`SLoad` 所耗`gas`                               |
+| `gt.Calls`                | 700   | 执行`Calls` 所耗`gas`                               |
+| `gt.ExpByte`                | 50   | 执行`ExpByte` 所耗`gas`                               |
+|                           |       |                                                              |
 | `gt.SetOwner`               | 200   | 执行`setowner` 所耗`gas`                                         |
+| `gt.WithdrawFee`            | 700   | 执行`WithdrawFee` 所耗的`gas`                                    |
+| `gt.GetAccountTime`         | 200   | 执行`GetAccountTime` 所耗的`gas`                                    |
 | `gt.GetSnapshotTime`        | 200   | 执行`GetSnapshotTime` 所耗的`gas`                                |
-| `gt.GetAssetAmount`         | 200   | 执行`GetAssetAmount`  所耗的`gas`                                |
+| `gt.GetAssetInfo`           | 200   | 执行`GetAssetInfo` 所耗的`gas`                                    |
 | `gt.SnapBalance`            | 200   | 执行`SnapBalance` 所耗的`gas`                                    |
 | `gt.IssueAsset`             | 10000000   | 执行`IssueAsset` 所耗的`gas`                                     |
 | `gt.DestroyAsset`           | 200   | 执行`DestroyAsset` 所耗的`gas`                                   |
 | `gt.AddAsset`               | 200   | 执行`AddAsset` 所耗的`gas`                                       |
 | `gt.GetAccountID`           | 200   | 执行`GetAccountID` 所耗的`gas`                                   |
-| `gt.WithdrawFee`            | 700   | 执行`WithdrawFee` 所耗的`gas`                                    |
-| `gt.GetAccountTime`         | 200   | 执行`GetAccountTime` 所耗的`gas`                                 |
-| `gt.GetDelegate`            | 200   | 执行`GetDelegate` 所耗的`gas`                                    |
-| `gt.DeductGas`              | 200   | 执行`DeductGas` 所耗的`gas`                                      |
+| `gt.GetAssetID`             | 200   | 执行`GetAssetID` 所耗的`gas`                                    |
 | `gt.CryptoCalc`             | 20000 | 执行`CryptoCalc` 所耗的`gas`                                     |
+| `gt.CryptoByte`              | 1000   | 执行`CryptoByte` 所耗的`gas`                                      |
+| `gt.DeductGas`              | 200   | 执行`DeductGas` 所耗的`gas`                                      |
+| `gt.GetEpoch`              | 200   | 执行`GetEpoch` 所耗的`gas`                                      |
+| `gt.GetCandidateNum`       | 200   | 执行`GetCandidateNum` 所耗的`gas`                                      |
+| `gt.Candidate`              | 200   | 执行`Candidate` 所耗的`gas`                                      |
+| `gt.VoterStake`              | 200   | 执行`VoterStake` 所耗的`gas`                                      |
 |                           |       |                                                              |
-
