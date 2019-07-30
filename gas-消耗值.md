@@ -12,13 +12,6 @@
 | `TxDataZeroGas` | 4 | 交易payload/remark 为0的每字节`gas`                 |
 | `SignGas` | 50000 | 交易签名如果超过一个，则每多出一个签名，需花费的`gas`                 |
 |                           |       |                                                              |
-| `gt.ExtcodeSize`                | 700   | 执行`ExtCodeSize` 所耗`gas`                               |
-| `gt.ExtcodeCopy`                | 700   | 执行`ExtCodeCopy` 所耗`gas`                               |
-| `gt.Balance`                | 400   | 执行`balance`和`balanceex` 所耗`gas`                               |
-| `gt.SLoad`                | 200   | 执行`SLoad` 所耗`gas`                               |
-| `gt.Calls`                | 700   | 执行`Calls` 所耗`gas`                               |
-| `gt.ExpByte`                | 50   | 执行`ExpByte` 所耗`gas`                               |
-|                           |       |                                                              |
 | `gt.SetOwner`               | 200   | 执行`setowner` 所耗`gas`                                         |
 | `gt.WithdrawFee`            | 700   | 执行`WithdrawFee` 所耗的`gas`                                    |
 | `gt.GetAccountTime`         | 200   | 执行`GetAccountTime` 所耗的`gas`                                    |
@@ -37,4 +30,15 @@
 | `gt.GetCandidateNum`       | 200   | 执行`GetCandidateNum` 所耗的`gas`                                      |
 | `gt.Candidate`              | 200   | 执行`Candidate` 所耗的`gas`                                      |
 | `gt.VoterStake`              | 200   | 执行`VoterStake` 所耗的`gas`                                      |
+|                           |       |                                                              |
+| `gt.ExtcodeSize`                | 700   | 执行`ExtCodeSize` 所耗`gas`                               |
+| `gt.ExtcodeCopy`                | 700   | 执行`ExtCodeCopy` 所耗`gas`                               |
+| `gt.Balance`                | 400   | 执行`balance`和`balanceex` 所耗`gas`                               |
+| `gt.SLoad`                | 200   | 执行`SLoad` 所耗`gas`                               |
+| `gt.Calls`                | 700   | 执行`Calls` 所耗`gas`                               |
+| `gt.ExpByte`              | 50   | 执行`ExpByte` 所耗`gas`                               |
+| `gt.CallValueTransferGas` | 9000   | 执行`Calls`附带Transfer 所耗`gas`                               |
+| `gt.QuadCoeffDiv`         | 512   | 执行`QuadCoeffDiv` 所耗`gas`                               |
+| `gt.SstoreSetGas`         | 20000   | 执行`Sstore` 所耗`gas`                               |
+| `gt.LogDataGas`           | 8   | log data 每字节` 所耗`gas`                               |
 |                           |       |                                                              |
