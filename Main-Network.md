@@ -37,4 +37,4 @@ the `ft` and `ftfinder` in `./build/bin`
 
 On current project directory
 
-`./build/bin/ft --genesis=./build/genesis.json `
+`./build/bin/ft --genesis=./build/genesis.json --p2p_id 1`
