@@ -1247,7 +1247,7 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 
 #### ft_uninstallFilter
 
-Function: Uninstalls a filter with given id. Should always be called when watch is no longer needed. Additonally Filters timeout when they aren't requested with [ft_getFilterChanges](https://github.com/ethereum/wiki/wiki/JSON-RPC#eth_getfilterchanges) (https://github.com/fractalplatform/fractal/wiki/JSON-RPC#ft_getfilterchanges) for a period of time.
+Function: Uninstalls a filter with given id. Should always be called when watch is no longer needed. Additonally Filters timeout when they aren't requested with [ft_getFilterChanges](https://github.com/fractalplatform/fractal/wiki/JSON-RPC#ft_getfilterchanges) for a period of time.
 
 Argments: `QUANTITY` - The filter id
 
