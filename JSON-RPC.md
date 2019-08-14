@@ -1,4 +1,5 @@
 # RPC interface
+
 - **Valid on dev branch of this repo**
 - **RPC HTTP endpoint**: http://localhost:8545
 - **RPC interface list**：
@@ -33,6 +34,7 @@
   - [ft_newBlockFilter](#ft_newBlockFilter)
   - [ft_newFilter](#ft_newFilter)
   - [ft_getFilterChanges](#ft_getFilterChanges)
+  - [ft_uninstallFilter](#ft_uninstallFilter)
   - [dpos_info](#dpos_info)
   - [dpos_irreversible](#dpos_irreversible)
   - [dpos_epoch](#dpos_epoch)
@@ -53,12 +55,14 @@
   - [fee_getObjectFeeByName](#fee_getObjectFeeByName)
   - [fee_getObjectFeeResult](#fee_getObjectFeeResult)
 
-***
+------
 
 #### account_accountIsExist
+
 Function:whether an account is exist
 
 Argments:
+
 1. accountName - Name of the account
 
 Response:
@@ -82,12 +86,14 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 }
 ```
 
-***
+------
 
 #### account_getAccountByName
+
 Function:get information of the account by name
 
 Argments:
+
 1. accountName - Name of the account
 
 Response:
@@ -139,12 +145,14 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 }
 ```
 
-***
+------
 
 #### account_getAccountByID
+
 Function:get information of the account by ID
 
 Argments:
+
 1. accountID - ID of the account
 
 Response:
@@ -160,13 +168,17 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 ```
 
 // Result
+
 > Ref [account_getAccountByName](#account_getAccountByName)
 
-***
+------
+
 #### account_getCode
+
 Function:get contract code by account name
 
 Argments:
+
 1. accountName - Name of the account
 
 Response:
@@ -190,12 +202,14 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 }  
 ```
 
-***
+------
 
 #### account_getNonce
+
 Function:get nonce of the account
 
 Argments:
+
 1. accountName - Name of the account
 
 Response:
@@ -219,12 +233,14 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 }  
 ```
 
-***
+------
 
 #### account_getAssetInfoByName
+
 Function: get information of the asset by its name
 
 Argments:
+
 1. assetName - Name of the asset
 
 Response:
@@ -259,12 +275,14 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 }
 ```
 
-***
+------
 
 #### account_getAssetInfoByID
+
 Function: get information of the asset by its id
 
 Argments:
+
 1. assetID - id of the asset
 
 Response:
@@ -279,14 +297,17 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 ```
 
 // Result
->Ref [account_getAssetInfoByName](#account_getAssetInfoByName)
 
-***
+> Ref [account_getAssetInfoByName](#account_getAssetInfoByName)
+
+------
 
 #### account_getAccountBalanceByID
+
 Function: get account balance by accountName and assetID
 
 Argments:
+
 1. accountName - Name of the account
 2. assetID - id of the asset
 3. typeID - 0:only count main asset; 1: subasset included
@@ -312,12 +333,14 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 }
 ```
 
-***
+------
 
 #### account_getAccountBalanceByTime
+
 Function: get account balance by accountName and snapshot time
 
 Argments:
+
 1. accountName - Name of the account
 2. assetID - id of the asset
 3. typeID - 0:only count main asset; 1: subasset included
@@ -344,12 +367,14 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 }
 ```
 
-***
+------
 
 #### account_getAssetAmountByTime
+
 Function: query the total amount of a specific asset 
 
 Argments:
+
 1. assetID - id of the asset
 2. time - snapshot time
 
@@ -374,19 +399,21 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 }
 ```
 
-***
+------
 
 #### account_getSnapshotTime
+
 Function: get adjacent snapshot time
 
 Argments:
+
 1. typeID - 0: current time,and 2nd arg must be set to 0; 1: preview time; 2: next time
 2. time - snapshot time
 
->params: [
-   1，
-   1546054910000000000
-]
+> params: [
+>    1，
+>    1546054910000000000
+> ]
 
 Response:
 data - snapshot time
@@ -409,16 +436,19 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 }  
 ```
 
-***
+------
 
 #### ft_sendRawTransaction
+
 Function:send raw transaction data to node
 
 Argments:
+
 1. data - signed transaction data
->params: [
-   "0xd46e8dd67c5d32be8d46e8dd67c5d32be8058bb8eb970870f072445675058bb8eb970870f072445675"
-]
+
+> params: [
+>    "0xd46e8dd67c5d32be8d46e8dd67c5d32be8058bb8eb970870f072445675058bb8eb970870f072445675"
+> ]
 
 Response:
 data - hash value of the transaction, 0 if the transaction is invalid
@@ -441,12 +471,14 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 }  
 ```
 
-***
+------
 
 #### ft_getBlockByHash
+
 Function:get information of the block by its hash value
 
 Argments:
+
 1. data - the hash value of the block
 2. Boolean - true when returned the entire block information,otherwise only hash of the transactions will be returned
 
@@ -493,12 +525,14 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 }
 ```
 
-***
+------
 
 #### ft_getBlockByNumber
+
 Function:get information of the block by its height
 
 Argments:
+
 1. QUANTITY|TAG - number of the block
 2. Boolean - true when returned the entire block information,otherwise only hash of the transactions will be returned
 
@@ -514,14 +548,17 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 ```
 
 // Result
+
 > Ref [ft_getBlockByHash](#ft_getblockbyhash)
 
-***
+------
 
 #### ft_getCurrentBlock
+
 Function:get information of current block  
 
 Argments:
+
 1. Boolean - true when returned the entire block information,otherwise only hash of the transactions will be returned
 
 Response:
@@ -536,14 +573,17 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 ```
 
 // Result
+
 > Ref [ft_getBlockByHash](#ft_getblockbyhash)
 
-***
+------
 
 #### ft_getTransactionByHash
+
 Function:get information of transaction by its hash value
 
 Argments:
+
 1. data - the hash value of the transaction
 
 Response:
@@ -587,12 +627,14 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 }
 ```
 
-***
+------
 
 #### ft_getTransactionReceipt
+
 Function:get receipt of transaction by hash value
 
 Argments:
+
 1. data - the hash value of the transaction
 
 Response:
@@ -600,6 +642,7 @@ Object - object represents receipt,null if not found
 
 Example:
 // Request
+
 ```
 curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"ft_getTransactionReceipt","params":["0x70833157d68177fbd8aede0099a56f9888420852d1449d101d5db8be05fdfece"],"id":1}' http://localhost:8545
 ```
@@ -640,12 +683,14 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 }
 ```
 
-***
+------
 
 #### ft_getBlockAndResultByNumber
+
 Function: get block info and receipts with interal transcation logs at a specific number of block
 
 Argments:
+
 1. number - number of the block
 
 Response:
@@ -660,14 +705,17 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 ```
 
 // Result
-#td
 
-***
+# td
+
+------
 
 #### ft_getTxsByAccount
+
 Function: get all transcations sent from or to an account by a range of blocks
 
 Argments:
+
 1. accountName - Name of the account
 2. blockNr - number of the block to start search
 3. lookbackNum - indicates how many blocks to search backwards
@@ -693,12 +741,14 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 }
 ```
 
-***
+------
 
 #### ft_getTxsByBloom
+
 Function: get all transcations filtered by a bloombyte by a range of blocks
 
 Argments:
+
 1. bloomByte - the bloombyte constructed by a list of account names
 2. blockNr - number of the block to start search
 3. lookbackNum - indicates how many blocks to search backwards
@@ -724,12 +774,14 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 }
 ```
 
-***
+------
 
 #### ft_getInternalTxByAccount
+
 Function: get all internal transcation logs sent from or to an account by a range of blocks
 
 Argments:
+
 1. accountName - Name of the account
 2. blockNr - number of the block to start search
 3. lookbackNum - indicates how many blocks to search backwards
@@ -778,12 +830,14 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 }
 ```
 
-***
+------
 
 #### ft_getInternalTxByBloom
+
 Function: get all internal transcation logs filtered by a bloombyte by a range of blocks
 
 Argments:
+
 1. bloomByte - the bloombyte constructed by a list of account names
 2. blockNr - number of the block to start search
 3. lookbackNum - indicates how many blocks to search backwards
@@ -800,14 +854,17 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 ```
 
 // Result
+
 > Ref [ft_getInternalTxByAccount](#ft_getInternalTxByAccount)
 
-***
+------
 
 #### ft_getInternalTxByHash
+
 Function: get internal transcation logs of a specific transcation
 
 Argments:
+
 1. data - the hash value of the transaction
 
 Response:
@@ -854,9 +911,10 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 }
 ```
 
-***
+------
 
 #### ft_gasPrice
+
 Function:get adviced gas price
 
 Argments: None
@@ -882,12 +940,14 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 }
 ```
 
-***
+------
 
 #### ft_call
+
 Function:execute a message call,this will not create a transaction on chain
 
 Argments:
+
 1. from - 20 bytes long user's address
 2. to - 20 bytes long user's address
 3. data - payload of the transaction
@@ -898,8 +958,8 @@ Argments:
 8. value - transfered value for this transaction
 9. QUANTITY|TAG - height of the block, or string value "latest", "earliest" or "pending"
 
->params:
-[{"from":"testtest7","to":"testcontract5","data":"0xef9ba08c00000000000000000000000000000000000000000000007465737474657374370000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000a","assetId":1,"actionType":2,"gas":200000,"gasPrice":3,"value":1},"latest"]
+> params:
+> [{"from":"testtest7","to":"testcontract5","data":"0xef9ba08c00000000000000000000000000000000000000000000007465737474657374370000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000a","assetId":1,"actionType":2,"gas":200000,"gasPrice":3,"value":1},"latest"]
 
 Response:
 null
@@ -915,13 +975,13 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 // Result
 null
 
-***
+------
 
 #### ft_estimateGas
+
 Function:estimate the gas needed for a transaction
 
 Argments: same as ft_call
-
 
 Response:
 gas needed for a transaction
@@ -944,9 +1004,10 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 }
 ```
 
-***
+------
 
 #### ft_getChainConfig
+
 Function: get the chain configs
 
 Argments: None
@@ -1021,22 +1082,23 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 }
 ```
 
-***
+------
 
-#### ft_getChainConfig
-Function: get the chain configs
+#### ft_newPendingTransactionFilter
+
+Function: Creates a filter in the node, to notify when new pending transactions arrive. To check if the state has changed, call [ft_getFilterChanges](https://github.com/fractalplatform/fractal/wiki/JSON-RPC#ft_getfilterchanges)
 
 Argments: None
 
 Response:
-Object - the object represents chain configs
+QUANTITY - A filter id
 
 Example:
 
 // Request
 
 ```
-curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"ft_getChainConfig","params":[],"id":1}' http://localhost:8545
+curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"ft_newPendingTransactionFilter","params":[],"id":1}' http://localhost:8545
 ```
 
 // Result
@@ -1045,62 +1107,177 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 {
     "jsonrpc": "2.0",
     "id": 1,
-    "result": {
-        "bootnodes": [
-            "fnode://938597139178830dac79a3c1bcc7be70d41a79a1a1f479cde73862a3d2b808e83f60c6b7d9bd4ff999403828d2b4b5a27ff7323b3467ba3f45db6150db943c32@120.131.7.228:2018",
-            "fnode://e30016f87e9f32895039c5b4fbbb40fbbf04fc2ef93299124a115df8344d81fff070591b2e455f043d2ccc9ffab3b881ce89c426ae111a5400034bb0fe64e1fa@120.131.7.101:2018"
-        ],
-        "chainId": 45,
-        "chainName": "fractal",
-        "chainUrl": "https://fractalproject.com",
-        "accountParams": {
-            "level": 1,
-            "length": 16,
-            "subLength": 8
-        },
-        "assetParams": {
-            "level": 1,
-            "length": 16,
-            "subLength": 8
-        },
-        "chargeParams": {
-            "assetRatio": 80,
-            "contractRatio": 80
-        },
-        "upgradeParams": {
-            "blockCnt": 10000,
-            "upgradeRatio": 80
-        },
-        "dposParams": {
-            "maxURLLen": 512,
-            "unitStake": 1000,
-            "candidateMinQuantity": 10,
-            "voterMinQuantity": 1,
-            "activatedMinQuantity": 100,
-            "blockInterval": 3000,
-            "blockFrequency": 6,
-            "candidateScheduleSize": 15,
-            "epchoInterval": 21600000,
-            "freezeEpchoSize": 3,
-            "extraBlockReward": 1,
-            "blockReward": 5
-        },
-        "systemName": "fractal.admin",
-        "accountName": "fractal.account",
-        "assetName": "fractal.asset",
-        "dposName": "fractal.dpos",
-        "snapshotInterval": 3600000,
-        "feeName": "fractal.fee",
-        "systemToken": "ftoken",
-        "sysTokenDecimal": 18,
-        "referenceTime": 1555776000000000000
-    }
+    "result": "0x50dbd6380389d414e254ce64f736b97c"
 }
 ```
 
-###
+#### ft_newBlockFilter
+
+Function: Creates a filter in the node, to notify when new block arrive. To check if the state has changed, call [ft_getFilterChanges](https://github.com/fractalplatform/fractal/wiki/JSON-RPC#ft_getfilterchanges)
+
+Argments: None
+
+Response:
+QUANTITY - A filter id
+
+Example:
+
+// Request
+
+```
+curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"ft_newBlockFilter","params":[],"id":1}' http://localhost:8545
+```
+
+// Result
+
+```
+{
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": "0x5aeb8e569931053fb6a9b9422c701a93"
+}
+```
+
+
+
+#### ft_newFilter
+
+Function: Creates a filter object, based on filter options, to notify when the state changes (logs). To check if the state has changed, call [ft_getFilterChanges](https://github.com/fractalplatform/fractal/wiki/JSON-RPC#ft_getfilterchanges)
+
+A note on specifying topic filters: 
+
+Topics are order-dependent. A transaction with a log with topics [A, B] will be matched by the following topic filters:
+
+- `[]` "anything"
+- `[A]` "A in first position (and anything after)"
+- `[null, B]` "anything in first position AND B in second position (and anything after)"
+- `[A, B]` "A in first position AND B in second position (and anything after)"
+- `[[A, B], [A, B]]` "(A OR B) in first position AND (A OR B) in second position (and anything after)"
+
+Argments: 
+
+- `accounts`: `DATA|Array`, account name - (optional) Contract name or a list of accounts from which logs should originate.
+- `topics`: `Array of DATA`, - (optional) Array of 32 Bytes `DATA` topics. Topics are order-dependent. Each topic can also be an array of DATA with "or" options.
+
+Response:
+QUANTITY - A filter id
+
+Example:
+
+// Request
+
+```
+curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"ft_newFilter","params":[{"accounts":["fractal.founder"],"topics":["0x000000000000000000000000a94f5374fce5edbc8e2a8697c15331677e6ebf0b"]}],"id":1}' http://localhost:8545
+```
+
+// Result
+
+```
+{
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": "0xfce5a886e3550604059a5f3e404f8767"
+}
+```
+
+#### ft_getFilterChanges
+
+Function: Polling method for a filter, which returns an array of logs or hashes which occurred since last poll
+
+A note on specifying topic filters: 
+
+Topics are order-dependent. A transaction with a log with topics [A, B] will be matched by the following topic filters:
+
+- `[]` "anything"
+- `[A]` "A in first position (and anything after)"
+- `[null, B]` "anything in first position AND B in second position (and anything after)"
+- `[A, B]` "A in first position AND B in second position (and anything after)"
+- `[[A, B], [A, B]]` "(A OR B) in first position AND (A OR B) in second position (and anything after)"
+
+Argments: 
+
+QUANTITY - A filter id
+
+Response:
+
+- For filters created with `ft_newBlockFilter` the return are block hashes (`DATA`, 32 Bytes), e.g. `["0x3454645634534..."]`.
+- For filters created with `ft_newPendingTransactionFilter `the return are transaction hashes (`DATA`, 32 Bytes), e.g. `["0x6345343454645..."]`.
+- For filters created with `ft_newFilter` logs are objects with following params:
+  - `index`: `QUANTITY` - integer of the log index position in the block. 
+  - `txIndex`: `QUANTITY` - integer of the transactions index position log was created from. 
+  - `actionIndex:`  `QUANTITY` - integer of the action index position log was created from. 
+  - `txHash`: `DATA`, 32 Bytes - hash of the transactions this log was created from. 
+  - `blockHash`: `DATA`, 32 Bytes - hash of the block where this log was in. `null` when its pending. 
+  - `blockNumber`: `QUANTITY` - the block number where this log was in. `null` when its pending.
+  - `name`: `DATA`, account - account from which this log originated.
+  - `data`: `DATA` - contains the non-indexed arguments of the log.
+  - `topics`: `Array of DATA` - Array of 0 to 4 32 Bytes `DATA` of indexed log arguments. (In *solidity*: The first topic is the *hash* of the signature of the event (e.g. `Deposit(address,bytes32,uint256)`), except you declared the event with the `anonymous` specifier.)
+
+Example:
+
+// Request
+
+```
+curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"ft_getFilterChanges","params":["0xfce5a886e3550604059a5f3e404f8767"],"id":1}' http://localhost:8545
+```
+
+// Result
+
+```
+{
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": [{
+    	"index": "0x1", // 1
+    	"actionIndex": "0x1", // 1
+    	"blockNumber":"0x1b4", // 436
+    	"blockHash": "0x8216c5785ac562ff41e2dcfdf5785ac562ff41e2dcfdf829c5a142f1fccd7d",
+    	"transactionHash":  "0xdf829c5a142f1fccd7d8216c5785ac562ff41e2dcfdf5785ac562ff41e2dcf",
+    	"transactionIndex": "0x0", // 0
+    	"name": "fractal.founder",
+    	"data":"0x0000000000000000000000000000000000000000000000000000000000000000",
+    	"topics": ["0x59ebeb90bc63057b6515673c3ecf9438e5058bca0f92585014eced636878c9a5"]
+    },{
+      ...
+    }]
+}
+```
+
+## 
+
+#### ft_uninstallFilter
+
+Function: Uninstalls a filter with given id. Should always be called when watch is no longer needed. Additonally Filters timeout when they aren't requested with [ft_getFilterChanges](https://github.com/ethereum/wiki/wiki/JSON-RPC#eth_getfilterchanges) (https://github.com/fractalplatform/fractal/wiki/JSON-RPC#ft_getfilterchanges) for a period of time.
+
+Argments: `QUANTITY` - The filter id
+
+Response:
+Bool -  `true` if the filter was successfully uninstalled, otherwise `false`
+
+Example:
+
+// Request
+
+```
+curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"ft_uninstallFilter","params":["0xfce5a886e3550604059a5f3e404f8767"],"id":1}' http://localhost:8545
+```
+
+// Result
+
+```
+{
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": true
+}
+```
+
+
+
+## #
 
 #### dpos_info
+
 Function:query dpos configuration
 
 Argments: None
@@ -1148,9 +1325,10 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 }
 ```
 
-***
+------
 
 #### dpos_irreversible
+
 Function:query irreversible height
 
 Argments: None
@@ -1180,12 +1358,14 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 }
 ```
 
-***
+------
 
 #### dpos_epoch
+
 Function:query epoch number by block number
 
 Argments: 
+
 1. number - block number
 
 Response:
@@ -1209,12 +1389,14 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 }
 ```
 
-***
+------
 
 #### dpos_prevEpoch
+
 Function:query previous epoch from given epoch
 
 Argments: 
+
 1. epoch - epoch of the mining cycles,current data will be returned if 0 is passed
 
 Response:
@@ -1238,12 +1420,14 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 }
 ```
 
-***
+------
 
 #### dpos_nextEpoch
+
 Function:query next epoch from given epoch
 
 Argments: 
+
 1. epoch - epoch of the mining cycles,current data will be returned if 0 is passed
 
 Response:
@@ -1267,12 +1451,14 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 }
 ```
 
-***
+------
 
 #### dpos_votersByCandidate
+
 Function: get voters info of candidate
 
 Argments:
+
 1. epoch - epoch of the mining cycles,current data will be returned if 0 is passed
 2. candidate - the name of the candidate
 3. detail - if false only the name of the voter is returned
@@ -1304,12 +1490,14 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 }
 ```
 
-***
+------
 
 #### dpos_votersByVoter
+
 Function: get voters info of voter
 
 Argments:
+
 1. epoch - epoch of the mining cycles,current data will be returned if 0 is passed
 2. voter - the name of the voter 
 3. detail - if false only the name of the candidate is returned
@@ -1326,15 +1514,17 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 ```
 
 // Result
+
 > Ref [dpos_votersByCandidate](#dpos_votersByCandidate)
 
-
-***
+------
 
 #### dpos_candidates
+
 Function: get all candidates info of a specific epoch
 
 Argments:
+
 1. epoch - epoch of the mining cycles,current data will be returned if 0 is passed
 2. detail - if false only the name of the candidate is returned
 
@@ -1369,12 +1559,14 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 }
 ```
 
-***
+------
 
 #### dpos_candidatesSize
+
 Function: get candidates size
 
 Argments:
+
 1. epoch - epoch of the mining cycles,current data will be returned if 0 is passed
 
 Response:
@@ -1398,13 +1590,14 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 }
 ```
 
-
-***
+------
 
 #### dpos_candidate
+
 Function: get candidate info by name
 
 Argments:
+
 1. epoch - epoch of the mining cycles,current data will be returned if 0 is passed
 2. name - the name of the candidate
 
@@ -1439,12 +1632,14 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 }
 ```
 
-***
+------
 
 #### dpos_availableStake
+
 Function: get current available stake of a voter
 
 Argments:
+
 1. epoch - epoch of the mining cycles,current data will be returned if 0 is passed
 2. voter - the name of the voter
 
@@ -1469,12 +1664,14 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 }
 ```
 
-***
+------
 
 #### dpos_validCandidates
+
 Function: query valid candidates by epoch
 
 Argments: 
+
 1. epoch - epoch of the mining cycles,current data will be returned if 0 is passed
 
 Response:
@@ -1513,10 +1710,10 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 }
 ```
 
-
-***
+------
 
 #### dpos_nextValidCandidates
+
 Function: valid candidates of next epoch
 
 Argments: None
@@ -1536,13 +1733,14 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 
 > Ref [dpos_validCandidates](#dpos_validCandidates)
 
-
-***
+------
 
 #### dpos_getActivedCandidateSize
+
 Function: get actived candidates size
 
 Argments:
+
 1. epoch - epoch of the mining cycles,current data will be returned if 0 is passed
 
 Response:
@@ -1566,12 +1764,14 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 }
 ```
 
-***
+------
 
 #### dpos_getActivedCandidate
+
 Function: get actived candidate at a specific index
 
 Argments:
+
 1. epoch - epoch of the mining cycles,current data will be returned if 0 is passed
 2. index - index of the actived candidate
 
@@ -1604,12 +1804,14 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 }
 ```
 
-***
+------
 
 #### dpos_snapShotTime
+
 Function: get snapshort time and timestamp
 
 Argments: 
+
 1. epoch - epoch of the mining cycles,current data will be returned if 0 is passed
 
 Response:
@@ -1636,16 +1838,18 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 }
 ```
 
-***
+------
 
 #### dpos_snapShotStake
+
 Function: get snapshort stake of account name
 
 Argments: 
+
 1. epoch - epoch of the mining cycles,current data will be returned if 0 is passed
 2. name - the name of the account
-Response:
-Object - object stake of account name
+   Response:
+   Object - object stake of account name
 
 Example:
 
@@ -1665,12 +1869,14 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 }
 ```
 
-***
+------
 
 #### fee_getObjectFeeByName
+
 Function: get fee detail by object's name
 
 Argments:
+
 1. name - name of the object(asset name, contract name or miner's name)
 2. objectType - type of the object(Asset Type(0),Contract Type(1),Coinbase Type(2))
 
@@ -1704,12 +1910,14 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 }
 ```
 
-***
+------
 
 #### fee_getObjectFeeResult
+
 Function: get fee result from a specific id within count number at a given timestamp
 
 Argments: None
+
 1. startFeeID - the start id(start from 1)
 2. count - the count of results(max 1000)
 3. time - timestamp, pass 0 means current
