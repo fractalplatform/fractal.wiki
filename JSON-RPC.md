@@ -29,6 +29,10 @@
   - [ft_call](#ft_call)
   - [ft_estimateGas](#ft_estimateGas)
   - [ft_getChainConfig](#ft_getChainConfig)
+  - [ft_newPendingTransactionFilter](#ft_newPendingTransactionFilter)
+  - [ft_newBlockFilter](#ft_newBlockFilter)
+  - [ft_newFilter](#ft_newFilter)
+  - [ft_getFilterChanges](#ft_getFilterChanges)
   - [dpos_info](#dpos_info)
   - [dpos_irreversible](#dpos_irreversible)
   - [dpos_epoch](#dpos_epoch)
@@ -1018,6 +1022,83 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 ```
 
 ***
+
+#### ft_getChainConfig
+Function: get the chain configs
+
+Argments: None
+
+Response:
+Object - the object represents chain configs
+
+Example:
+
+// Request
+
+```
+curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"ft_getChainConfig","params":[],"id":1}' http://localhost:8545
+```
+
+// Result
+
+```
+{
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": {
+        "bootnodes": [
+            "fnode://938597139178830dac79a3c1bcc7be70d41a79a1a1f479cde73862a3d2b808e83f60c6b7d9bd4ff999403828d2b4b5a27ff7323b3467ba3f45db6150db943c32@120.131.7.228:2018",
+            "fnode://e30016f87e9f32895039c5b4fbbb40fbbf04fc2ef93299124a115df8344d81fff070591b2e455f043d2ccc9ffab3b881ce89c426ae111a5400034bb0fe64e1fa@120.131.7.101:2018"
+        ],
+        "chainId": 45,
+        "chainName": "fractal",
+        "chainUrl": "https://fractalproject.com",
+        "accountParams": {
+            "level": 1,
+            "length": 16,
+            "subLength": 8
+        },
+        "assetParams": {
+            "level": 1,
+            "length": 16,
+            "subLength": 8
+        },
+        "chargeParams": {
+            "assetRatio": 80,
+            "contractRatio": 80
+        },
+        "upgradeParams": {
+            "blockCnt": 10000,
+            "upgradeRatio": 80
+        },
+        "dposParams": {
+            "maxURLLen": 512,
+            "unitStake": 1000,
+            "candidateMinQuantity": 10,
+            "voterMinQuantity": 1,
+            "activatedMinQuantity": 100,
+            "blockInterval": 3000,
+            "blockFrequency": 6,
+            "candidateScheduleSize": 15,
+            "epchoInterval": 21600000,
+            "freezeEpchoSize": 3,
+            "extraBlockReward": 1,
+            "blockReward": 5
+        },
+        "systemName": "fractal.admin",
+        "accountName": "fractal.account",
+        "assetName": "fractal.asset",
+        "dposName": "fractal.dpos",
+        "snapshotInterval": 3600000,
+        "feeName": "fractal.fee",
+        "systemToken": "ftoken",
+        "sysTokenDecimal": 18,
+        "referenceTime": 1555776000000000000
+    }
+}
+```
+
+###
 
 #### dpos_info
 Function:query dpos configuration
