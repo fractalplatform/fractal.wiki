@@ -629,6 +629,56 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 
 ------
 
+#### ft_getTransBatch
+
+Function:get information of transactions
+
+Argments:
+
+1. data - a list of transcation hash
+
+Response:
+List - object represents transaction
+
+Example:
+
+// Request
+
+```
+curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"ft_getTransBatch","params":[["0x70833157d68177fbd8aede0099a56f9888420852d1449d101d5db8be05fdfece","0x5a324a181b9aef67528ee61a2fc56cb489d0f32e72cc36bd2a2c11cdc106657c"]],"id":1}' http://localhost:8545
+```
+
+// Result
+
+```
+{
+	"jsonrpc": "2.0",
+	"id": 1,
+	"result": [{
+		"blockHash": "0x99a7eeda1b44e716344a2f7fb57193443cfb8553956b2cb98343510a11785893",
+		"blockNumber": 29,
+		"txHash": "0x70833157d68177fbd8aede0099a56f9888420852d1449d101d5db8be05fdfece",
+		"transactionIndex": 0,
+		"actions": [{
+			"type": 6,
+			"nonce": 1,
+			"from": "testname",
+			"to": "",
+			"assetID": 0,
+			"gas": 200000,
+			"value": 0,
+			"payload": "0xe5808a41737365746e616d65318753796d626f6c31865af3107a40000288746573746e616d65",
+			"actionHash": "0x1a3bd6ee054ca68df24d62f37c98f29bcec7df147b6638b988cb529cee36e980",
+			"actionIndex": 0
+		}],
+		"gasAssetID": 1,
+		"gasPrice": 2,
+		"gasCost": 400000
+	}]
+}
+```
+------
+
 #### ft_getTransactionReceipt
 
 Function:get receipt of transaction by hash value
@@ -718,7 +768,7 @@ Argments:
 
 1. accountName - Name of the account
 2. blockNr - number of the block to start search
-3. lookbackNum - indicates how many blocks to search backwards
+3. lookforwardNum - indicates how many blocks to search forwards
 
 Response:
 list of transcations hash
@@ -728,7 +778,7 @@ Example:
 // Request
 
 ```
-curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"ft_getTxsByAccount","params":["ftsystemio",10,5],"id":1}' http://localhost:8545
+curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"ft_getTxsByAccount","params":["ftsystemio",0,5],"id":1}' http://localhost:8545
 ```
 
 // Result
@@ -737,7 +787,17 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 {  
 	"jsonrpc": "2.0",  
 	"id": 1,  
-	"result": ["0xcf2ebeccce958496c39b59adf106a7568143f41f72c845dd258c8719d3c15abd",...]
+	"result":{
+        "txs": [
+            {
+                "hash": "0x5a324a181b9aef67528ee61a2fc56cb489d0f32e72cc36bd2a2c11cdc106657c",
+                "height": 0
+            },
+            ...
+        ],
+        "reversibleBlockHeight": 0,
+        "endheight": 0
+    }
 }
 ```
 
@@ -751,7 +811,7 @@ Argments:
 
 1. bloomByte - the bloombyte constructed by a list of account names
 2. blockNr - number of the block to start search
-3. lookbackNum - indicates how many blocks to search backwards
+3. lookforwardNum - indicates how many blocks to search forwards
 
 Response:
 list of transcations hash
@@ -761,7 +821,7 @@ Example:
 // Request
 
 ```
-curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"ft_getTxsByBloom","params":["0x013...",10,5],"id":1}' http://localhost:8545
+curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"ft_getTxsByBloom","params":["0x013...",0,5],"id":1}' http://localhost:8545
 ```
 
 // Result
@@ -770,7 +830,17 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 {  
 	"jsonrpc": "2.0",  
 	"id": 1,  
-	"result": ["0xcf2ebeccce958496c39b59adf106a7568143f41f72c845dd258c8719d3c15abd",...]
+	"result":{
+        "txs": [
+            {
+                "hash": "0x5a324a181b9aef67528ee61a2fc56cb489d0f32e72cc36bd2a2c11cdc106657c",
+                "height": 0
+            },
+            ...
+        ],
+        "reversibleBlockHeight": 0,
+        "endheight": 0
+    }
 }
 ```
 
