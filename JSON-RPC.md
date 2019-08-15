@@ -796,8 +796,8 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
             },
             ...
         ],
-        "reversibleBlockHeight": 0,
-        "endheight": 0
+        "irreversibleBlockHeight": 0,
+        "endHeight": 0
     }
 }
 ```
