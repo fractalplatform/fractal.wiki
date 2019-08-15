@@ -19,6 +19,7 @@
   - [ft_getBlockByNumber](#ft_getblockbynumber)
   - [ft_getCurrentBlock](#ft_getCurrentBlock)
   - [ft_getTransactionByHash](#ft_gettransactionbyhash)
+  - [ft_getTransBatch](#ft_getTransBatch)
   - [ft_getTransactionReceipt](#ft_gettransactionreceipt)
   - [ft_getBlockAndResultByNumber](#ft_getBlockAndResultByNumber)
   - [ft_getTxsByAccount](#ft_getTxsByAccount)
