@@ -316,7 +316,7 @@ AType:    actionType, //必填项 RegCandidate 0x300
 
 payload：
 ```
-RegisterCadidate{
+RegisterCandidate{
   Url:   url,  //必填项 可为空
  }
 ```
@@ -338,7 +338,7 @@ AType:    actionType, //必填项 UpdateCandidate 0x301
 
 payload：
 ```
-UpdateCadidate{
+UpdateCandidate{
   Url:   url,  //必填项 可为空
  }
 ```
@@ -400,8 +400,8 @@ AType:    actionType, //必填项 VoteCandidate 0x304
 
 payload：
 ```
-VoteCadidate{
-  Cadidate: common.Name, //必填项 有效已注册候选者
+VoteCandidate{
+  Candidate: common.Name, //必填项 有效已注册候选者
   Stake:    big.Int, //必填项 投票量
  }
 ```
@@ -423,8 +423,8 @@ AType:    actionType,//必填项 KickedCandidate 0x400
 
 payload：
 ```
-KickedCadidate{
-  Cadidates: []common.Name, //必填项 已注册候选人列表
+KickedCandidate{
+  Candidates: []common.Name, //必填项 已注册候选人列表
  }
 ```
 
@@ -466,7 +466,7 @@ AType:    actionType, //必填项 RemoveKickedCandidate 0x402
 payload：
 ```
 RemoveKickedCandidate{
-  Cadidates: []common.Name, //必填项 已加入黑名单的注册候选人列表
+  Candidates: []common.Name, //必填项 已加入黑名单的注册候选人列表
  }
 ```
 
