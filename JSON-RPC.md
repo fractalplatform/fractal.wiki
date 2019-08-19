@@ -54,6 +54,8 @@
   - [dpos_snapShotTime](#dpos_snapShotTime)
   - [dpos_snapShotStake](#dpos_snapShotStake)
   - [dpos_browserAllEpoch](#dpos_browserAllEpoch)
+  - [dpos_browserEpochRecord](#dpos_browserEpochRecord)
+  - [dpos_browserVote](#dpos_browserVote)
   - [fee_getObjectFeeByName](#fee_getObjectFeeByName)
   - [fee_getObjectFeeResult](#fee_getObjectFeeResult)
 
