@@ -53,6 +53,7 @@
   - [dpos_getActivedCandidate](#dpos_getActivedCandidate)
   - [dpos_snapShotTime](#dpos_snapShotTime)
   - [dpos_snapShotStake](#dpos_snapShotStake)
+  - [dpos_browserAllEpoch](#dpos_browserAllEpoch)
   - [fee_getObjectFeeByName](#fee_getObjectFeeByName)
   - [fee_getObjectFeeResult](#fee_getObjectFeeResult)
 
@@ -1919,8 +1920,9 @@ Argments:
 
 1. epoch - epoch of the mining cycles,current data will be returned if 0 is passed
 2. name - the name of the account
-   Response:
-   Object - object stake of account name
+
+Response:
+Object - object stake of account name
 
 Example:
 
@@ -1937,6 +1939,175 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
     "jsonrpc": "2.0",
     "id": 1,
     "result": 1e+28
+}
+```
+
+------
+
+#### dpos_browserAllEpoch
+
+Function: query all epoch
+
+Argments: None
+
+Response:
+Object - object represents epoch
+
+Example:
+
+// Request
+
+```
+curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"dpos_browserAllEpoch","params":[],"id":1}' http://localhost:8545
+```
+
+// Result
+
+```
+{
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": {
+        "data": [
+            {
+                "start": 1565668800,
+                "epoch": 11
+            },
+            ...
+        ]
+    }
+}
+```
+
+------
+
+#### dpos_browserEpochRecord
+
+Function: query the record of state of given epoch
+
+Argments: 
+
+1. epoch - epoch of the mining cycles
+
+Response:
+Object - object represents the epoch record
+data section contains all candidate info
+bad section indicates the kicked out candidate index
+using section shows the indexes of mining candidate
+takeover flag marks whether this epoch is takeover by admin
+dpos flag marks whether dpos is lauched
+
+Example:
+
+// Request
+
+```
+curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"dpos_browserEpochRecord","params":[11],"id":1}' http://localhost:8545
+```
+
+// Result
+
+```
+{
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": {
+        "data": [
+            {
+                "candidate": "olivelawrence",
+                "holder": "4499999999796592000000000",
+                "quantity": "500000000000000000000000",
+                "totalQuantity": "5000001",
+                "shouldCounter": 38358,
+                "actualCounter": 38352,
+                "nowShouldCounter": 46806,
+                "nowActualCounter": 46791
+            },
+            ...
+        ],
+        "bad": [
+            3,
+            6,
+            15,
+            16,
+            9
+        ],
+        "using": [
+            0,
+            1,
+            2,
+            21,
+            4,
+            5,
+            22,
+            7,
+            8,
+            25,
+            10,
+            11,
+            12,
+            13,
+            14,
+            23,
+            24,
+            17,
+            18,
+            19,
+            20
+        ],
+        "takeOver": false,
+        "dpos": true
+    }
+}
+```
+
+------
+
+#### dpos_browserVote
+
+Function: query valid candidate of this epoch
+
+Argments: 
+
+1. epoch - epoch of the mining cycles
+
+Response:
+Object - object represents the epoch record
+data section contains all valid candidate
+
+Example:
+
+// Request
+
+```
+curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"dpos_browserVote","params":[11],"id":1}' http://localhost:8545
+```
+
+// Result
+
+```
+{
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": {
+        "data": [
+            {
+                "candidate": "olivelawrence",
+                "holder": "4499999999796592000000000",
+                "quantity": "500000000000000000000000",
+                "totalQuantity": "5000001",
+                "shouldCounter": 38358,
+                "actualCounter": 38352,
+                "nowShouldCounter": 46806,
+                "nowActualCounter": 46791
+            },
+            ...
+        ],
+        "bad": null,
+        "using": null,
+        "takeOver": false,
+        "dpos": false
+    }
 }
 ```
 
