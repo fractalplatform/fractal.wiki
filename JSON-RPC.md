@@ -65,7 +65,7 @@
 
 Function:whether an account is exist
 
-Argments:
+Arguments:
 
 1. accountName - Name of the account
 
@@ -96,7 +96,7 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 
 Function:get information of the account by name
 
-Argments:
+Arguments:
 
 1. accountName - Name of the account
 
@@ -155,7 +155,7 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 
 Function:get information of the account by ID
 
-Argments:
+Arguments:
 
 1. accountID - ID of the account
 
@@ -181,7 +181,7 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 
 Function:get contract code by account name
 
-Argments:
+Arguments:
 
 1. accountName - Name of the account
 
@@ -212,7 +212,7 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 
 Function:get nonce of the account
 
-Argments:
+Arguments:
 
 1. accountName - Name of the account
 
@@ -243,7 +243,7 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 
 Function: get information of the asset by its name
 
-Argments:
+Arguments:
 
 1. assetName - Name of the asset
 
@@ -285,7 +285,7 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 
 Function: get information of the asset by its id
 
-Argments:
+Arguments:
 
 1. assetID - id of the asset
 
@@ -310,7 +310,7 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 
 Function: get account balance by accountName and assetID
 
-Argments:
+Arguments:
 
 1. accountName - Name of the account
 2. assetID - id of the asset
@@ -343,7 +343,7 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 
 Function: get account balance by accountName and snapshot time
 
-Argments:
+Arguments:
 
 1. accountName - Name of the account
 2. assetID - id of the asset
@@ -377,7 +377,7 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 
 Function: query the total amount of a specific asset 
 
-Argments:
+Arguments:
 
 1. assetID - id of the asset
 2. time - snapshot time
@@ -409,7 +409,7 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 
 Function: get adjacent snapshot time
 
-Argments:
+Arguments:
 
 1. typeID - 0: current time,and 2nd arg must be set to 0; 1: preview time; 2: next time
 2. time - snapshot time
@@ -446,7 +446,7 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 
 Function:send raw transaction data to node
 
-Argments:
+Arguments:
 
 1. data - signed transaction data
 
@@ -481,7 +481,7 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 
 Function:get information of the block by its hash value
 
-Argments:
+Arguments:
 
 1. data - the hash value of the block
 2. Boolean - true when returned the entire block information,otherwise only hash of the transactions will be returned
@@ -535,7 +535,7 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 
 Function:get information of the block by its height
 
-Argments:
+Arguments:
 
 1. QUANTITY|TAG - number of the block
 2. Boolean - true when returned the entire block information,otherwise only hash of the transactions will be returned
@@ -561,7 +561,7 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 
 Function:get information of current block  
 
-Argments:
+Arguments:
 
 1. Boolean - true when returned the entire block information,otherwise only hash of the transactions will be returned
 
@@ -586,7 +586,7 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 
 Function:get information of transaction by its hash value
 
-Argments:
+Arguments:
 
 1. data - the hash value of the transaction
 
@@ -637,7 +637,7 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 
 Function:get information of transactions
 
-Argments:
+Arguments:
 
 1. data - a list of transcation hash
 
@@ -687,7 +687,7 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 
 Function:get receipt of transaction by hash value
 
-Argments:
+Arguments:
 
 1. data - the hash value of the transaction
 
@@ -743,7 +743,7 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 
 Function: get block info and receipts with interal transcation logs at a specific number of block
 
-Argments:
+Arguments:
 
 1. number - number of the block
 
@@ -768,7 +768,7 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 
 Function: get all transcations sent from or to an account by a range of blocks
 
-Argments:
+Arguments:
 
 1. accountName - Name of the account
 2. blockNr - number of the block to start search
@@ -811,7 +811,7 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 
 Function: get all transcations filtered by a bloombyte by a range of blocks
 
-Argments:
+Arguments:
 
 1. bloomByte - the bloombyte constructed by a list of account names
 2. blockNr - number of the block to start search
@@ -854,7 +854,7 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 
 Function: get all internal transcation logs sent from or to an account by a range of blocks
 
-Argments:
+Arguments:
 
 1. accountName - Name of the account
 2. blockNr - number of the block to start search
@@ -910,7 +910,7 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 
 Function: get all internal transcation logs filtered by a bloombyte by a range of blocks
 
-Argments:
+Arguments:
 
 1. bloomByte - the bloombyte constructed by a list of account names
 2. blockNr - number of the block to start search
@@ -937,7 +937,7 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 
 Function: get internal transcation logs of a specific transcation
 
-Argments:
+Arguments:
 
 1. data - the hash value of the transaction
 
@@ -991,7 +991,7 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 
 Function:get adviced gas price
 
-Argments: None
+Arguments: None
 
 Response:
 adviced gas price
@@ -1020,7 +1020,7 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 
 Function:execute a message call,this will not create a transaction on chain
 
-Argments:
+Arguments:
 
 1. from - 20 bytes long user's address
 2. to - 20 bytes long user's address
@@ -1055,7 +1055,7 @@ null
 
 Function:estimate the gas needed for a transaction
 
-Argments: same as ft_call
+Arguments: same as ft_call
 
 Response:
 gas needed for a transaction
@@ -1084,7 +1084,7 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 
 Function: get the chain configs
 
-Argments: None
+Arguments: None
 
 Response:
 Object - the object represents chain configs
@@ -1162,7 +1162,7 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 
 Function: Creates a filter in the node, to notify when new pending transactions arrive. To check if the state has changed, call [ft_getFilterChanges](https://github.com/fractalplatform/fractal/wiki/JSON-RPC#ft_getfilterchanges)
 
-Argments: None
+Arguments: None
 
 Response:
 QUANTITY - A filter id
@@ -1189,7 +1189,7 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 
 Function: Creates a filter in the node, to notify when new block arrive. To check if the state has changed, call [ft_getFilterChanges](https://github.com/fractalplatform/fractal/wiki/JSON-RPC#ft_getfilterchanges)
 
-Argments: None
+Arguments: None
 
 Response:
 QUANTITY - A filter id
@@ -1228,7 +1228,7 @@ Topics are order-dependent. A transaction with a log with topics [A, B] will be 
 - `[A, B]` "A in first position AND B in second position (and anything after)"
 - `[[A, B], [A, B]]` "(A OR B) in first position AND (A OR B) in second position (and anything after)"
 
-Argments: 
+Arguments: 
 
 - `accounts`: `DATA|Array`, account name - (optional) Contract name or a list of accounts from which logs should originate.
 - `topics`: `Array of DATA`, - (optional) Array of 32 Bytes `DATA` topics. Topics are order-dependent. Each topic can also be an array of DATA with "or" options.
@@ -1268,7 +1268,7 @@ Topics are order-dependent. A transaction with a log with topics [A, B] will be 
 - `[A, B]` "A in first position AND B in second position (and anything after)"
 - `[[A, B], [A, B]]` "(A OR B) in first position AND (A OR B) in second position (and anything after)"
 
-Argments: 
+Arguments: 
 
 QUANTITY - A filter id
 
@@ -1323,7 +1323,7 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 
 Function: Uninstalls a filter with given id. Should always be called when watch is no longer needed. Additonally Filters timeout when they aren't requested with [ft_getFilterChanges](https://github.com/fractalplatform/fractal/wiki/JSON-RPC#ft_getfilterchanges) for a period of time.
 
-Argments: `QUANTITY` - The filter id
+Arguments: `QUANTITY` - The filter id
 
 Response:
 Bool -  `true` if the filter was successfully uninstalled, otherwise `false`
@@ -1354,7 +1354,7 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 
 Function:query dpos configuration
 
-Argments: None
+Arguments: None
 
 Response:
 data - configuration of dpos
@@ -1405,7 +1405,7 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 
 Function:query irreversible height
 
-Argments: None
+Arguments: None
 
 Response:
 data - the irreversible height
@@ -1438,7 +1438,7 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 
 Function:query epoch number by block number
 
-Argments: 
+Arguments: 
 
 1. number - block number
 
@@ -1469,7 +1469,7 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 
 Function:query previous epoch from given epoch
 
-Argments: 
+Arguments: 
 
 1. epoch - epoch of the mining cycles,current data will be returned if 0 is passed
 
@@ -1500,7 +1500,7 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 
 Function:query next epoch from given epoch
 
-Argments: 
+Arguments: 
 
 1. epoch - epoch of the mining cycles,current data will be returned if 0 is passed
 
@@ -1531,7 +1531,7 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 
 Function: get voters info of candidate
 
-Argments:
+Arguments:
 
 1. epoch - epoch of the mining cycles,current data will be returned if 0 is passed
 2. candidate - the name of the candidate
@@ -1570,7 +1570,7 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 
 Function: get voters info of voter
 
-Argments:
+Arguments:
 
 1. epoch - epoch of the mining cycles,current data will be returned if 0 is passed
 2. voter - the name of the voter 
@@ -1597,7 +1597,7 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 
 Function: get all candidates info of a specific epoch
 
-Argments:
+Arguments:
 
 1. epoch - epoch of the mining cycles,current data will be returned if 0 is passed
 2. detail - if false only the name of the candidate is returned
@@ -1639,7 +1639,7 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 
 Function: get candidates size
 
-Argments:
+Arguments:
 
 1. epoch - epoch of the mining cycles,current data will be returned if 0 is passed
 
@@ -1670,7 +1670,7 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 
 Function: get candidate info by name
 
-Argments:
+Arguments:
 
 1. epoch - epoch of the mining cycles,current data will be returned if 0 is passed
 2. name - the name of the candidate
@@ -1712,7 +1712,7 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 
 Function: get current available stake of a voter
 
-Argments:
+Arguments:
 
 1. epoch - epoch of the mining cycles,current data will be returned if 0 is passed
 2. voter - the name of the voter
@@ -1744,7 +1744,7 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 
 Function: query valid candidates by epoch
 
-Argments: 
+Arguments: 
 
 1. epoch - epoch of the mining cycles,current data will be returned if 0 is passed
 
@@ -1790,7 +1790,7 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 
 Function: valid candidates of next epoch
 
-Argments: None
+Arguments: None
 
 Response:
 Object - object represent the validate candidates
@@ -1813,7 +1813,7 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 
 Function: get actived candidates size
 
-Argments:
+Arguments:
 
 1. epoch - epoch of the mining cycles,current data will be returned if 0 is passed
 
@@ -1844,7 +1844,7 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 
 Function: get actived candidate at a specific index
 
-Argments:
+Arguments:
 
 1. epoch - epoch of the mining cycles,current data will be returned if 0 is passed
 2. index - index of the actived candidate
@@ -1884,7 +1884,7 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 
 Function: get snapshort time and timestamp
 
-Argments: 
+Arguments: 
 
 1. epoch - epoch of the mining cycles,current data will be returned if 0 is passed
 
@@ -1918,7 +1918,7 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 
 Function: get snapshort stake of account name
 
-Argments: 
+Arguments: 
 
 1. epoch - epoch of the mining cycles,current data will be returned if 0 is passed
 2. name - the name of the account
@@ -1950,7 +1950,7 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 
 Function: query all epoch
 
-Argments: None
+Arguments: None
 
 Response:
 Object - object represents epoch
@@ -1987,7 +1987,7 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 
 Function: query the record of state of given epoch
 
-Argments: 
+Arguments: 
 
 1. epoch - epoch of the mining cycles
 
@@ -2069,7 +2069,7 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 
 Function: query valid candidate of this epoch
 
-Argments: 
+Arguments: 
 
 1. epoch - epoch of the mining cycles
 
@@ -2119,7 +2119,7 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 
 Function: get fee detail by object's name
 
-Argments:
+Arguments:
 
 1. name - name of the object(asset name, contract name or miner's name)
 2. objectType - type of the object(Asset Type(0),Contract Type(1),Coinbase Type(2))
@@ -2160,7 +2160,7 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 
 Function: get fee result from a specific id within count number at a given timestamp
 
-Argments: None
+Arguments: None
 
 1. startFeeID - the start id(start from 1)
 2. count - the count of results(max 1000)
