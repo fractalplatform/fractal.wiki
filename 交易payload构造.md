@@ -309,7 +309,7 @@ AType:    actionType, //必填项 RegCandidate 0x300
   From:     from, //必填项 注册候选者
   To:       to, //必填项 fractal.dpos
   GasLimit: gasLimit, //必填项
-  Amount:   new(big.Int), //必填项 候选者抵押数量
+  Amount:   new(big.Int), //必填项 必须为50万FT(500000000000000000000000)
   Payload:  payload,
   Remark:   remark,   // 备注信息
 ```
@@ -331,7 +331,7 @@ AType:    actionType, //必填项 UpdateCandidate 0x301
   From:     from, //必填项 注册候选者
   To:       to, //必填项 fractal.dpos
   GasLimit: gasLimit, //必填项
-  Amount:   new(big.Int), //必填项 大于等于0 候选者追加抵押数量
+  Amount:   new(big.Int), //必填项 0
   Payload:  payload,
   Remark:   remark,   // 备注信息
 ```
@@ -413,7 +413,7 @@ action：
 AType:    actionType,//必填项 KickedCandidate 0x400
   Nonce:    nonce, //必填项 
   AssetID:  assetID, //必填项 有效资产ID
-  From:     from, //必填项 系统账号 fractal.admin
+  From:     from, //必填项 系统账号 fractal.founder
   To:       to, //必填项 fractal.dpos
   GasLimit: gasLimit, //必填项
   Amount:   new(big.Int), //必填项 0
@@ -435,7 +435,7 @@ action：
 AType:    actionType, //必填项 ExitTakeOver 0x401
   Nonce:    nonce, //必填项 
   AssetID:  assetID, //必填项 有效资产ID
-  From:     from, //必填项 系统账号 fractal.admin
+  From:     from, //必填项 系统账号 fractal.founder
   To:       to, //必填项 fractal.dpos
   GasLimit: gasLimit, //必填项
   Amount:   new(big.Int), //必填项 0
@@ -455,7 +455,7 @@ action：
 AType:    actionType, //必填项 RemoveKickedCandidate 0x402
   Nonce:    nonce, //必填项 
   AssetID:  assetID, //必填项 有效资产ID
-  From:     from, //必填项 系统账号 fractal.admin
+  From:     from, //必填项 系统账号 fractal.founder
   To:       to, //必填项 fractal.dpos
   GasLimit: gasLimit, //必填项
   Amount:   new(big.Int), //必填项 0
