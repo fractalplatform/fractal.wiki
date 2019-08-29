@@ -1061,6 +1061,7 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 #### ft_getInternalTxByAccount
 
 Returns an array of internal transaction matching a given account in range of blocks.
+
 _Note:_ That the internal transaction is available for use flag `--contractlog=true`.
 
 ##### Parameters
@@ -1171,6 +1172,7 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 #### ft_getInternalTxByBloom
 
 Returns an array of internal transaction matching a given bloom in range of blocks.
+
 _Note:_ That the internal transaction is available for use flag `--contractlog=true`.
 
 ##### Parameters
@@ -1231,8 +1233,6 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 }
 
 ```
-
----
 
 ---
 
