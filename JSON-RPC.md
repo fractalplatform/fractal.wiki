@@ -30,7 +30,7 @@
     - [ft_getInternalTxByAccount](#ft_getInternalTxByAccount)
     - [ft_getTxsByBloom](#ft_getTxsByBloom)
     - [ft_getInternalTxByBloom](#ft_getInternalTxByBloom)
-    - [ft_getTransBatch](#ft_getTransBatch)
+    - [ft_getTransactions](#ft_getTransactions)
     - [ft_getCurrentBlock](#ft_getCurrentBlock)
     - [ft_getBlockByHash](#ft_getBlockByHash)
     - [ft_getBlockByNumber](#ft_getBlockByNumber)
@@ -1236,7 +1236,7 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"
 
 ---
 
-#### ft_getTransBatch
+#### ft_getTransactions
 
 Returns transactions by hashes.
 
@@ -1253,7 +1253,7 @@ Returns transactions by hashes.
 ```js
 // Request
 
-curl -X POST -H "Content-Type: application/json" -d `{"jsonrpc":"2.0","method":"ft_getTransBatch","params":[["0x068f322f62edf4686c65060ce2d7c78d1404f391950e4ea93588d9d4cf4f8724",
+curl -X POST -H "Content-Type: application/json" -d `{"jsonrpc":"2.0","method":"ft_getTransactions","params":[["0x068f322f62edf4686c65060ce2d7c78d1404f391950e4ea93588d9d4cf4f8724",
 "0x82f7482c529e05909792911911656cd9b52ccc35d1a2d3d93130fac960dd2b48"]],"id":1}` http://localhost:8545
 
 // Result
