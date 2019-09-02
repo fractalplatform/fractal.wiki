@@ -12,7 +12,7 @@ Usage:
   ft [command]
 
 Available Commands:
-  chain       state裁剪使能或禁用 
+  chain       state裁剪使能或禁用
   debug       pprof 调试
   export      导出区块数据到文件
   help        显示帮助
@@ -34,10 +34,10 @@ Flags:
       --debug_pprof                         启用pprof HTTP服务器
       --debug_pprof_addr string             pprof HTTP服务器监听地址 (default "localhost")
       --debug_pprof_port int                pprof HTTP服务器监听端口 (default 6060)
-      --debug_trace string                  将execution trace写入指定文件  
+      --debug_trace string                  将execution trace写入指定文件
   -g, --genesis string                      创世块json文件
       --gpo_blocks int                      用于检查gas价格的最近块的个数 (default 20)
-      --gpo_percentile int                  建议gas价参考最近交易的gas价的百分位数 (default 60)    
+      --gpo_percentile int                  建议gas价参考最近交易的gas价的百分位数 (default 60)
   -h, --help                                显示帮助
       --http_cors strings                   允许跨域请求的域名列表 (default [*])
       --http_host string                    HTTP RPC服务器地址 (default "localhost")
@@ -67,7 +67,7 @@ Flags:
       --p2p_id uint                         P2P 网络ID，节点的ID不同就不能互相通信
       --p2p_listenaddr string               P2P 监听端口 (default ":2018")
       --p2p_maxpeers int                    P2P 最大连接数量 (default 10)
-      --p2p_maxpendpeers int                P2P 最大连接握手数量 
+      --p2p_maxpendpeers int                P2P 最大连接握手数量
       --p2p_name string                     P2P 节点名称 (default "Fractal-P2P")
       --p2p_nodedb string                   配置数据库路径，在网络中发现的节点写入数据库，默认保存在内存中
       --p2p_nodial bool                     True 不主动连接任何节点 (default False)
@@ -95,7 +95,7 @@ Use "ft [command] --help" for more information about a command.
 
 ```
 
-### ftfinder 
+### ftfinder
 
 ftfinder is a fractal node discoverer, for more information,see:
 
@@ -122,7 +122,8 @@ Use "ftfinder [command] --help" for more information about a command.
 
 ```
 
-### 命令行IPC访问节点
+### 命令行 IPC 访问节点
+
 - **chain**：
   - [startpure](#startpure)
 - **debug**
@@ -159,9 +160,11 @@ Use "ftfinder [command] --help" for more information about a command.
   - [content](#content)
   - [setgasprice](#setgasprice)
   - [status](#status)
+
 ---
 
 #### startpure
+
 ```
 使能或禁用裁剪 state
 
@@ -172,7 +175,9 @@ Flags:
   -h, --help             显示帮助
   -i, --ipcpath string   IPC 路径 (default "$HOME/.ft_ledger/ft.ipc")
 ```
+
 Example:
+
 ```
 # Request
 ./build/bin/ft chain startpure enable
@@ -183,8 +188,11 @@ Example:
   "currentNumber": 111140
 }
 ```
+
 ---
+
 #### blockprofile
+
 ```
 按指定频率打开block profiling，并将数据写入文件
 
@@ -197,8 +205,11 @@ Flags:
 Global Flags:
   -i, --ipcpath string   IPC 路径 (default "$HOME/.ft_ledger/ft.ipc")
 ```
+
 ---
+
 #### cpuprofile
+
 ```
 按指定频率打开CPU profile，并将数据写入文件
 
@@ -211,8 +222,11 @@ Flags:
 Global Flags:
   -i, --ipcpath string   IPC 路径 (default "$HOME/.ft_ledger/ft.ipc")
 ```
+
 ---
+
 #### freeosmemory
+
 ```
 将未使用的内存返回给操作系统
 
@@ -225,8 +239,11 @@ Flags:
 Global Flags:
   -i, --ipcpath string   IPC 路径 (default "$HOME/.ft_ledger/ft.ipc")
 ```
+
 ---
+
 #### gcstats
+
 ```
 获取垃圾回收统计信息
 
@@ -239,8 +256,11 @@ Flags:
 Global Flags:
   -i, --ipcpath string   IPC 路径 (default "$HOME/.ft_ledger/ft.ipc")
 ```
+
 ---
+
 #### gotrace
+
 ```
 按指定频率打开tracing，并将数据写入文件
 
@@ -253,8 +273,11 @@ Flags:
 Global Flags:
   -i, --ipcpath string   IPC 路径 (default "$HOME/.ft_ledger/ft.ipc")
 ```
+
 ---
+
 #### memstats
+
 ```
 获取内存状态信息
 
@@ -267,8 +290,11 @@ Flags:
 Global Flags:
   -i, --ipcpath string   IPC 路径 (default "$HOME/.ft_ledger/ft.ipc")
 ```
+
 ---
+
 #### mutexprofile
+
 ```
 按指定频率打开mutex profiling，并将数据写入文件
 
@@ -281,8 +307,11 @@ Flags:
 Global Flags:
   -i, --ipcpath string   IPC 路径 (default "$HOME/.ft_ledger/ft.ipc")
 ```
+
 ---
+
 #### stacks
+
 ```
 获取所有goroutines堆栈信息
 
@@ -295,8 +324,11 @@ Flags:
 Global Flags:
   -i, --ipcpath string   IPC 路径 (default "$HOME/.ft_ledger/ft.ipc")
 ```
+
 ---
+
 #### writememprofile
+
 ```
 将内存分配信息写入指定文件
 
@@ -309,8 +341,11 @@ Flags:
 Global Flags:
   -i, --ipcpath string   IPC 路径 (default "$HOME/.ft_ledger/ft.ipc")
 ```
+
 ---
+
 #### force
+
 ```
 启动挖矿
 
@@ -325,6 +360,7 @@ Global Flags:
 ```
 
 Example:
+
 ```
 # Request
 ./build/bin/ft miner force
@@ -332,8 +368,11 @@ Example:
 # Result
 true
 ```
-------
+
+---
+
 #### mining
+
 ```
 获取挖矿状态
 
@@ -346,16 +385,21 @@ Flags:
 Global Flags:
   -i, --ipcpath string   IPC 路径 (default "$HOME/.ft_ledger/ft.ipc")
 ```
+
 Example:
+
 ```
 # Request
-./build/bin/ft miner mining -i $HOME/.ft_ledger/ft.ipc 
+./build/bin/ft miner mining -i $HOME/.ft_ledger/ft.ipc
 
 # Result
 true
 ```
+
 ---
+
 #### setcoinbase
+
 ```
 设置挖矿账户
 
@@ -368,16 +412,21 @@ Flags:
 Global Flags:
   -i, --ipcpath string   IPC 路径 (default "$HOME/.ft_ledger/ft.ipc")
 ```
+
 Example:
+
 ```
 # Request
 ./build/bin/ft miner setcoinbase "miner_account", ~/privKeyFilePath
 
 # Result
-true  
+true
 ```
+
 ---
+
 #### setextra
+
 ```
 设置由该节点打包的区块的额外数据
 
@@ -390,7 +439,9 @@ Flags:
 Global Flags:
   -i, --ipcpath string   IPC 路径 (default "$HOME/.ft_ledger/ft.ipc")
 ```
+
 Example:
+
 ```
 # Request
 ./build/bin/ft miner setextra "hello world"
@@ -398,8 +449,11 @@ Example:
 # Result
 true
 ```
+
 ---
+
 #### setdelay
+
 ```
 矿工延时广播间隔，单位毫秒
 
@@ -412,16 +466,21 @@ Flags:
 Global Flags:
   -i, --ipcpath string   IPC 路径 (default "$HOME/.ft_ledger/ft.ipc")
 ```
+
 Example:
+
 ```
 # Request
 ./build/bin/ft miner setdlay 100
 
 # Result
-true  
+true
 ```
+
 ---
+
 #### start
+
 ```
 启动挖矿
 
@@ -434,7 +493,9 @@ Flags:
 Global Flags:
   -i, --ipcpath string   IPC 路径 (default "$HOME/.ft_ledger/ft.ipc")
 ```
+
 Example:
+
 ```
 # Request
 ./build/bin/ft miner start
@@ -442,8 +503,11 @@ Example:
 # Result
 true
 ```
+
 ---
+
 #### stop
+
 ```
 停止挖矿
 
@@ -456,7 +520,9 @@ Flags:
 Global Flags:
   -i, --ipcpath string   IPC 路径 (default "$HOME/.ft_ledger/ft.ipc")
 ```
+
 Example:
+
 ```
 # Request
 ./build/bin/ft miner stop
@@ -464,8 +530,11 @@ Example:
 # Result
 true
 ```
+
 ---
+
 #### add
+
 ```
 连接节点
 
@@ -478,7 +547,9 @@ Flags:
 Global Flags:
   -i, --ipcpath string   IPC 路径 (default "$HOME/.ft_ledger/ft.ipc")
 ```
+
 Example:
+
 ```
 # Request
 ./build/bin/ft p2p add "fnode://4cc261784f24f1f12b7b5251f2626c4e0749676f18ef03080d3fbdc71644bfa04b9868583f44c1c1a495afa211f4c37329a78c4ce6f04ec19ed5a3ff4a52820d@127.0.0.1:2015"
@@ -486,8 +557,11 @@ Example:
 # Result
 true
 ```
+
 ---
+
 #### addbad
+
 ```
 把节点添加到黑名单中
 
@@ -500,7 +574,9 @@ Flags:
 Global Flags:
   -i, --ipcpath string   IPC 路径 (default "$HOME/.ft_ledger/ft.ipc")
 ```
+
 Example:
+
 ```
 # Request
 ./build/bin/ft p2p addbad "fnode://4cc261784f24f1f12b7b5251f2626c4e0749676f18ef03080d3fbdc71644bfa04b9868583f44c1c1a495afa211f4c37329a78c4ce6f04ec19ed5a3ff4a52820d@127.0.0.1:2015"
@@ -508,8 +584,11 @@ Example:
 # Result
 true
 ```
+
 ---
+
 #### addtrusted
+
 ```
 把节点添加到信任节点集
 
@@ -522,7 +601,9 @@ Flags:
 Global Flags:
   -i, --ipcpath string   IPC 路径 (default "$HOME/.ft_ledger/ft.ipc")
 ```
+
 Example:
+
 ```
 # Request
 ./build/bin/ft p2p addtrusted "fnode://4cc261784f24f1f12b7b5251f2626c4e0749676f18ef03080d3fbdc71644bfa04b9868583f44c1c1a495afa211f4c37329a78c4ce6f04ec19ed5a3ff4a52820d@127.0.0.1:2015"
@@ -530,8 +611,11 @@ Example:
 # Result
 true
 ```
+
 ---
+
 #### badcount
+
 ```
 获取黑名单节点数量
 
@@ -544,7 +628,9 @@ Flags:
 Global Flags:
   -i, --ipcpath string   IPC 路径 (default "$HOME/.ft_ledger/ft.ipc")
 ```
+
 Example:
+
 ```
 # Request
 ./build/bin/ft p2p badcount
@@ -552,8 +638,11 @@ Example:
 # Result
 2
 ```
+
 ---
+
 #### badlist
+
 ```
 获取黑名单节点列表
 
@@ -566,17 +655,22 @@ Flags:
 Global Flags:
   -i, --ipcpath string   IPC 路径 (default "$HOME/.ft_ledger/ft.ipc")
 ```
+
 Example:
+
 ```
 # Request
 ./build/bin/ft p2p badlist
 
 # Result
-"fnode://4cc261784f24f1f12b7b5251f2626c4e0749676f18ef03080d3fbdc71644bfa04b9868583f44c1c1a495afa211f4c37329a78c4ce6f04ec19ed5a3ff4a52820d@127.0.0.1:2015"   
+"fnode://4cc261784f24f1f12b7b5251f2626c4e0749676f18ef03080d3fbdc71644bfa04b9868583f44c1c1a495afa211f4c37329a78c4ce6f04ec19ed5a3ff4a52820d@127.0.0.1:2015"
 "fnode://4cc261784f24f1f12b7b5251f2626c4e0749676f18ef03080d3fbdc71644bfa04b9868583f44c1c1a495afa211f4c37329a78c4ce6f04ec19ed5a3ff4a52820d@127.0.0.1:2015"
 ```
+
 ---
-#### count 
+
+#### count
+
 ```
 获取连接的节点数量
 
@@ -589,7 +683,9 @@ Flags:
 Global Flags:
   -i, --ipcpath string   IPC 路径 (default "$HOME/.ft_ledger/ft.ipc")
 ```
+
 Example:
+
 ```
 # Request
 ./build/bin/ft p2p count
@@ -597,8 +693,11 @@ Example:
 # Result
 3
 ```
+
 ---
+
 #### list
+
 ```
 获取连接的节点列表
 
@@ -611,17 +710,22 @@ Flags:
 Global Flags:
   -i, --ipcpath string   IPC 路径 (default "$HOME/.ft_ledger/ft.ipc")
 ```
+
 Example:
+
 ```
 # Request
-./build/bin/ft p2p list 
+./build/bin/ft p2p list
 
 # Result
-"fnode://4cc261784f24f1f12b7b5251f2626c4e0749676f18ef03080d3fbdc71644bfa04b9868583f44c1c1a495afa211f4c37329a78c4ce6f04ec19ed5a3ff4a52820d@127.0.0.1:2015"   
+"fnode://4cc261784f24f1f12b7b5251f2626c4e0749676f18ef03080d3fbdc71644bfa04b9868583f44c1c1a495afa211f4c37329a78c4ce6f04ec19ed5a3ff4a52820d@127.0.0.1:2015"
 "fnode://4cc261784f24f1f12b7b5251f2626c4e0749676f18ef03080d3fbdc71644bfa04b9868583f44c1c1a495afa211f4c37329a78c4ce6f04ec19ed5a3ff4a52820d@127.0.0.1:2015"
 ```
+
 ---
+
 #### remove
+
 ```
 断开节点
 
@@ -634,16 +738,21 @@ Flags:
 Global Flags:
   -i, --ipcpath string   IPC 路径 (default "$HOME/.ft_ledger/ft.ipc")
 ```
+
 Example:
+
 ```
 # Request
-./build/bin/ft p2p remove "fnode://4cc261784f24f1f12b7b5251f2626c4e0749676f18ef03080d3fbdc71644bfa04b9868583f44c1c1a495afa211f4c37329a78c4ce6f04ec19ed5a3ff4a52820d@127.0.0.1:2015" 
+./build/bin/ft p2p remove "fnode://4cc261784f24f1f12b7b5251f2626c4e0749676f18ef03080d3fbdc71644bfa04b9868583f44c1c1a495afa211f4c37329a78c4ce6f04ec19ed5a3ff4a52820d@127.0.0.1:2015"
 
 # Result
 true
 ```
+
 ---
+
 #### removebad
+
 ```
 把节点从黑名单中移出
 
@@ -656,7 +765,9 @@ Flags:
 Global Flags:
   -i, --ipcpath string   IPC 路径 (default "$HOME/.ft_ledger/ft.ipc")
 ```
+
 Example:
+
 ```
 # Request
 ./build/bin/ft p2p removebad "fnode://4cc261784f24f1f12b7b5251f2626c4e0749676f18ef03080d3fbdc71644bfa04b9868583f44c1c1a495afa211f4c37329a78c4ce6f04ec19ed5a3ff4a52820d@127.0.0.1:2015"
@@ -664,8 +775,11 @@ Example:
 # Result
 true
 ```
+
 ---
+
 #### removetrusted
+
 ```
 把节点从信任节点集中移出，但不自动断开连接
 
@@ -678,7 +792,9 @@ Flags:
 Global Flags:
   -i, --ipcpath string   IPC 路径 (default "$HOME/.ft_ledger/ft.ipc")
 ```
+
 Example:
+
 ```
 # Request
 ./build/bin/ft p2p removetrusted "fnode://4cc261784f24f1f12b7b5251f2626c4e0749676f18ef03080d3fbdc71644bfa04b9868583f44c1c1a495afa211f4c37329a78c4ce6f04ec19ed5a3ff4a52820d@127.0.0.1:2015"
@@ -686,8 +802,11 @@ Example:
 # Result
 true
 ```
+
 ---
+
 #### selfnode
+
 ```
 获取节点地址
 
@@ -700,7 +819,9 @@ Flags:
 Global Flags:
   -i, --ipcpath string   IPC 路径 (default "$HOME/.ft_ledger/ft.ipc")
 ```
+
 Example:
+
 ```
 # Request
 ./build/bin/ft p2p selfnode
@@ -708,8 +829,11 @@ Example:
 # Result
 "fnode://4cc261784f24f1f12b7b5251f2626c4e0749676f18ef03080d3fbdc71644bfa04b9868583f44c1c1a495afa211f4c37329a78c4ce6f04ec19ed5a3ff4a52820d@127.0.0.1:2015"
 ```
+
 ---
+
 #### content
+
 ```
 查询txpool的详细信息
 
@@ -722,10 +846,12 @@ Flags:
 Global Flags:
   -i, --ipcpath string   IPC 路径 (default "$HOME/.ft_ledger/ft.ipc")
 ```
+
 Example:
+
 ```
 # Request
-./build/bin/ft txpool content 
+./build/bin/ft txpool content
 
 # Result
 {
@@ -782,8 +908,11 @@ Example:
     }
 }
 ```
+
 ---
+
 #### setgasprice
+
 ```
 设置gas价格
 
@@ -796,7 +925,9 @@ Flags:
 Global Flags:
   -i, --ipcpath string   IPC 路径 (default "$HOME/.ft_ledger/ft.ipc")
 ```
+
 Example:
+
 ```
 # Request
 ./build/bin/ft txpool setgasprice 1000000000
@@ -804,8 +935,11 @@ Example:
 # Result
 true
 ```
+
 ---
+
 #### status
+
 ```
 查询txpool状态
 
@@ -818,7 +952,9 @@ Flags:
 Global Flags:
   -i, --ipcpath string   IPC 路径 (default "$HOME/.ft_ledger/ft.ipc")
 ```
+
 Example:
+
 ```
 # Request
 ./build/bin/ft txpool status
