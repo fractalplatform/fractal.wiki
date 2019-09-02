@@ -331,7 +331,7 @@ AType:    actionType, //必填项 UpdateCandidate 0x301
   From:     from, //必填项 注册候选者
   To:       to, //必填项 fractal.dpos
   GasLimit: gasLimit, //必填项
-  Amount:   new(big.Int), //必填项 大于等于0 候选者追加抵押数量
+  Amount:   new(big.Int), //必填项 填0 
   Payload:  payload,
   Remark:   remark,   // 备注信息
 ```
