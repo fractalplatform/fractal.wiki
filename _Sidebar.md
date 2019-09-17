@@ -28,6 +28,8 @@
 
 [fractal 共识介绍](https://github.com/fractalplatform/fractal/wiki/fractal%E5%85%B1%E8%AF%86%E4%BB%8B%E7%BB%8D)
 
+[solidity API](https://github.com/fractalplatform/fractal/wiki/solidity-API)
+
 ### P2P Network
 
 [RLPx 加密通信协议](https://github.com/fractalplatform/fractal/wiki/RLPx%E5%8A%A0%E5%AF%86%E4%BC%A0%E8%BE%93%E5%8D%8F%E8%AE%AE)
