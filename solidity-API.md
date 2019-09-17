@@ -282,7 +282,6 @@ contract Test {
         return to.snapbalance(assetId, t, opt);
     }
 }
-
 ```
 
 ## 新增加解密接口
@@ -312,8 +311,8 @@ pragma solidity ^0.4.24;
 contract Test {
    function getcrypto(bytes sourcecode, bytes key) public returns(bytes) {
         bytes memory destcode = new bytes(20);
-        uint256 len = cryptocalc(source, key, dest, 0);
-        return dest;
+        uint256 len = cryptocalc(sourcecode, key, destcode, 0);
+        return destcode;
     }
 }
 ```
@@ -326,7 +325,7 @@ contract Test {
 
 参数说明：
 
-- `address account，账户ID`
+- `uint256 account，账户ID`
 
 返回值：
 
@@ -340,7 +339,7 @@ contract Test {
 pragma solidity ^0.4.24;
 
 contract Test {
-   function gettime(address account) public returns(uint256) {
+   function gettime(uint256 account) public returns(uint256) {
         return getaccounttime(account);
     }
 }
@@ -421,9 +420,9 @@ contract Test {
 pragma solidity ^0.4.24;
 
 contract Test {
-    function getlatestEpochAndCertainEpoch(uint256 arg) public returns(uint256,uint256){
-        uint256 latestEpoch = getepoch(0);
-        uint256 certainEpoch = getepoch(arg);
+    function getlatestEpochAndCertainEpoch(uint256 arg, uint256 epochID) public returns(uint256,uint256){
+        uint256 latestEpoch = getepoch(0,epochID);
+        uint256 certainEpoch = getepoch(arg,epochID);
         return (latestEpoch, certainEpoch);
     }
 }
