@@ -42,4 +42,4 @@
 
 [创世文件配置详解](https://github.com/fractalplatform/fractal/wiki/%E5%88%9B%E4%B8%96%E6%96%87%E4%BB%B6genesis.json%E8%AF%B4%E6%98%8E)
 
-[dpos 投票及节点投入产出分析](https://github.com/fractalplatform/fractal/wiki/dpos%E6%8A%95%E7%A5%A8%E5%8F%8A%E8%8A%82%E7%82%B9%E6%8A%95%E5%85%A5%E4%BA%A7%E5%87%BA%E5%88%86%E6%9E%90)
+[DPoS 投票及节点投入产出分析](https://github.com/fractalplatform/fractal/wiki/dpos%E6%8A%95%E7%A5%A8%E5%8F%8A%E8%8A%82%E7%82%B9%E6%8A%95%E5%85%A5%E4%BA%A7%E5%87%BA%E5%88%86%E6%9E%90)
