@@ -5,6 +5,7 @@
   - [setassetowner](#setassetowner)
   - [destoryasset](#destoryasset)
   - [balanceex](#balanceex)
+  - [getassetid](#getassetid)
   - [assetinfo](#assetinfo)
 - [新增快照相关接口](#新增快照相关接口)
   - [snapshottime](#snapshottime)
@@ -12,6 +13,7 @@
 - [新增加解密接口](#新增加解密接口)
   - [cryptocalc](#cryptocalc)
 - [新增账户相关接口](#新增账户相关接口)
+  - [getaccountid](#getaccountid)
   - [getaccounttime](#getaccounttime)
 - [新增手续费相关接口](#新增手续费相关接口)
   - [withdrawfee](#withdrawfee)
@@ -23,6 +25,7 @@
   - [getvoterstake](#getvoterstake)
 - [新增属性](#新增属性)
   - [assetid](#assetid)
+  - [recipient](#recipient)
 - [不可用特性](#不可用特性)
   - [不再支持合约中创建账户或者合约](#不再支持合约中创建账户或者合约)
   - [不再支持ether，wei等单位](#不再支持etherwei等单位)
@@ -196,6 +199,32 @@ contract Test {
 }
 ```
 
+### getassetid
+
+函数说明：查询资产ID
+
+参数说明：
+
+- `string name，账户名`
+
+返回值：
+
+- `int64 assetID，资产ID`
+
+函数原型：`int64 assetID = getassetid(string name)`
+
+示例：
+
+```
+pragma solidity ^0.4.24;
+
+contract Test {
+    function getAssetID(string name) public returns(int64) {
+        return getassetid(name);
+    }
+}
+```
+
 ### assetinfo
 
 函数说明：获取快照时刻资产的总量及资产名称
@@ -318,6 +347,34 @@ contract Test {
 ```
 
 ## 新增账户相关接口
+
+### getaccountid
+
+函数说明：获取账户ID
+
+参数说明：
+
+- `string name，账户名`
+
+返回值：
+
+- `uint256 accountID，账户ID`
+
+函数原型：`uint256 accountID = getaccountid(string name)`
+
+示例：
+
+```
+pragma solidity ^0.4.24;
+
+contract Test {
+   function getAccountID(string name) public returns(uint256) {
+        return getaccountid(name);
+    }
+}
+```
+
+
 
 ### getaccounttime
 
@@ -522,6 +579,10 @@ contract Test {
 ### assetid
 
 属性介绍：新增msg.assetid，可以在合约中获取当前合约交易的资产ID
+
+### recipient
+
+属性介绍：新增tx.recipient，可以在合约中获取当前最外层交易的接收方
 
 ## 不可用特性
 
