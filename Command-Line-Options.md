@@ -347,7 +347,7 @@ Global Flags:
 #### force
 
 ```
-启动挖矿
+强制启动挖矿（系统节点自治时使用）
 
 Usage:
   ft miner force  [flags]
