@@ -205,7 +205,7 @@ contract Test {
 
 参数说明：
 
-- `string name，账户名`
+- `string name，资产名`
 
 返回值：
 
