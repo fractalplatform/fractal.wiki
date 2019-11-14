@@ -51,7 +51,7 @@
 
 返回值：
 
-- `uint256 assetId, 资产ID`
+- `uint256 assetId, 资产ID(错误返回0)`
 
 函数原型：`uint256 assetId = issueasset(string desc)`
 
@@ -358,7 +358,7 @@ contract Test {
 
 返回值：
 
-- `uint256 accountID，账户ID`
+- `uint256 accountID，账户ID(错误返回0)`
 
 函数原型：`uint256 accountID = getaccountid(string name)`
 
@@ -386,7 +386,7 @@ contract Test {
 
 返回值：
 
-- `uint256 time，时间`
+- `uint256 time，时间(错误返回0)`
 
 函数原型：`uint256 time = getaccounttime(address account)`
 
