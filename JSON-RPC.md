@@ -581,7 +581,7 @@ Get balance by account name and snapshot time.
 
 ##### Parameters
 
-- `String` - name of the asset.
+- `String` - name of the account.
 - `Quantity` - id of the asset.
 - `Quantity` - `0` calculate parent assets, or `1` calculate parent and child assets.
 - `Quantity` - snapshot timestamp.
