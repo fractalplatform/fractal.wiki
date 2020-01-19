@@ -270,7 +270,7 @@ contract Test {
 
 - `uint256 snapshotTime，快照时间`
 
-函数原型：`uint256 snapshotTime = snapshottime(uint256 time, uint256 typeId)`
+函数原型：`uint256 snapshotTime = snapshottime(uint256 typeId, uint256 time)`
 
 示例：
 
